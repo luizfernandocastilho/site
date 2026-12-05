@@ -1,6 +1,6 @@
 <!-- @dsCard group="Slides" viewport="1280x720" name="Content slide" subtitle="Label + heading, two columns, side stat" -->
 <!doctype html>
-<html>
+<html data-theme="publications">
   <head>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="../styles.css" />
@@ -31,7 +31,7 @@
         font-weight: 600;
       }
       .photo {
-        background: linear-gradient(135deg, #3a4a3d, #243026);
+        background: linear-gradient(135deg, #3a3f45, #23262b);
         position: relative;
       }
       .photo::after {
@@ -51,10 +51,10 @@
     <div class="slide">
       <div style="position: absolute; left: 64px; top: 64px; right: 64px">
         <div style="display: inline-flex; flex-direction: column; gap: 10px">
-          <span class="label" style="color: var(--green-600); font-size: 14px"
+          <span class="label" style="color: var(--text-muted); font-size: 14px"
             >Powering a response</span
           >
-          <span style="width: 44px; height: 2px; background: var(--green-500)"></span>
+          <span style="width: 44px; height: 2px; background: var(--color-accent)"></span>
         </div>
         <div
           class="disp"
@@ -80,8 +80,22 @@
             assumptions behind each critical process and close the gaps before they surface in an
             incident.
           </div>
-          <div style="background: var(--green-700); color: #fff; padding: 26px">
-            <div class="label" style="color: var(--green-200); font-size: 12px">Coverage</div>
+          <div
+            style="
+              background: var(--color-accent-strong);
+              color: var(--text-on-strong);
+              padding: 26px;
+            "
+          >
+            <div
+              class="label"
+              style="
+                color: color-mix(in srgb, var(--text-on-strong) 72%, transparent);
+                font-size: 12px;
+              "
+            >
+              Coverage
+            </div>
             <div
               class="disp"
               style="font-size: 52px; font-weight: 600; line-height: 1; margin-top: 8px"
@@ -89,7 +103,12 @@
               +35
             </div>
             <div
-              style="font-size: 13.5px; line-height: 1.5; margin-top: 12px; color: var(--green-100)"
+              style="
+                font-size: 13.5px;
+                line-height: 1.5;
+                margin-top: 12px;
+                color: color-mix(in srgb, var(--text-on-strong) 72%, transparent);
+              "
             >
               critical processes brought under continuous risk monitoring this year.
             </div>
@@ -102,7 +121,7 @@
           bottom: 34px;
           left: 64px;
           right: 64px;
-          border-top: 1px solid var(--line-200);
+          border-top: 1px solid var(--border-hair);
           padding-top: 12px;
           display: flex;
           justify-content: space-between;

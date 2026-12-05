@@ -1,6 +1,6 @@
 <!-- @dsCard group="Slides" viewport="1280x720" name="Quote slide" subtitle="Oversized quote mark + attribution" -->
 <!doctype html>
-<html>
+<html data-theme="certifications">
   <head>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="../styles.css" />
@@ -31,7 +31,7 @@
         font-weight: 600;
       }
       .photo {
-        background: linear-gradient(135deg, #3a4a3d, #243026);
+        background: linear-gradient(135deg, #3a3f45, #23262b);
         position: relative;
       }
       .photo::after {
@@ -53,7 +53,12 @@
         <div
           class="disp"
           aria-hidden="true"
-          style="font-size: 150px; font-weight: 700; line-height: 0.6; color: var(--green-500)"
+          style="
+            font-size: 150px;
+            font-weight: 700;
+            line-height: 0.6;
+            color: var(--color-accent-strong);
+          "
         >
           &ldquo;
         </div>
@@ -77,15 +82,15 @@
               width: 64px;
               height: 64px;
               border-radius: 999px;
-              background: var(--paper-100);
-              border: 1px solid var(--line-200);
+              background: var(--surface-fill);
+              border: 1px solid var(--border-hair);
             "
           ></div>
           <div>
             <div class="disp" style="font-size: 20px; font-weight: 600; color: var(--text-heading)">
               Luiz Castilho
             </div>
-            <div class="label" style="font-size: 12px; color: var(--green-600); margin-top: 4px">
+            <div class="label" style="font-size: 12px; color: var(--text-muted); margin-top: 4px">
               Principal · Governance & Risk
             </div>
           </div>
