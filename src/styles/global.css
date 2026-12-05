@@ -194,7 +194,7 @@ h2 {
 
 /* Título no topo de cada seção: grande, na tinta (acento fica só em botões/selos). */
 h2[id$='-title'] {
-  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-size: clamp(2.2rem, 5.5vw, 3.4rem);
   color: var(--color-text);
 }
 
@@ -207,6 +207,39 @@ h2[id$='-title'] {
   letter-spacing: var(--ls-label);
   font-size: 0.8125rem;
   color: var(--color-muted);
+}
+
+/* ---------- Primitivos de apresentação ---------- */
+/* Eyebrow: rótulo de seção maiúsculo em Inter, acima do título grande. */
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin-bottom: 0.6rem;
+}
+
+/* Botão-pílula (CTA). O acento (10%) só aparece aqui e em selos; o texto é
+   grande e bold para passar AA "large" sobre o acento (ver contraste no plano). */
+.btn {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1.15;
+  padding: 0.7rem 1.4rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover {
+  filter: brightness(1.06);
 }
 
 /* ---------- Layout ---------- */
