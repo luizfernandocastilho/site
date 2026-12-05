@@ -1,29 +1,4 @@
 :root {
-  /* Brand green scale — grass/forest greens from the report */
-  --green-50: #eff6ee;
-  --green-100: #dceedb;
-  --green-200: #b9ddb7;
-  --green-300: #8ecb8c;
-  --green-400: #66bb63;
-  --green-500: #4fb055; /* primary accent — the vivid report green */
-  --green-600: #3e9a47;
-  --green-700: #2f7a3a;
-  --green-800: #235c2d;
-  --green-900: #163c1e;
-
-  /* Ink / neutrals — warm charcoal to cool paper */
-  --ink-900: #1c221d; /* headline / near-black */
-  --ink-700: #2c332d; /* body on light */
-  --ink-500: #55605a; /* secondary text */
-  --ink-400: #7a857e; /* muted / captions */
-  --paper-0: #ffffff;
-  --paper-50: #f6f7f4; /* off-white page bg */
-  --paper-100: #edefea; /* subtle fill */
-  --line-200: #dde1da; /* hairline borders */
-
-  /* NOTA: a escala --green/--ink/--paper acima é LEGADA e temporária — mantida só
-     enquanto os templates ainda a referenciam; removida na varredura final (Task 7). */
-
   /* ---- Contrato semântico — tema base neutro (papel/tinta) ----
      Cada deck/relatório sobrescreve em [data-theme] (abaixo). Documentos fora
      dessas chaves herdam este neutro. --color-accent é SÓ preenchimento

@@ -10,7 +10,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   children?: React.ReactNode;
 }
 /**
- * Primary call-to-action. Oswald uppercase, hard edges, green fills.
+ * Primary call-to-action. Pill, uppercase, vivid accent fill (per theme).
  * @startingPoint section="Core" subtitle="Uppercase editorial buttons" viewport="700x160"
  */
 export function Button(props: ButtonProps): JSX.Element;

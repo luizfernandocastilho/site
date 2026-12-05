@@ -1,6 +1,6 @@
 ---
 name: luiz-castilho-design
-description: Use this skill to generate well-branded interfaces and assets for Luiz Castilho (AI / governance / risk & continuity consultancy), for production or throwaway prototypes/mocks/slides. Editorial annual-report look — grass-green accent, condensed uppercase display type, off-white paper, full-bleed photography. Contains colors, type, fonts, tokens, components and slide templates.
+description: Use this skill to generate well-branded interfaces and assets for Luiz Castilho (AI / governance / risk & continuity consultancy), for production or throwaway prototypes/mocks/slides. Editorial look matching luizcastilho.com — Fraunces + Inter, six per-document palettes selected with data-theme, vivid accent used only as fill (60/30/10), full-bleed photography. Contains colors, type, fonts, tokens, components and slide templates.
 user-invocable: true
 ---
 
