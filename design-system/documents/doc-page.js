@@ -137,7 +137,7 @@
     .sheet {
       width: var(--doc-page-w);
       margin: 0 auto;
-      background: #fff;
+      background: var(--surface-page, #fff);
       box-shadow: 0 2px 14px rgba(20, 20, 19, 0.12);
       border-radius: 2px;
       box-sizing: border-box;
