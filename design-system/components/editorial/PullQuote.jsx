@@ -9,7 +9,7 @@ export function PullQuote({ children, attribution, style, ...rest }) {
           fontWeight: 700,
           fontSize: '56px',
           lineHeight: 0.7,
-          color: 'var(--green-500)',
+          color: 'var(--color-accent-strong)',
           marginBottom: '10px',
         }}
       >

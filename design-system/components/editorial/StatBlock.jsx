@@ -4,10 +4,10 @@ export function StatBlock({ label, value, caption, variant = 'dark', style, ...r
   return (
     <div
       style={{
-        background: dark ? 'var(--green-700)' : 'var(--surface-card)',
-        border: dark ? 'none' : '1px solid var(--line-200)',
+        background: dark ? 'var(--color-accent-strong)' : 'var(--surface-card)',
+        border: dark ? 'none' : '1px solid var(--border-hair)',
         padding: '24px 26px',
-        color: dark ? '#fff' : 'var(--text-body)',
+        color: dark ? 'var(--text-on-strong)' : 'var(--text-body)',
         ...style,
       }}
       {...rest}
@@ -19,7 +19,9 @@ export function StatBlock({ label, value, caption, variant = 'dark', style, ...r
             textTransform: 'uppercase',
             letterSpacing: '0.14em',
             fontSize: '12px',
-            color: dark ? 'var(--green-200)' : 'var(--green-600)',
+            color: dark
+              ? 'color-mix(in srgb, var(--text-on-strong) 72%, transparent)'
+              : 'var(--text-muted)',
           }}
         >
           {label}
@@ -32,7 +34,7 @@ export function StatBlock({ label, value, caption, variant = 'dark', style, ...r
           fontSize: '40px',
           lineHeight: 1,
           marginTop: '8px',
-          color: dark ? '#fff' : 'var(--text-heading)',
+          color: dark ? 'var(--text-on-strong)' : 'var(--color-accent-strong)',
         }}
       >
         {value}
@@ -44,7 +46,9 @@ export function StatBlock({ label, value, caption, variant = 'dark', style, ...r
             fontSize: '13px',
             lineHeight: 1.5,
             marginTop: '10px',
-            color: dark ? 'var(--green-100)' : 'var(--text-muted)',
+            color: dark
+              ? 'color-mix(in srgb, var(--text-on-strong) 72%, transparent)'
+              : 'var(--text-muted)',
           }}
         >
           {caption}
