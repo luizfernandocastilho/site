@@ -126,7 +126,7 @@ const label = t(strings, 'sectionAtuacao', fallback);
     object-fit: cover;
     z-index: 0;
   }
-  /* Painel estilo slide: fundo verde + tipografia Oswald reversa; com capa, a imagem
+  /* Painel estilo slide: preenchimento escuro da seção; com capa, a imagem
      entra atrás e o ícone/título seguem visíveis sobre o scrim. */
   .atuacao-slide {
     position: relative;
@@ -138,10 +138,10 @@ const label = t(strings, 'sectionAtuacao', fallback);
     width: 100%;
     height: 100%;
     padding: 1rem 1.1rem;
-    /* Visual idêntico aos decks de Publicações: terracota + texto/ícone claros. */
-    background: #a35139;
-    color: #f3f4f6;
-    border-top: 3px solid var(--color-accent-vivid, #4fb055);
+    /* Painel "cheio" temático: preenchimento escuro da seção + texto/ícone claros. */
+    background: var(--color-surface-strong);
+    color: var(--color-on-strong);
+    border-top: 3px solid var(--color-accent);
   }
   /* Scrim de legibilidade: reforça topo (ícone) e rodapé (título) sobre a imagem. */
   .atuacao-slide.has-img::before {
@@ -173,7 +173,7 @@ const label = t(strings, 'sectionAtuacao', fallback);
     z-index: 2;
     display: inline-flex;
     margin-bottom: auto;
-    color: #f3f4f6;
+    color: var(--color-on-strong);
   }
   .atuacao-slide-title {
     position: relative;
@@ -209,7 +209,7 @@ const label = t(strings, 'sectionAtuacao', fallback);
   .atuacao-action {
     display: block;
     margin-top: 0.5rem;
-    color: var(--color-accent);
+    color: var(--color-link);
     font-weight: 600;
     font-size: 0.95rem;
   }

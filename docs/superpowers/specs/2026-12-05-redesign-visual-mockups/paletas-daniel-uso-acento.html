@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paletas do post (Ep. 15)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Inter:wght@400;500;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #dfdfe2;
+        font-family: Inter, system-ui, sans-serif;
+        color: #1a1a1a;
+        padding: 28px 20px 80px;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+      }
+      .intro h1 {
+        font-weight: 900;
+        font-size: 25px;
+        letter-spacing: -0.02em;
+        margin: 0 0 6px;
+      }
+      .intro p {
+        color: #55555c;
+        font-size: 15px;
+        max-width: 820px;
+        margin: 0 0 4px;
+        line-height: 1.5;
+      }
+      .hint {
+        font-size: 13px;
+        color: #8a8a92;
+        margin-top: 10px;
+      }
+
+      .dir {
+        margin: 24px 0;
+        border-radius: 14px;
+        overflow: hidden;
+        cursor: pointer;
+        border: 3px solid transparent;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+        transition:
+          transform 0.15s,
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .dir:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2);
+      }
+      .dir.selected {
+        border-color: #111;
+        box-shadow:
+          0 0 0 4px rgba(0, 0, 0, 0.3),
+          0 16px 38px rgba(0, 0, 0, 0.22);
+      }
+      .tag {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 11px 16px;
+        background: #1a1a1a;
+        color: #eee;
+        font-size: 13px;
+      }
+      .tag b {
+        font-weight: 800;
+      }
+      .chips {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .chip {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 10px;
+        color: #bbb;
+      }
+      .sw {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+
+      .mock {
+        padding: 0;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 26px;
+      }
+      .logo {
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        font-size: 20px;
+      }
+      .nav {
+        display: flex;
+        gap: 16px;
+        font-size: 12px;
+      }
+      .nav .active {
+        font-weight: 800;
+      }
+      .hero {
+        padding: 26px 26px 30px;
+      }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        display: inline-block;
+      }
+      .h1 {
+        font-family: 'Fraunces';
+        font-weight: 900;
+        font-size: 50px;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        margin: 0 0 14px;
+      }
+      .lead {
+        font-size: 14px;
+        line-height: 1.55;
+        max-width: 500px;
+        margin: 0 0 20px;
+      }
+      .btn {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 12px 24px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        padding: 4px 26px 28px;
+      }
+      .card {
+        border-radius: 12px;
+        padding: 18px;
+        min-height: 122px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .clabel {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 700;
+        opacity: 0.85;
+      }
+      .ctitle {
+        font-family: 'Fraunces';
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 1.08;
+      }
+      .cmeta {
+        font-size: 11px;
+        opacity: 0.7;
+      }
+
+      /* ========== SAQUE (escura) → Palestras ========== */
+      .saque {
+        background: #222326;
+        color: #f2f2f0;
+      }
+      .saque .nav {
+        color: #b9babd;
+      }
+      .saque .nav .active,
+      .saque .logo,
+      .saque .eyebrow {
+        color: #f2f2f0;
+      }
+      .saque .lead {
+        color: #b9babd;
+      }
+      .saque .btn {
+        background: #ffff00;
+        color: #222326;
+      }
+      .saque .badge {
+        background: #ffff00;
+        color: #222326;
+      }
+      .saque .card {
+        background: #2c2d31;
+        color: #f2f2f0;
+      }
+      .saque .card.c3 {
+        background: #f2f2f0;
+        color: #222326;
+      }
+
+      /* ========== MATINÊ (creme) → Artigos ========== */
+      .matine {
+        background: #fff4e6;
+        color: #4b2e2b;
+      }
+      .matine .nav {
+        color: #7a5c57;
+      }
+      .matine .nav .active,
+      .matine .logo,
+      .matine .eyebrow {
+        color: #4b2e2b;
+      }
+      .matine .lead {
+        color: #6b514d;
+      }
+      .matine .btn {
+        background: #cb0f3c;
+        color: #fff4e6;
+      }
+      .matine .badge {
+        background: #cb0f3c;
+        color: #fff4e6;
+      }
+      .matine .card.c1 {
+        background: #4b2e2b;
+        color: #fff4e6;
+      } /* framboesa NUNCA no chocolate */
+      .matine .card.c2 {
+        background: #fff;
+        color: #4b2e2b;
+      }
+      .matine .card.c2 .clabel {
+        color: #cb0f3c;
+      } /* acento só sobre creme/branco */
+      .matine .card.c3 {
+        background: #f3e4cf;
+        color: #4b2e2b;
+      }
+
+      /* ========== BALIZA (papel) → Certificações ========== */
+      .baliza {
+        background: #f7f6f2;
+        color: #2b2d7c;
+      }
+      .baliza .nav {
+        color: #6b6c94;
+      }
+      .baliza .nav .active,
+      .baliza .logo,
+      .baliza .eyebrow {
+        color: #2b2d7c;
+      }
+      .baliza .lead {
+        color: #4a4c74;
+      }
+      .baliza .btn {
+        background: #fc1512;
+        color: #fff;
+        font-size: 15px;
+      } /* vermelho sinal: texto grande/bold */
+      .baliza .badge {
+        background: #2b2d7c;
+        color: #f7f6f2;
+      }
+      .baliza .card.c1 {
+        background: #2b2d7c;
+        color: #f7f6f2;
+      }
+      .baliza .card.c2 {
+        background: #fff;
+        color: #2b2d7c;
+        border: 1px solid #e2e1dc;
+      }
+      .baliza .card.c3 {
+        background: #ececf3;
+        color: #2b2d7c;
+      }
+
+      @media (max-width: 720px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .h1 {
+          font-size: 36px;
+        }
+        .nav {
+          display: none;
+        }
+        .chip {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="intro">
+        <h1>As 3 paletas do post, aplicadas ao seu site</h1>
+        <p>
+          Mesma tipografia da direção B (Fraunces + Inter). Cada bloco usa uma paleta do Ep. 15 na
+          regra 60/30/10 — muito fundo neutro, e o acento vivo só no botão e no selo. Respeitei as
+          regras do post (framboesa nunca sobre o chocolate; o botão vermelho-sinal vem maior e em
+          negrito).
+        </p>
+        <p class="hint">
+          Clique na que te agrada. Depois a gente decide: uma só paleta no site inteiro, ou uma por
+          seção (eu derivo 5 paletas nesse mesmo estilo de alto contraste).
+        </p>
+      </div>
+
+      <!-- SAQUE -->
+      <div class="dir" data-choice="saque" onclick="toggleSelect(this)">
+        <div class="tag">
+          <span><b>Saque</b> — escura, acento amarelo fluor · exemplo: Palestras</span>
+          <span class="chips"
+            ><span class="chip"><span class="sw" style="background: #222326"></span>#222326</span
+            ><span class="chip"><span class="sw" style="background: #f2f2f0"></span>#F2F2F0</span
+            ><span class="chip"
+              ><span class="sw" style="background: #ffff00"></span>#FFFF00</span
+            ></span
+          >
+        </div>
+        <div class="mock saque">
+          <div class="topbar">
+            <div class="logo">LC</div>
+            <div class="nav">
+              <span>Início</span><span>Certificações</span><span>Artigos</span><span>Recursos</span
+              ><span class="active">Palestras</span>
+            </div>
+            <div style="font-size: 12px; opacity: 0.6">PT / EN</div>
+          </div>
+          <div class="hero">
+            <span class="badge">PMI-DF Summit 2026</span>
+            <div class="h1" style="margin-top: 14px">Conteúdo que vira<br />conversa no palco.</div>
+            <p class="lead">
+              Keynotes sobre gestão, processos e o futuro do setor público — com os decks
+              disponíveis.
+            </p>
+            <span class="btn">Ver palestras →</span>
+          </div>
+          <div class="cards">
+            <div class="card c1">
+              <div class="clabel">Keynote</div>
+              <div class="ctitle">O Estado Inteligente</div>
+              <div class="cmeta">Link do evento ↗</div>
+            </div>
+            <div class="card c2">
+              <div class="clabel">Keynote</div>
+              <div class="ctitle">Gestão por Processos</div>
+              <div class="cmeta">Baixar deck</div>
+            </div>
+            <div class="card c3">
+              <div class="clabel">Keynote</div>
+              <div class="ctitle">Mudança na Prática</div>
+              <div class="cmeta">Baixar deck</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MATINÊ -->
+      <div class="dir" data-choice="matine" onclick="toggleSelect(this)">
+        <div class="tag">
+          <span><b>Matinê</b> — creme, acento framboesa · exemplo: Artigos</span>
+          <span class="chips"
+            ><span class="chip"><span class="sw" style="background: #fff4e6"></span>#FFF4E6</span
+            ><span class="chip"><span class="sw" style="background: #4b2e2b"></span>#4B2E2B</span
+            ><span class="chip"
+              ><span class="sw" style="background: #cb0f3c"></span>#CB0F3C</span
+            ></span
+          >
+        </div>
+        <div class="mock matine">
+          <div class="topbar">
+            <div class="logo">Castilho</div>
+            <div class="nav">
+              <span>Início</span><span>Certificações</span><span class="active">Artigos</span
+              ><span>Recursos</span><span>Palestras</span>
+            </div>
+            <div style="font-size: 12px; opacity: 0.6">PT / EN</div>
+          </div>
+          <div class="hero">
+            <span class="eyebrow">Artigos</span>
+            <div class="h1">Ideias em texto,<br />para baixar e ler.</div>
+            <p class="lead">
+              Ensaios e materiais sobre gestão pública, processos e transformação — em PDF.
+            </p>
+            <span class="btn">Explorar artigos →</span>
+          </div>
+          <div class="cards">
+            <div class="card c1">
+              <div class="clabel">Processos</div>
+              <div class="ctitle">O Estado Inteligente</div>
+              <div class="cmeta">PDF · 2026</div>
+            </div>
+            <div class="card c2">
+              <div class="clabel">Gestão</div>
+              <div class="ctitle">Gerenciamento de Mudanças</div>
+              <div class="cmeta">PDF · 2026</div>
+            </div>
+            <div class="card c3">
+              <div class="clabel">Inovação</div>
+              <div class="ctitle">Design de Serviços</div>
+              <div class="cmeta">PDF · 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BALIZA -->
+      <div class="dir" data-choice="baliza" onclick="toggleSelect(this)">
+        <div class="tag">
+          <span><b>Baliza</b> — papel, acento vermelho-sinal · exemplo: Certificações</span>
+          <span class="chips"
+            ><span class="chip"><span class="sw" style="background: #f7f6f2"></span>#F7F6F2</span
+            ><span class="chip"><span class="sw" style="background: #2b2d7c"></span>#2B2D7C</span
+            ><span class="chip"
+              ><span class="sw" style="background: #fc1512"></span>#FC1512</span
+            ></span
+          >
+        </div>
+        <div class="mock baliza">
+          <div class="topbar">
+            <div class="logo">Luiz Castilho</div>
+            <div class="nav">
+              <span>Início</span><span class="active">Certificações</span><span>Artigos</span
+              ><span>Recursos</span><span>Palestras</span>
+            </div>
+            <div style="font-size: 12px; opacity: 0.6">PT / EN</div>
+          </div>
+          <div class="hero">
+            <span class="eyebrow">Certificações</span>
+            <div class="h1">Credenciais que<br />comprovam a prática.</div>
+            <p class="lead">
+              Formações e certificados em gestão, processos e inovação — com verificação pública de
+              cada um.
+            </p>
+            <span class="btn">Ver certificados →</span>
+          </div>
+          <div class="cards">
+            <div class="card c1">
+              <div class="clabel">PMI</div>
+              <div class="ctitle">Project Management Professional</div>
+              <div class="cmeta">Verificar ↗</div>
+            </div>
+            <div class="card c2">
+              <div class="clabel">Scrum</div>
+              <div class="ctitle">Professional Scrum Master</div>
+              <div class="cmeta">Verificar ↗</div>
+            </div>
+            <div class="card c3">
+              <div class="clabel">Lean</div>
+              <div class="ctitle">Green Belt Six Sigma</div>
+              <div class="cmeta">Verificar ↗</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

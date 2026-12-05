@@ -1,46 +1,137 @@
 /* ---------- Webfonts (self-hosted, subset Latin, woff2 variável) ---------- */
-/* Derivadas de design-system/fonts (Oswald + Source Sans 3). Base '/' → paths absolutos. */
+/* Fraunces (display, eixos opsz+wght) + Inter (corpo, eixos opsz+wght). Base '/' → paths
+   absolutos. Subset latin (Google Fonts); itálico é sintetizado pelo navegador (sem face
+   dedicada) para manter o orçamento de performance. */
 @font-face {
-  font-family: 'Oswald';
+  font-family: 'Fraunces';
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/oswald-latin.woff2') format('woff2');
+  src: url('/fonts/fraunces-latin.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Source Sans 3';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/source-sans-3-latin.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Source Sans 3';
-  font-style: italic;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('/fonts/source-sans-3-italic-latin.woff2') format('woff2');
+  src: url('/fonts/inter-latin.woff2') format('woff2');
 }
 
-/* ---------- Design tokens (TESTE: tema escuro índigo + verde da marca) ---------- */
+/* ---------- Design tokens — tema base neutro (papel/tinta) ----------
+   Cada seção sobrescreve os tokens de cor em [data-theme="…"] (logo abaixo).
+   Contrato de cor: bg; surface; surface-strong/on-strong (preenchimento "cheio":
+   cards e painéis-slide); text; muted; link (texto interativo SEGURO — não é o
+   acento); accent + accent-contrast (SÓ preenchimento de botão/selo); border. */
 :root {
-  --color-bg: #1c1347; /* índigo profundo (fundo) */
-  --color-surface: #27205a; /* índigo mais claro para cards/superfícies */
-  --color-text: #f3f4f6; /* quase-branco — alto contraste sobre o índigo */
-  --color-muted: #b9b2da; /* lavanda-cinza para texto secundário — ~6.9:1 */
-  --color-accent: #ffb162; /* laranja — decks/links/réguas/rótulos, ~9:1 sobre o fundo */
-  --color-accent-contrast: #160f33; /* índigo quase-preto — texto SOBRE os blocos de acento */
-  --color-accent-vivid: #ffcb93; /* laranja mais claro, só em réguas/blocos decorativos */
-  --color-border: #2d226a; /* linhas/hairlines (índigo-violeta) */
+  --color-bg: #f7f6f2; /* papel */
+  --color-surface: #ffffff; /* cards/superfícies */
+  --color-surface-strong: #22252b; /* preenchimento escuro (card "cheio"/painel-slide) */
+  --color-on-strong: #f4f5f3; /* texto sobre surface-strong */
+  --color-text: #1f2430; /* tinta */
+  --color-muted: #5a6472; /* texto secundário */
+  --color-link: #1f2430; /* texto de link/ação — seguro, nunca o acento */
+  --color-accent: #2b2d7c; /* 10%: só preenchimento de botão/selo */
+  --color-accent-contrast: #ffffff; /* texto SOBRE o acento */
+  --color-accent-vivid: var(--color-accent); /* compat: régua 3px dos painéis */
+  --color-border: #e3e1db; /* linhas/hairlines */
 
-  --font-display: 'Oswald', 'Barlow Semi Condensed', system-ui, sans-serif;
-  --font-body: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-body); /* compat: tokens antigos */
 
   --ls-label: 0.14em; /* tracking largo dos rótulos uppercase */
   --radius: 4px; /* cantos retos; raio pequeno só em controles */
+  --radius-pill: 999px; /* botões-pílula */
   --space: 1rem;
   --maxw: 68rem;
+}
+
+/* ---------- Paletas por seção (regra 60/30/10) ----------
+   Sobrescrevem só os tokens de cor; a estrutura/tipografia vem do :root.
+   Páginas fora destas chaves (ex.: privacidade) herdam o :root neutro. */
+[data-theme='home'] {
+  /* Decolagem — azul noturno + laranja */
+  --color-bg: #f2f5f8;
+  --color-surface: #ffffff;
+  --color-surface-strong: #122a4a;
+  --color-on-strong: #f2f5f8;
+  --color-text: #122a4a;
+  --color-muted: #4a5a72;
+  --color-link: #122a4a;
+  --color-accent: #ff5a1f;
+  --color-accent-contrast: #ffffff;
+  --color-accent-vivid: var(--color-accent);
+  --color-border: #d8dee6;
+}
+[data-theme='certifications'] {
+  /* Baliza — índigo + vermelho-sinal */
+  --color-bg: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-surface-strong: #2b2d7c;
+  --color-on-strong: #f7f6f2;
+  --color-text: #2b2d7c;
+  --color-muted: #585d82;
+  --color-link: #2b2d7c;
+  --color-accent: #fc1512;
+  --color-accent-contrast: #ffffff;
+  --color-accent-vivid: var(--color-accent);
+  --color-border: #e2e1dc;
+}
+[data-theme='atuacao'] {
+  /* Vinil — ameixa + magenta */
+  --color-bg: #faf6f1;
+  --color-surface: #ffffff;
+  --color-surface-strong: #2e1430;
+  --color-on-strong: #faf6f1;
+  --color-text: #2e1430;
+  --color-muted: #6a5560;
+  --color-link: #2e1430;
+  --color-accent: #ff2e7e;
+  --color-accent-contrast: #ffffff;
+  --color-accent-vivid: var(--color-accent);
+  --color-border: #ece4dc;
+}
+[data-theme='publications'] {
+  /* Matinê — creme + chocolate + framboesa */
+  --color-bg: #fff4e6;
+  --color-surface: #ffffff;
+  --color-surface-strong: #4b2e2b;
+  --color-on-strong: #fff4e6;
+  --color-text: #4b2e2b;
+  --color-muted: #785a55;
+  --color-link: #4b2e2b;
+  --color-accent: #cb0f3c;
+  --color-accent-contrast: #ffffff;
+  --color-accent-vivid: var(--color-accent);
+  --color-border: #efe2cf;
+}
+[data-theme='resources'] {
+  /* Pomar — verde mata + verde neon */
+  --color-bg: #eef2ec;
+  --color-surface: #ffffff;
+  --color-surface-strong: #143b2e;
+  --color-on-strong: #eef2ec;
+  --color-text: #143b2e;
+  --color-muted: #44584e;
+  --color-link: #143b2e;
+  --color-accent: #12d66b;
+  --color-accent-contrast: #06301c;
+  --color-accent-vivid: var(--color-accent);
+  --color-border: #dce7df;
+}
+[data-theme='keynotes'] {
+  /* Saque — grafite + amarelo fluor (ESCURO: tokens invertem) */
+  --color-bg: #222326;
+  --color-surface: #2c2d31;
+  --color-surface-strong: #111113;
+  --color-on-strong: #f2f2f0;
+  --color-text: #f2f2f0;
+  --color-muted: #b9babd;
+  --color-link: #f2f2f0;
+  --color-accent: #ffff00;
+  --color-accent-contrast: #222326;
+  --color-accent-vivid: var(--color-accent);
+  --color-border: #3a3b3f;
 }
 
 /* ---------- Base ---------- */
@@ -71,7 +162,8 @@ img {
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-link);
+  text-decoration: underline;
 }
 
 a:focus-visible,
@@ -82,7 +174,7 @@ button:focus-visible,
   border-radius: 4px;
 }
 
-/* Display type: Oswald condensado para títulos. */
+/* Display type: Fraunces (serifada) para títulos. */
 h1,
 h2,
 h3 {
@@ -91,18 +183,19 @@ h3 {
   line-height: 1.1;
   letter-spacing: 0.01em;
   margin: 0 0 0.5em;
+  color: var(--color-text);
 }
 
-/* Motivo editorial: régua verde de 2px sob os títulos de seção. */
+/* Motivo editorial: régua discreta sob os títulos de seção (não no acento). */
 h2 {
   padding-bottom: 0.45rem;
-  border-bottom: 2px solid var(--color-accent);
+  border-bottom: 1px solid var(--color-border);
 }
 
-/* Título no topo de cada seção: mesmo tamanho e cor do nome no Hero (#hero-name). */
+/* Título no topo de cada seção: grande, na tinta (acento fica só em botões/selos). */
 h2[id$='-title'] {
-  font-size: clamp(2.4rem, 6vw, 3.6rem);
-  color: var(--color-accent);
+  font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+  color: var(--color-text);
 }
 
 /* Rótulo de seção uppercase com tracking largo (utilitário do design-system). */
@@ -113,7 +206,40 @@ h2[id$='-title'] {
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
   font-size: 0.8125rem;
-  color: var(--color-accent);
+  color: var(--color-muted);
+}
+
+/* ---------- Primitivos de apresentação ---------- */
+/* Eyebrow: rótulo de seção maiúsculo em Inter, acima do título grande. */
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin-bottom: 0.6rem;
+}
+
+/* Botão-pílula (CTA). O acento (10%) só aparece aqui e em selos; o texto é
+   grande e bold para passar AA "large" sobre o acento (ver contraste no plano). */
+.btn {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1.15;
+  padding: 0.7rem 1.4rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover {
+  filter: brightness(1.06);
 }
 
 /* ---------- Layout ---------- */
