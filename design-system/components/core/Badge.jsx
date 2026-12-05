@@ -1,23 +1,25 @@
 import React from 'react';
+// Badges são texto pequeno; por isso o preenchimento padrão é o escuro do tema
+// (--color-accent-strong), sempre AA. O acento vivo fica para réguas/botões.
 const tones = {
-  green: { background: 'var(--green-600)', color: '#fff' },
-  tint: { background: 'var(--green-100)', color: 'var(--green-800)' },
-  ink: { background: 'var(--ink-900)', color: '#fff' },
+  green: { background: 'var(--color-accent-strong)', color: 'var(--text-on-strong)' },
+  tint: { background: 'var(--color-accent-tint)', color: 'var(--color-accent-strong)' },
+  ink: { background: 'var(--color-accent-strong)', color: 'var(--text-on-strong)' },
   outline: {
     background: 'transparent',
-    color: 'var(--ink-700)',
-    boxShadow: 'inset 0 0 0 1px var(--line-200)',
+    color: 'var(--text-body)',
+    boxShadow: 'inset 0 0 0 1px var(--border-hair)',
   },
 };
 export function Badge({ tone = 'green', children, style, ...rest }) {
   return (
     <span
       style={{
-        fontFamily: 'var(--font-display)',
+        fontFamily: 'var(--font-body)',
         textTransform: 'uppercase',
         letterSpacing: '0.12em',
         fontSize: '11px',
-        fontWeight: 600,
+        fontWeight: 700,
         padding: '5px 10px',
         borderRadius: 'var(--radius-sm)',
         display: 'inline-block',

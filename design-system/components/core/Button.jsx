@@ -1,39 +1,42 @@
 import React from 'react';
 
 const base = {
-  fontFamily: 'var(--font-display)',
+  fontFamily: 'var(--font-body)',
   textTransform: 'uppercase',
-  letterSpacing: '0.1em',
-  fontWeight: 600,
+  letterSpacing: '0.06em',
+  fontWeight: 700,
   border: '1px solid transparent',
-  borderRadius: 'var(--radius-sm)',
+  borderRadius: 'var(--radius-pill)',
   cursor: 'pointer',
   display: 'inline-flex',
   alignItems: 'center',
   gap: '8px',
-  transition: 'background 150ms ease, color 150ms ease, border-color 150ms ease',
+  transition: 'background 150ms ease, color 150ms ease, border-color 150ms ease, filter 150ms ease',
   lineHeight: 1,
 };
 const sizes = {
-  sm: { padding: '8px 14px', fontSize: '12px' },
-  md: { padding: '12px 20px', fontSize: '13px' },
-  lg: { padding: '15px 28px', fontSize: '15px' },
+  sm: { padding: '10px 18px', fontSize: '14px' },
+  md: { padding: '12px 22px', fontSize: '16px' },
+  lg: { padding: '15px 30px', fontSize: '19px' },
 };
+// Acento vivo (10%) só como preenchimento; o texto é bold. Em acentos de baixo
+// contraste (laranja/magenta/vermelho) o branco só passa AA como "texto grande":
+// use `primary` em md/lg para CTAs. `solidDark` usa o escuro do tema (sempre seguro).
 const variants = {
-  primary: { background: 'var(--green-500)', color: '#fff' },
+  primary: { background: 'var(--color-accent)', color: 'var(--text-on-accent)' },
   secondary: {
     background: 'transparent',
-    color: 'var(--green-700)',
-    borderColor: 'var(--green-700)',
+    color: 'var(--color-accent-strong)',
+    borderColor: 'var(--color-accent-strong)',
   },
-  ghost: { background: 'transparent', color: 'var(--green-700)' },
-  solidDark: { background: 'var(--green-700)', color: '#fff' },
+  ghost: { background: 'transparent', color: 'var(--color-accent-strong)' },
+  solidDark: { background: 'var(--color-accent-strong)', color: 'var(--text-on-strong)' },
 };
 const hovers = {
-  primary: { background: 'var(--green-600)' },
-  secondary: { background: 'var(--green-100)' },
-  ghost: { background: 'var(--green-100)' },
-  solidDark: { background: 'var(--green-800)' },
+  primary: { filter: 'brightness(0.94)' },
+  secondary: { background: 'var(--color-accent-tint)' },
+  ghost: { background: 'var(--color-accent-tint)' },
+  solidDark: { filter: 'brightness(1.1)' },
 };
 
 export function Button({

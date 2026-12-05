@@ -1,4 +1,4 @@
-Uppercase, hard-edged action button — use for CTAs and form actions.
+Uppercase, pill-shaped action button — use for CTAs and form actions.
 
 ```jsx
 <Button variant="primary" size="md">Download report</Button>
@@ -6,4 +6,4 @@ Uppercase, hard-edged action button — use for CTAs and form actions.
 <Button variant="ghost" size="sm">Skip</Button>
 ```
 
-Variants: `primary` (green fill), `secondary` (forest outline), `ghost` (fills with green-100 on hover), `solidDark` (forest fill for use on light). Sizes: `sm|md|lg`. Pass `iconLeft`/`iconRight` (Lucide SVG).
+Variants: `primary` (vivid accent fill — the theme's `--color-accent`; use `md`/`lg` for AA on low-contrast accents), `secondary` (accent-strong outline), `ghost` (fills with `--color-accent-tint` on hover), `solidDark` (accent-strong fill, always safe). Sizes: `sm|md|lg`. Pass `iconLeft`/`iconRight` (Lucide SVG).

@@ -4,8 +4,8 @@ export function Card({ label, title, children, image, topRule = true, style, ...
     <div
       style={{
         background: 'var(--surface-card)',
-        border: '1px solid var(--line-200)',
-        borderTop: topRule ? '4px solid var(--green-500)' : '1px solid var(--line-200)',
+        border: '1px solid var(--border-hair)',
+        borderTop: topRule ? '4px solid var(--color-accent)' : '1px solid var(--border-hair)',
         borderRadius: 'var(--radius-none)',
         overflow: 'hidden',
         ...style,
@@ -16,7 +16,7 @@ export function Card({ label, title, children, image, topRule = true, style, ...
         <div
           style={{
             height: '150px',
-            background: 'var(--paper-100)',
+            background: 'var(--surface-fill)',
             backgroundImage: image ? `url(${image})` : 'none',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
@@ -31,7 +31,7 @@ export function Card({ label, title, children, image, topRule = true, style, ...
               textTransform: 'uppercase',
               letterSpacing: '0.14em',
               fontSize: '12px',
-              color: 'var(--green-600)',
+              color: 'var(--text-muted)',
               marginBottom: '8px',
             }}
           >
