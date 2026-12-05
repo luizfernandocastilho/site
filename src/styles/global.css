@@ -17,16 +17,23 @@
   src: url('/fonts/inter-latin.woff2') format('woff2');
 }
 
-/* ---------- Design tokens (TESTE: tema escuro índigo + verde da marca) ---------- */
+/* ---------- Design tokens — tema base neutro (papel/tinta) ----------
+   Cada seção sobrescreve os tokens de cor em [data-theme="…"] (logo abaixo).
+   Contrato de cor: bg; surface; surface-strong/on-strong (preenchimento "cheio":
+   cards e painéis-slide); text; muted; link (texto interativo SEGURO — não é o
+   acento); accent + accent-contrast (SÓ preenchimento de botão/selo); border. */
 :root {
-  --color-bg: #1c1347; /* índigo profundo (fundo) */
-  --color-surface: #27205a; /* índigo mais claro para cards/superfícies */
-  --color-text: #f3f4f6; /* quase-branco — alto contraste sobre o índigo */
-  --color-muted: #b9b2da; /* lavanda-cinza para texto secundário — ~6.9:1 */
-  --color-accent: #ffb162; /* laranja — decks/links/réguas/rótulos, ~9:1 sobre o fundo */
-  --color-accent-contrast: #160f33; /* índigo quase-preto — texto SOBRE os blocos de acento */
-  --color-accent-vivid: #ffcb93; /* laranja mais claro, só em réguas/blocos decorativos */
-  --color-border: #2d226a; /* linhas/hairlines (índigo-violeta) */
+  --color-bg: #f7f6f2; /* papel */
+  --color-surface: #ffffff; /* cards/superfícies */
+  --color-surface-strong: #22252b; /* preenchimento escuro (card "cheio"/painel-slide) */
+  --color-on-strong: #f4f5f3; /* texto sobre surface-strong */
+  --color-text: #1f2430; /* tinta */
+  --color-muted: #5a6472; /* texto secundário */
+  --color-link: #1f2430; /* texto de link/ação — seguro, nunca o acento */
+  --color-accent: #2b2d7c; /* 10%: só preenchimento de botão/selo */
+  --color-accent-contrast: #ffffff; /* texto SOBRE o acento */
+  --color-accent-vivid: var(--color-accent); /* compat: régua 3px dos painéis */
+  --color-border: #e3e1db; /* linhas/hairlines */
 
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
@@ -34,6 +41,7 @@
 
   --ls-label: 0.14em; /* tracking largo dos rótulos uppercase */
   --radius: 4px; /* cantos retos; raio pequeno só em controles */
+  --radius-pill: 999px; /* botões-pílula */
   --space: 1rem;
   --maxw: 68rem;
 }
@@ -66,7 +74,8 @@ img {
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-link);
+  text-decoration: underline;
 }
 
 a:focus-visible,
@@ -77,7 +86,7 @@ button:focus-visible,
   border-radius: 4px;
 }
 
-/* Display type: Oswald condensado para títulos. */
+/* Display type: Fraunces (serifada) para títulos. */
 h1,
 h2,
 h3 {
@@ -86,18 +95,19 @@ h3 {
   line-height: 1.1;
   letter-spacing: 0.01em;
   margin: 0 0 0.5em;
+  color: var(--color-text);
 }
 
-/* Motivo editorial: régua verde de 2px sob os títulos de seção. */
+/* Motivo editorial: régua discreta sob os títulos de seção (não no acento). */
 h2 {
   padding-bottom: 0.45rem;
-  border-bottom: 2px solid var(--color-accent);
+  border-bottom: 1px solid var(--color-border);
 }
 
-/* Título no topo de cada seção: mesmo tamanho e cor do nome no Hero (#hero-name). */
+/* Título no topo de cada seção: grande, na tinta (acento fica só em botões/selos). */
 h2[id$='-title'] {
   font-size: clamp(2.4rem, 6vw, 3.6rem);
-  color: var(--color-accent);
+  color: var(--color-text);
 }
 
 /* Rótulo de seção uppercase com tracking largo (utilitário do design-system). */
@@ -108,7 +118,7 @@ h2[id$='-title'] {
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
   font-size: 0.8125rem;
-  color: var(--color-accent);
+  color: var(--color-muted);
 }
 
 /* ---------- Layout ---------- */
