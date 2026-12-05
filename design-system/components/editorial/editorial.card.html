@@ -1,0 +1,132 @@
+<!-- @dsCard group="Components" viewport="700x340" name="Editorial — SectionLabel · PullQuote · StatBlock" subtitle="Report primitives" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <style>
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        background: var(--surface-page);
+        color: var(--text-body);
+        padding: 22px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .h {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 11px;
+        color: var(--text-muted);
+        width: 100%;
+        margin: 4px 0;
+      }
+      .btn {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 600;
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        line-height: 1;
+        padding: 12px 20px;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div style="display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start">
+      <div>
+        <span class="h">SectionLabel</span>
+        <div style="display: inline-flex; flex-direction: column; gap: 8px; margin-top: 6px">
+          <span
+            style="
+              font-family: var(--font-display);
+              text-transform: uppercase;
+              letter-spacing: 0.14em;
+              font-size: 13px;
+              font-weight: 600;
+              color: var(--green-600);
+            "
+            >Environment under review</span
+          >
+          <span style="width: 40px; height: 2px; background: var(--green-500)"></span>
+        </div>
+      </div>
+      <div style="max-width: 300px">
+        <span class="h">PullQuote</span>
+        <div
+          aria-hidden="true"
+          style="
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 56px;
+            line-height: 0.7;
+            color: var(--green-500);
+            margin: 6px 0 10px;
+          "
+        >
+          &ldquo;
+        </div>
+        <div
+          style="font-style: italic; font-size: 20px; line-height: 1.4; color: var(--text-heading)"
+        >
+          The consequences of failing to sensibly manage risk are profound and far-reaching.
+        </div>
+        <div
+          style="
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 14px;
+          "
+        >
+          Luiz Castilho, Principal
+        </div>
+      </div>
+      <div style="width: 240px">
+        <span class="h">StatBlock</span>
+        <div style="background: var(--green-700); padding: 24px 26px; color: #fff; margin-top: 6px">
+          <div
+            style="
+              font-family: var(--font-display);
+              text-transform: uppercase;
+              letter-spacing: 0.14em;
+              font-size: 12px;
+              color: var(--green-200);
+            "
+          >
+            Overall budget allocated
+          </div>
+          <div
+            style="
+              font-family: var(--font-display);
+              font-weight: 600;
+              font-size: 40px;
+              line-height: 1;
+              margin-top: 8px;
+            "
+          >
+            USD 1,216.5M
+          </div>
+          <div style="font-size: 13px; line-height: 1.5; margin-top: 10px; color: var(--green-100)">
+            Allocation across the practice for the coming year.
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

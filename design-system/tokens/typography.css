@@ -1,0 +1,27 @@
+:root {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Type scale (print-editorial rhythm) */
+  --fs-display: 64px; /* cover title */
+  --fs-h1: 44px;
+  --fs-h2: 30px;
+  --fs-h3: 22px;
+  --fs-label: 13px; /* green section labels, uppercase */
+  --fs-body: 16px;
+  --fs-small: 13.5px;
+  --fs-caption: 11.5px;
+
+  --lh-tight: 1.02;
+  --lh-heading: 1.1;
+  --lh-body: 1.55;
+
+  --ls-label: 0.14em; /* wide tracking on uppercase labels */
+  --ls-display: 0.01em;
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+}

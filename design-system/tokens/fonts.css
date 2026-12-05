@@ -1,0 +1,4 @@
+/* Brand webfonts (Google Fonts). Identidade da Fase 1:
+   Display: Fraunces (serifada editorial, eixos opsz+wght).
+   Body: Inter (humanista, eixo wght). Ambas com itálico. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:ital,wght@0,100..900;1,100..900&display=swap');

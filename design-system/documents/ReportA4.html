@@ -1,0 +1,299 @@
+<!-- @dsCard group="Documents" viewport="794x620" name="A4 report — cover + spread" subtitle="Editorial annual-report document template" -->
+<!-- @startingPoint section="Documents" subtitle="A4 institutional report" viewport="794x1123" -->
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Luiz Castilho — Relatório A4</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      doc-page:not(:defined) {
+        visibility: hidden;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        color: var(--text-body);
+      }
+      .disp {
+        font-family: var(--font-display);
+      }
+      .label {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-weight: 600;
+      }
+
+      /* full-bleed photo placeholder */
+      .photo {
+        background: linear-gradient(135deg, #3a4a3d, #243026);
+        position: relative;
+      }
+      .photo::after {
+        content: 'PHOTO';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: var(--font-display);
+        letter-spacing: 0.3em;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.32);
+      }
+
+      .pad {
+        padding: 46px 52px 30px;
+      }
+
+      /* editorial body */
+      .kicker {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .kicker .txt {
+        color: var(--green-600);
+        font-size: 13px;
+      }
+      .kicker .rule {
+        width: 40px;
+        height: 2px;
+        background: var(--green-500);
+      }
+      h2.sec {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 30px;
+        line-height: 1.05;
+        color: var(--text-heading);
+        margin: 0 0 18px;
+      }
+      .cols {
+        column-count: 2;
+        column-gap: 34px;
+      }
+      .cols p {
+        margin: 0 0 12px;
+        font-size: 13.5px;
+        line-height: 1.62;
+        text-wrap: pretty;
+        orphans: 3;
+        widows: 3;
+      }
+      .lead::first-letter {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 52px;
+        float: left;
+        line-height: 0.82;
+        padding: 4px 10px 0 0;
+        color: var(--green-600);
+      }
+
+      .stat {
+        background: var(--green-700);
+        color: #fff;
+        padding: 22px 24px;
+        break-inside: avoid;
+        margin: 4px 0 16px;
+      }
+      .stat .label {
+        color: var(--green-200);
+        font-size: 11px;
+      }
+      .stat .num {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 38px;
+        line-height: 1;
+        margin-top: 6px;
+      }
+      .stat p {
+        font-size: 12.5px;
+        line-height: 1.5;
+        margin: 10px 0 0;
+        color: var(--green-100);
+      }
+
+      figure.pull {
+        margin: 0 0 16px;
+        break-inside: avoid;
+      }
+      figure.pull .q {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 52px;
+        line-height: 0.6;
+        color: var(--green-500);
+      }
+      figure.pull blockquote {
+        margin: 8px 0 0;
+        font-style: italic;
+        font-size: 18px;
+        line-height: 1.38;
+        color: var(--text-heading);
+      }
+      figure.pull figcaption {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 12px;
+      }
+
+      .footbar {
+        background: var(--green-500);
+        color: #fff;
+        text-align: center;
+        padding: 10px;
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: 11px;
+      }
+      .runhead {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line-200);
+        padding-bottom: 10px;
+        margin-bottom: 26px;
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-size: 10.5px;
+        color: var(--text-muted);
+      }
+      .page2 {
+        break-before: page;
+      }
+    </style>
+  </head>
+  <body>
+    <doc-page size="a4" orientation="portrait" margin="0">
+      <!-- ============ COVER ============ -->
+      <section style="position: relative; height: 1123px; overflow: hidden">
+        <div class="photo" style="position: absolute; inset: 0"></div>
+        <div
+          style="
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+              120deg,
+              rgba(15, 32, 20, 0.85) 0%,
+              rgba(15, 32, 20, 0.4) 60%,
+              rgba(15, 32, 20, 0.1) 100%
+            );
+          "
+        ></div>
+
+        <div class="label" style="position: absolute; top: 46px; left: 52px">
+          <span style="color: #fff; font-size: 20px">LUIZ</span>
+          <span style="color: var(--green-400); font-size: 20px">CASTILHO</span>
+        </div>
+
+        <div style="position: absolute; left: 52px; top: 300px; color: #fff">
+          <div class="label" style="font-size: 15px; opacity: 0.85">
+            Governança &amp; Gestão de Riscos
+          </div>
+          <div
+            style="width: 420px; height: 2px; background: #fff; opacity: 0.4; margin: 16px 0 18px"
+          ></div>
+          <div class="disp" style="font-size: 74px; font-weight: 600; line-height: 0.94">
+            RELATÓRIO<br /><span style="color: var(--green-400)">ANUAL</span>
+          </div>
+          <div class="disp" style="font-size: 46px; font-weight: 300; margin-top: 10px">2030</div>
+        </div>
+
+        <div
+          style="
+            position: absolute;
+            left: 52px;
+            bottom: 120px;
+            background: var(--green-500);
+            color: #fff;
+            padding: 14px 20px;
+          "
+        >
+          <div class="disp" style="font-size: 19px; font-weight: 600; line-height: 1.05">
+            RUMO A UMA GOVERNANÇA<br />RESILIENTE
+          </div>
+        </div>
+
+        <div
+          class="footbar"
+          style="
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            letter-spacing: 0.24em;
+            font-size: 12px;
+          "
+        >
+          WWW.LUIZCASTILHO.COM
+        </div>
+      </section>
+
+      <!-- ============ INNER SPREAD ============ -->
+      <section class="pad page2">
+        <div class="runhead"><span>Luiz Castilho</span><span>Relatório Anual · 2030</span></div>
+
+        <div class="kicker">
+          <span class="txt label">Apresentação</span><span class="rule"></span>
+        </div>
+        <h2 class="sec">Uma visão de risco que o seu conselho pode defender</h2>
+
+        <div class="cols">
+          <p class="lead">
+            A publicação deste relatório marca o trabalho da prática ao longo do último ciclo.
+            Transformamos sinais dispersos em uma leitura clara de exposição — e em um plano que a
+            liderança pode executar com confiança.
+          </p>
+          <p>
+            Nossa recomendação de cadência de monitoramento é calibrada à maturidade dos seus
+            controles. Onde os controles são novos, medimos com mais frequência; onde estão
+            consolidados, reduzimos o ruído sem perder a cobertura.
+          </p>
+
+          <figure class="pull">
+            <div class="q" aria-hidden="true">&ldquo;</div>
+            <blockquote>
+              Continuidade é um plano que se ensaia, não um documento que se arquiva.
+            </blockquote>
+            <figcaption>Luiz Castilho, Principal</figcaption>
+          </figure>
+
+          <p>
+            Ao longo do ano, estressamos as premissas por trás de cada processo crítico e fechamos
+            as lacunas antes que aparecessem em um incidente. Governança que acompanha o ritmo das
+            suas operações.
+          </p>
+
+          <div class="stat">
+            <div class="label">Processos sob monitoramento contínuo</div>
+            <div class="num">+35</div>
+            <p>
+              Processos críticos trazidos para um regime de monitoramento contínuo de risco neste
+              ciclo.
+            </p>
+          </div>
+
+          <p>
+            A adoção de inteligência artificial aplicada à análise de dados ampliou a antecipação de
+            eventos e reduziu o tempo de resposta entre a detecção e a decisão executiva.
+          </p>
+          <p>
+            Os resultados a seguir consolidam desempenho orçamentário, mandatos de advisory e
+            indicadores de entrega da prática ao longo de 2030.
+          </p>
+        </div>
+
+        <div class="footbar" style="margin: 26px -52px -30px">WWW.LUIZCASTILHO.COM</div>
+      </section>
+    </doc-page>
+    <script src="doc-page.js"></script>
+  </body>
+</html>
