@@ -1,4 +1,4 @@
-<!-- @dsCard group="Colors" viewport="700x150" name="Ink & paper neutrals" subtitle="Warm charcoal text on off-white paper" -->
+<!-- @dsCard group="Colors" viewport="700x150" name="Ink & paper neutrals" subtitle="Tinta e papel do tema base (neutro)" -->
 <!doctype html>
 <html>
   <head>
@@ -12,72 +12,54 @@
         color: var(--text-body);
         padding: 20px;
       }
+      .col {
+        flex: 1;
+      }
+      .sw {
+        height: 74px;
+        border: 1px solid var(--border-hair);
+      }
+      .nm {
+        padding: 6px 4px;
+        font-family: var(--font-display);
+        font-size: 12px;
+      }
+      .hx {
+        padding: 0 4px;
+        font-size: 10.5px;
+        color: var(--text-muted);
+      }
     </style>
   </head>
   <body>
+    <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px">
+      Valores do tema base (neutro). Cada tema sobrescreve estes tokens em <code>data-theme</code>.
+    </div>
     <div style="display: flex; gap: 0">
-      <div style="flex: 1">
-        <div style="height: 74px; background: #1c221d; border: 1px solid var(--line-200)"></div>
-        <div style="padding: 6px 4px; font-family: var(--font-display); font-size: 12px">
-          ink-900
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">
-          heading · #1C221D
-        </div>
+      <div class="col">
+        <div class="sw" style="background: #1f2430"></div>
+        <div class="nm">text-heading</div>
+        <div class="hx">título · #1F2430</div>
       </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #2c332d; border: 1px solid var(--line-200)"></div>
-        <div style="padding: 6px 4px; font-family: var(--font-display); font-size: 12px">
-          ink-700
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">
-          body · #2C332D
-        </div>
+      <div class="col">
+        <div class="sw" style="background: #5a6472"></div>
+        <div class="nm">text-muted</div>
+        <div class="hx">secundário · #5A6472</div>
       </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #55605a; border: 1px solid var(--line-200)"></div>
-        <div style="padding: 6px 4px; font-family: var(--font-display); font-size: 12px">
-          ink-500
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">
-          muted · #55605A
-        </div>
+      <div class="col">
+        <div class="sw" style="background: #e3e1db"></div>
+        <div class="nm">border-hair</div>
+        <div class="hx">linha · #E3E1DB</div>
       </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #dde1da; border: 1px solid var(--line-200)"></div>
-        <div style="padding: 6px 4px; font-family: var(--font-display); font-size: 12px">
-          line-200
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">
-          border · #DDE1DA
-        </div>
+      <div class="col">
+        <div class="sw" style="background: #f7f6f2"></div>
+        <div class="nm">surface-page</div>
+        <div class="hx">papel · #F7F6F2</div>
       </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #edefea; border: 1px solid var(--line-200)"></div>
-        <div style="padding: 6px 4px; font-family: var(--font-display); font-size: 12px">
-          paper-100
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">
-          fill · #EDEFEA
-        </div>
-      </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #f6f7f4; border: 1px solid var(--line-200)"></div>
-        <div style="padding: 6px 4px; font-family: var(--font-display); font-size: 12px">
-          paper-50
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">
-          page · #F6F7F4
-        </div>
-      </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #ffffff; border: 1px solid var(--line-200)"></div>
-        <div style="padding: 6px 4px; font-family: var(--font-display); font-size: 12px">
-          paper-0
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">
-          card · #FFFFFF
-        </div>
+      <div class="col">
+        <div class="sw" style="background: #ffffff"></div>
+        <div class="nm">surface-card</div>
+        <div class="hx">card · #FFFFFF</div>
       </div>
     </div>
   </body>

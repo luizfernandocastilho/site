@@ -1,4 +1,4 @@
-<!-- @dsCard group="Colors" viewport="700x150" name="Brand green scale" subtitle="Grass to forest — the single dominant accent" -->
+<!-- @dsCard group="Colors" viewport="700x360" name="Paletas por tema" subtitle="Seis paletas selecionáveis por data-theme (60/30/10)" -->
 <!doctype html>
 <html>
   <head>
@@ -12,153 +12,110 @@
         color: var(--text-body);
         padding: 20px;
       }
+      .pal {
+        display: flex;
+        align-items: stretch;
+        gap: 0;
+        margin-bottom: 10px;
+        border: 1px solid var(--border-hair);
+      }
+      .name {
+        width: 190px;
+        flex: 0 0 auto;
+        padding: 12px 14px;
+      }
+      .name b {
+        font-family: var(--font-display);
+        font-size: 17px;
+      }
+      .name span {
+        display: block;
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+      .sw {
+        flex: 1;
+        min-height: 56px;
+        display: flex;
+        align-items: flex-end;
+        padding: 6px 8px;
+        font-size: 10.5px;
+      }
     </style>
   </head>
   <body>
-    <div style="display: flex; gap: 0">
-      <div style="flex: 1">
-        <div style="height: 74px; background: #eff6ee"></div>
-        <div
-          style="
-            padding: 6px 4px;
-            font-family: var(--font-display);
-            font-size: 12px;
-            letter-spacing: 0.06em;
-          "
-        >
-          50
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">#EFF6EE</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px">
+      Cada documento escolhe uma paleta com <code>data-theme</code>. Fundo (60%) · tinta/escuro
+      (30%) · acento vivo (10%, só preenchimento).
+    </div>
+
+    <div class="pal" data-theme="home">
+      <div class="name"><b>Decolagem</b><span>home · azul + laranja</span></div>
+      <div class="sw" style="background: var(--surface-page); color: var(--text-heading)">page</div>
+      <div class="sw" style="background: var(--color-accent-strong); color: var(--text-on-strong)">
+        strong
       </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #dceedb"></div>
-        <div
-          style="
-            padding: 6px 4px;
-            font-family: var(--font-display);
-            font-size: 12px;
-            letter-spacing: 0.06em;
-          "
-        >
-          100
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">#DCEEDB</div>
-      </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #b9ddb7"></div>
-        <div
-          style="
-            padding: 6px 4px;
-            font-family: var(--font-display);
-            font-size: 12px;
-            letter-spacing: 0.06em;
-          "
-        >
-          200
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">#B9DDB7</div>
-      </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #8ecb8c"></div>
-        <div
-          style="
-            padding: 6px 4px;
-            font-family: var(--font-display);
-            font-size: 12px;
-            letter-spacing: 0.06em;
-          "
-        >
-          300
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">#8ECB8C</div>
-      </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #66bb63"></div>
-        <div
-          style="
-            padding: 6px 4px;
-            font-family: var(--font-display);
-            font-size: 12px;
-            letter-spacing: 0.06em;
-          "
-        >
-          400
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">#66BB63</div>
-      </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #4fb055"></div>
-        <div
-          style="
-            padding: 6px 4px;
-            font-family: var(--font-display);
-            font-size: 12px;
-            letter-spacing: 0.06em;
-          "
-        >
-          500
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">#4FB055</div>
-      </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #3e9a47"></div>
-        <div
-          style="
-            padding: 6px 4px;
-            font-family: var(--font-display);
-            font-size: 12px;
-            letter-spacing: 0.06em;
-          "
-        >
-          600
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">#3E9A47</div>
-      </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #2f7a3a"></div>
-        <div
-          style="
-            padding: 6px 4px;
-            font-family: var(--font-display);
-            font-size: 12px;
-            letter-spacing: 0.06em;
-          "
-        >
-          700
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">#2F7A3A</div>
-      </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #235c2d"></div>
-        <div
-          style="
-            padding: 6px 4px;
-            font-family: var(--font-display);
-            font-size: 12px;
-            letter-spacing: 0.06em;
-          "
-        >
-          800
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">#235C2D</div>
-      </div>
-      <div style="flex: 1">
-        <div style="height: 74px; background: #163c1e"></div>
-        <div
-          style="
-            padding: 6px 4px;
-            font-family: var(--font-display);
-            font-size: 12px;
-            letter-spacing: 0.06em;
-          "
-        >
-          900
-        </div>
-        <div style="padding: 0 4px; font-size: 10.5px; color: var(--text-muted)">#163C1E</div>
+      <div class="sw" style="background: var(--color-accent); color: var(--text-on-accent)">
+        #FF5A1F
       </div>
     </div>
-    <div style="margin-top: 10px; font-size: 12px; color: var(--text-muted)">
-      500 = primary accent · 700 = solid fills / reversed panels
+
+    <div class="pal" data-theme="certifications">
+      <div class="name"><b>Baliza</b><span>certifications · índigo + vermelho</span></div>
+      <div class="sw" style="background: var(--surface-page); color: var(--text-heading)">page</div>
+      <div class="sw" style="background: var(--color-accent-strong); color: var(--text-on-strong)">
+        strong
+      </div>
+      <div class="sw" style="background: var(--color-accent); color: var(--text-on-accent)">
+        #FC1512
+      </div>
+    </div>
+
+    <div class="pal" data-theme="atuacao">
+      <div class="name"><b>Vinil</b><span>atuacao · ameixa + magenta</span></div>
+      <div class="sw" style="background: var(--surface-page); color: var(--text-heading)">page</div>
+      <div class="sw" style="background: var(--color-accent-strong); color: var(--text-on-strong)">
+        strong
+      </div>
+      <div class="sw" style="background: var(--color-accent); color: var(--text-on-accent)">
+        #FF2E7E
+      </div>
+    </div>
+
+    <div class="pal" data-theme="publications">
+      <div class="name"><b>Matinê</b><span>publications · creme + framboesa</span></div>
+      <div class="sw" style="background: var(--surface-page); color: var(--text-heading)">page</div>
+      <div class="sw" style="background: var(--color-accent-strong); color: var(--text-on-strong)">
+        strong
+      </div>
+      <div class="sw" style="background: var(--color-accent); color: var(--text-on-accent)">
+        #CB0F3C
+      </div>
+    </div>
+
+    <div class="pal" data-theme="resources">
+      <div class="name"><b>Pomar</b><span>resources · verde</span></div>
+      <div class="sw" style="background: var(--surface-page); color: var(--text-heading)">page</div>
+      <div class="sw" style="background: var(--color-accent-strong); color: var(--text-on-strong)">
+        strong
+      </div>
+      <div class="sw" style="background: var(--color-accent); color: var(--text-on-accent)">
+        #12D66B
+      </div>
+    </div>
+
+    <div class="pal" data-theme="keynotes">
+      <div class="name">
+        <b>Saque</b><span>keynotes · grafite + amarelo (escuro, só slides)</span>
+      </div>
+      <div class="sw" style="background: var(--surface-page); color: var(--text-heading)">page</div>
+      <div class="sw" style="background: var(--color-accent-strong); color: var(--text-on-strong)">
+        strong
+      </div>
+      <div class="sw" style="background: var(--color-accent); color: var(--text-on-accent)">
+        #FFFF00
+      </div>
     </div>
   </body>
 </html>
