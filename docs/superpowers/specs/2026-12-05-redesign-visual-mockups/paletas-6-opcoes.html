@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>6 paletas para decidir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Inter:wght@400;500;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #dedee1;
+        font-family: Inter, system-ui, sans-serif;
+        color: #1a1a1a;
+        padding: 28px 20px 80px;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .intro h1 {
+        font-weight: 900;
+        font-size: 25px;
+        letter-spacing: -0.02em;
+        margin: 0 0 6px;
+      }
+      .intro p {
+        color: #55555c;
+        font-size: 15px;
+        max-width: 840px;
+        margin: 0 0 4px;
+        line-height: 1.5;
+      }
+      .hint {
+        font-size: 13px;
+        color: #8a8a92;
+        margin-top: 10px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-top: 24px;
+      }
+      .dir {
+        border-radius: 14px;
+        overflow: hidden;
+        cursor: pointer;
+        border: 3px solid transparent;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+        transition:
+          transform 0.15s,
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .dir:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+      }
+      .dir.selected {
+        border-color: #111;
+        box-shadow:
+          0 0 0 4px rgba(0, 0, 0, 0.3),
+          0 14px 34px rgba(0, 0, 0, 0.22);
+      }
+      .tag {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 14px;
+        background: #1a1a1a;
+        color: #eee;
+        font-size: 12px;
+      }
+      .tag b {
+        font-weight: 800;
+      }
+      .tag .src {
+        font-size: 10px;
+        opacity: 0.55;
+      }
+      .chips {
+        display: flex;
+        gap: 4px;
+      }
+      .sw {
+        width: 15px;
+        height: 15px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+
+      .mock {
+        padding: 0;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 20px;
+      }
+      .logo {
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        font-size: 17px;
+      }
+      .nav {
+        display: flex;
+        gap: 12px;
+        font-size: 10.5px;
+      }
+      .nav .active {
+        font-weight: 800;
+      }
+      .hero {
+        padding: 18px 20px 22px;
+      }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 10px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: inline-block;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        margin-bottom: 10px;
+      }
+      .h1 {
+        font-family: 'Fraunces';
+        font-weight: 900;
+        font-size: 34px;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        margin: 0 0 10px;
+      }
+      .lead {
+        font-size: 12px;
+        line-height: 1.5;
+        max-width: 360px;
+        margin: 0 0 15px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 0 20px 20px;
+      }
+      .card {
+        border-radius: 10px;
+        padding: 13px;
+        min-height: 86px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .clabel {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 700;
+        opacity: 0.85;
+      }
+      .ctitle {
+        font-family: 'Fraunces';
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 1.08;
+      }
+
+      /* ---------- 1 SAQUE ---------- */
+      .saque {
+        background: #222326;
+        color: #f2f2f0;
+      }
+      .saque .nav {
+        color: #b9babd;
+      }
+      .saque .nav .active,
+      .saque .logo,
+      .saque .eyebrow {
+        color: #f2f2f0;
+      }
+      .saque .lead {
+        color: #b9babd;
+      }
+      .saque .btn,
+      .saque .badge {
+        background: #ffff00;
+        color: #222326;
+      }
+      .saque .card.c1 {
+        background: #2c2d31;
+        color: #f2f2f0;
+      }
+      .saque .card.c2 {
+        background: #f2f2f0;
+        color: #222326;
+      }
+      /* ---------- 2 MATINÊ ---------- */
+      .matine {
+        background: #fff4e6;
+        color: #4b2e2b;
+      }
+      .matine .nav {
+        color: #7a5c57;
+      }
+      .matine .nav .active,
+      .matine .logo,
+      .matine .eyebrow {
+        color: #4b2e2b;
+      }
+      .matine .lead {
+        color: #6b514d;
+      }
+      .matine .btn,
+      .matine .badge {
+        background: #cb0f3c;
+        color: #fff4e6;
+      }
+      .matine .card.c1 {
+        background: #4b2e2b;
+        color: #fff4e6;
+      }
+      .matine .card.c2 {
+        background: #fff;
+        color: #4b2e2b;
+      }
+      .matine .card.c2 .clabel {
+        color: #cb0f3c;
+      }
+      /* ---------- 3 BALIZA ---------- */
+      .baliza {
+        background: #f7f6f2;
+        color: #2b2d7c;
+      }
+      .baliza .nav {
+        color: #6b6c94;
+      }
+      .baliza .nav .active,
+      .baliza .logo,
+      .baliza .eyebrow {
+        color: #2b2d7c;
+      }
+      .baliza .lead {
+        color: #4a4c74;
+      }
+      .baliza .btn {
+        background: #fc1512;
+        color: #fff;
+        font-size: 14px;
+      }
+      .baliza .badge {
+        background: #2b2d7c;
+        color: #f7f6f2;
+      }
+      .baliza .card.c1 {
+        background: #2b2d7c;
+        color: #f7f6f2;
+      }
+      .baliza .card.c2 {
+        background: #fff;
+        color: #2b2d7c;
+        border: 1px solid #e2e1dc;
+      }
+      /* ---------- 4 POMAR (nova) ---------- */
+      .pomar {
+        background: #eef2ec;
+        color: #143b2e;
+      }
+      .pomar .nav {
+        color: #5a7466;
+      }
+      .pomar .nav .active,
+      .pomar .logo,
+      .pomar .eyebrow {
+        color: #143b2e;
+      }
+      .pomar .lead {
+        color: #3f5a4e;
+      }
+      .pomar .btn {
+        background: #12d66b;
+        color: #0a2a1e;
+      }
+      .pomar .badge {
+        background: #143b2e;
+        color: #eef2ec;
+      }
+      .pomar .card.c1 {
+        background: #143b2e;
+        color: #eef2ec;
+      }
+      .pomar .card.c2 {
+        background: #fff;
+        color: #143b2e;
+      }
+      .pomar .card.c2 .clabel {
+        color: #0f9e52;
+      }
+      /* ---------- 5 DECOLAGEM (nova) ---------- */
+      .decol {
+        background: #f2f5f8;
+        color: #122a4a;
+      }
+      .decol .nav {
+        color: #5e7290;
+      }
+      .decol .nav .active,
+      .decol .logo,
+      .decol .eyebrow {
+        color: #122a4a;
+      }
+      .decol .lead {
+        color: #3c4f6a;
+      }
+      .decol .btn,
+      .decol .badge {
+        background: #ff5a1f;
+        color: #fff;
+      }
+      .decol .card.c1 {
+        background: #122a4a;
+        color: #f2f5f8;
+      }
+      .decol .card.c2 {
+        background: #fff;
+        color: #122a4a;
+        border: 1px solid #dde3ea;
+      }
+      /* ---------- 6 VINIL (nova) ---------- */
+      .vinil {
+        background: #faf6f1;
+        color: #2e1430;
+      }
+      .vinil .nav {
+        color: #6b5470;
+      }
+      .vinil .nav .active,
+      .vinil .logo,
+      .vinil .eyebrow {
+        color: #2e1430;
+      }
+      .vinil .lead {
+        color: #56425b;
+      }
+      .vinil .btn,
+      .vinil .badge {
+        background: #ff2e7e;
+        color: #fff;
+      }
+      .vinil .card.c1 {
+        background: #2e1430;
+        color: #faf6f1;
+      }
+      .vinil .card.c2 {
+        background: #fff;
+        color: #2e1430;
+      }
+      .vinil .card.c2 .clabel {
+        color: #ff2e7e;
+      }
+
+      @media (max-width: 800px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .nav {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="intro">
+        <h1>Seis paletas para você decidir</h1>
+        <p>
+          As três do post do Daniel + três novas que criei no mesmo estilo (alto contraste, regra
+          60/30/10). Mesma tipografia e o mesmo conteúdo de página em todas, pra você comparar só a
+          <b>cor</b>. As novas acrescentam verde, laranja e magenta às três originais.
+        </p>
+        <p class="hint">
+          Clique na(s) que mais gostar. Depois decidimos: uma paleta pro site inteiro, ou uma por
+          seção. Quando/se o quanova chegar, a gente só acrescenta mais opções.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="dir" data-choice="saque" onclick="toggleSelect(this)">
+          <div class="tag">
+            <span><b>1. Saque</b> <span class="src">· do post</span></span
+            ><span class="chips"
+              ><span class="sw" style="background: #222326"></span
+              ><span class="sw" style="background: #f2f2f0"></span
+              ><span class="sw" style="background: #ffff00"></span
+            ></span>
+          </div>
+          <div class="mock saque">
+            <div class="topbar">
+              <div class="logo">LC</div>
+              <div class="nav">
+                <span class="active">Início</span><span>Certificações</span><span>Artigos</span
+                ><span>Palestras</span>
+              </div>
+            </div>
+            <div class="hero">
+              <span class="eyebrow">Início</span>
+              <div class="h1">Gestão que<br />vira prática.</div>
+              <p class="lead">Processos, inovação e setor público — da estratégia à execução.</p>
+              <span class="btn">Conhecer →</span>
+            </div>
+            <div class="cards">
+              <div class="card c1">
+                <div class="clabel">Perfil</div>
+                <div class="ctitle">Quem sou</div>
+              </div>
+              <div class="card c2">
+                <div class="clabel">Atuação</div>
+                <div class="ctitle">O que faço</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dir" data-choice="matine" onclick="toggleSelect(this)">
+          <div class="tag">
+            <span><b>2. Matinê</b> <span class="src">· do post</span></span
+            ><span class="chips"
+              ><span class="sw" style="background: #fff4e6"></span
+              ><span class="sw" style="background: #4b2e2b"></span
+              ><span class="sw" style="background: #cb0f3c"></span
+            ></span>
+          </div>
+          <div class="mock matine">
+            <div class="topbar">
+              <div class="logo">LC</div>
+              <div class="nav">
+                <span class="active">Início</span><span>Certificações</span><span>Artigos</span
+                ><span>Palestras</span>
+              </div>
+            </div>
+            <div class="hero">
+              <span class="eyebrow">Início</span>
+              <div class="h1">Gestão que<br />vira prática.</div>
+              <p class="lead">Processos, inovação e setor público — da estratégia à execução.</p>
+              <span class="btn">Conhecer →</span>
+            </div>
+            <div class="cards">
+              <div class="card c1">
+                <div class="clabel">Perfil</div>
+                <div class="ctitle">Quem sou</div>
+              </div>
+              <div class="card c2">
+                <div class="clabel">Atuação</div>
+                <div class="ctitle">O que faço</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dir" data-choice="baliza" onclick="toggleSelect(this)">
+          <div class="tag">
+            <span><b>3. Baliza</b> <span class="src">· do post</span></span
+            ><span class="chips"
+              ><span class="sw" style="background: #f7f6f2"></span
+              ><span class="sw" style="background: #2b2d7c"></span
+              ><span class="sw" style="background: #fc1512"></span
+            ></span>
+          </div>
+          <div class="mock baliza">
+            <div class="topbar">
+              <div class="logo">LC</div>
+              <div class="nav">
+                <span class="active">Início</span><span>Certificações</span><span>Artigos</span
+                ><span>Palestras</span>
+              </div>
+            </div>
+            <div class="hero">
+              <span class="eyebrow">Início</span>
+              <div class="h1">Gestão que<br />vira prática.</div>
+              <p class="lead">Processos, inovação e setor público — da estratégia à execução.</p>
+              <span class="btn">Conhecer →</span>
+            </div>
+            <div class="cards">
+              <div class="card c1">
+                <div class="clabel">Perfil</div>
+                <div class="ctitle">Quem sou</div>
+              </div>
+              <div class="card c2">
+                <div class="clabel">Atuação</div>
+                <div class="ctitle">O que faço</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dir" data-choice="pomar" onclick="toggleSelect(this)">
+          <div class="tag">
+            <span><b>4. Pomar</b> <span class="src">· nova (verde)</span></span
+            ><span class="chips"
+              ><span class="sw" style="background: #eef2ec"></span
+              ><span class="sw" style="background: #143b2e"></span
+              ><span class="sw" style="background: #12d66b"></span
+            ></span>
+          </div>
+          <div class="mock pomar">
+            <div class="topbar">
+              <div class="logo">LC</div>
+              <div class="nav">
+                <span class="active">Início</span><span>Certificações</span><span>Artigos</span
+                ><span>Palestras</span>
+              </div>
+            </div>
+            <div class="hero">
+              <span class="eyebrow">Início</span>
+              <div class="h1">Gestão que<br />vira prática.</div>
+              <p class="lead">Processos, inovação e setor público — da estratégia à execução.</p>
+              <span class="btn">Conhecer →</span>
+            </div>
+            <div class="cards">
+              <div class="card c1">
+                <div class="clabel">Perfil</div>
+                <div class="ctitle">Quem sou</div>
+              </div>
+              <div class="card c2">
+                <div class="clabel">Atuação</div>
+                <div class="ctitle">O que faço</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dir" data-choice="decolagem" onclick="toggleSelect(this)">
+          <div class="tag">
+            <span><b>5. Decolagem</b> <span class="src">· nova (laranja)</span></span
+            ><span class="chips"
+              ><span class="sw" style="background: #f2f5f8"></span
+              ><span class="sw" style="background: #122a4a"></span
+              ><span class="sw" style="background: #ff5a1f"></span
+            ></span>
+          </div>
+          <div class="mock decol">
+            <div class="topbar">
+              <div class="logo">LC</div>
+              <div class="nav">
+                <span class="active">Início</span><span>Certificações</span><span>Artigos</span
+                ><span>Palestras</span>
+              </div>
+            </div>
+            <div class="hero">
+              <span class="eyebrow">Início</span>
+              <div class="h1">Gestão que<br />vira prática.</div>
+              <p class="lead">Processos, inovação e setor público — da estratégia à execução.</p>
+              <span class="btn">Conhecer →</span>
+            </div>
+            <div class="cards">
+              <div class="card c1">
+                <div class="clabel">Perfil</div>
+                <div class="ctitle">Quem sou</div>
+              </div>
+              <div class="card c2">
+                <div class="clabel">Atuação</div>
+                <div class="ctitle">O que faço</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dir" data-choice="vinil" onclick="toggleSelect(this)">
+          <div class="tag">
+            <span><b>6. Vinil</b> <span class="src">· nova (magenta)</span></span
+            ><span class="chips"
+              ><span class="sw" style="background: #faf6f1"></span
+              ><span class="sw" style="background: #2e1430"></span
+              ><span class="sw" style="background: #ff2e7e"></span
+            ></span>
+          </div>
+          <div class="mock vinil">
+            <div class="topbar">
+              <div class="logo">LC</div>
+              <div class="nav">
+                <span class="active">Início</span><span>Certificações</span><span>Artigos</span
+                ><span>Palestras</span>
+              </div>
+            </div>
+            <div class="hero">
+              <span class="eyebrow">Início</span>
+              <div class="h1">Gestão que<br />vira prática.</div>
+              <p class="lead">Processos, inovação e setor público — da estratégia à execução.</p>
+              <span class="btn">Conhecer →</span>
+            </div>
+            <div class="cards">
+              <div class="card c1">
+                <div class="clabel">Perfil</div>
+                <div class="ctitle">Quem sou</div>
+              </div>
+              <div class="card c2">
+                <div class="clabel">Atuação</div>
+                <div class="ctitle">O que faço</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
