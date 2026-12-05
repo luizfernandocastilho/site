@@ -1,25 +1,20 @@
 /* ---------- Webfonts (self-hosted, subset Latin, woff2 variável) ---------- */
-/* Derivadas de design-system/fonts (Oswald + Source Sans 3). Base '/' → paths absolutos. */
+/* Fraunces (display, eixos opsz+wght) + Inter (corpo, eixos opsz+wght). Base '/' → paths
+   absolutos. Subset latin (Google Fonts); itálico é sintetizado pelo navegador (sem face
+   dedicada) para manter o orçamento de performance. */
 @font-face {
-  font-family: 'Oswald';
+  font-family: 'Fraunces';
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/oswald-latin.woff2') format('woff2');
+  src: url('/fonts/fraunces-latin.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Source Sans 3';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/source-sans-3-latin.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Source Sans 3';
-  font-style: italic;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('/fonts/source-sans-3-italic-latin.woff2') format('woff2');
+  src: url('/fonts/inter-latin.woff2') format('woff2');
 }
 
 /* ---------- Design tokens (TESTE: tema escuro índigo + verde da marca) ---------- */
@@ -33,8 +28,8 @@
   --color-accent-vivid: #ffcb93; /* laranja mais claro, só em réguas/blocos decorativos */
   --color-border: #2d226a; /* linhas/hairlines (índigo-violeta) */
 
-  --font-display: 'Oswald', 'Barlow Semi Condensed', system-ui, sans-serif;
-  --font-body: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-body); /* compat: tokens antigos */
 
   --ls-label: 0.14em; /* tracking largo dos rótulos uppercase */
