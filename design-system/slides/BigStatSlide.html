@@ -1,0 +1,143 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Big stat slide" subtitle="Headline number with supporting stats" -->
+<!doctype html>
+<html data-theme="resources">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      .slide {
+        width: 1280px;
+        height: 720px;
+        background: var(--surface-card);
+        font-family: var(--font-body);
+        color: var(--text-body);
+        position: relative;
+        overflow: hidden;
+      }
+      .disp {
+        font-family: var(--font-display);
+      }
+      .label {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-weight: 600;
+      }
+      .photo {
+        background: linear-gradient(135deg, #3a3f45, #23262b);
+        position: relative;
+      }
+      .photo::after {
+        content: 'PHOTO';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: var(--font-display);
+        letter-spacing: 0.3em;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.35);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide">
+      <div style="position: absolute; left: 64px; top: 80px">
+        <span class="label" style="color: var(--text-muted); font-size: 14px"
+          >Budget performance</span
+        >
+      </div>
+      <div
+        style="
+          position: absolute;
+          left: 64px;
+          top: 150px;
+          right: 64px;
+          display: grid;
+          grid-template-columns: 1.1fr 0.9fr;
+          gap: 56px;
+          align-items: center;
+        "
+      >
+        <div>
+          <div
+            class="disp"
+            style="
+              font-size: 150px;
+              font-weight: 700;
+              line-height: 0.85;
+              color: var(--color-accent-strong);
+            "
+          >
+            USD 1.2B
+          </div>
+          <div
+            style="
+              font-size: 18px;
+              line-height: 1.6;
+              color: var(--text-body);
+              max-width: 520px;
+              margin-top: 20px;
+            "
+          >
+            Overall budget allocated across the practice for the coming cycle — up on prior years
+            and weighted toward continuity and AI-governance mandates.
+          </div>
+        </div>
+        <div style="display: grid; gap: 18px">
+          <div
+            style="
+              border: 1px solid var(--border-hair);
+              border-top: 4px solid var(--color-accent);
+              padding: 22px 24px;
+            "
+          >
+            <div class="label" style="color: var(--text-muted); font-size: 12px">
+              Advisory mandates
+            </div>
+            <div
+              class="disp"
+              style="font-size: 44px; font-weight: 600; color: var(--text-heading); margin-top: 6px"
+            >
+              128
+            </div>
+          </div>
+          <div
+            style="
+              border: 1px solid var(--border-hair);
+              border-top: 4px solid var(--color-accent);
+              padding: 22px 24px;
+            "
+          >
+            <div class="label" style="color: var(--text-muted); font-size: 12px">
+              On-time delivery
+            </div>
+            <div
+              class="disp"
+              style="font-size: 44px; font-weight: 600; color: var(--text-heading); margin-top: 6px"
+            >
+              96%
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          background: var(--color-accent);
+          height: 14px;
+        "
+      ></div>
+    </div>
+  </body>
+</html>

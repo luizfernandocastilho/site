@@ -1,0 +1,140 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Content slide" subtitle="Label + heading, two columns, side stat" -->
+<!doctype html>
+<html data-theme="publications">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      .slide {
+        width: 1280px;
+        height: 720px;
+        background: var(--surface-card);
+        font-family: var(--font-body);
+        color: var(--text-body);
+        position: relative;
+        overflow: hidden;
+      }
+      .disp {
+        font-family: var(--font-display);
+      }
+      .label {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-weight: 600;
+      }
+      .photo {
+        background: linear-gradient(135deg, #3a3f45, #23262b);
+        position: relative;
+      }
+      .photo::after {
+        content: 'PHOTO';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: var(--font-display);
+        letter-spacing: 0.3em;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.35);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide">
+      <div style="position: absolute; left: 64px; top: 64px; right: 64px">
+        <div style="display: inline-flex; flex-direction: column; gap: 10px">
+          <span class="label" style="color: var(--text-muted); font-size: 14px"
+            >Powering a response</span
+          >
+          <span style="width: 44px; height: 2px; background: var(--color-accent)"></span>
+        </div>
+        <div
+          class="disp"
+          style="
+            font-size: 44px;
+            font-weight: 600;
+            color: var(--text-heading);
+            line-height: 1.05;
+            margin: 20px 0 34px;
+            max-width: 900px;
+          "
+        >
+          Governance that keeps pace with your operations
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 340px; gap: 40px">
+          <div style="font-size: 16px; line-height: 1.6; color: var(--text-body)">
+            Our advisory practice recommends a monitoring cadence tuned to the maturity of your
+            controls. We turn scattered signals into a defensible view of exposure, and a plan your
+            board can act on.
+          </div>
+          <div style="font-size: 16px; line-height: 1.6; color: var(--text-body)">
+            Continuity is a plan you rehearse, not a document you file. We stress-test the
+            assumptions behind each critical process and close the gaps before they surface in an
+            incident.
+          </div>
+          <div
+            style="
+              background: var(--color-accent-strong);
+              color: var(--text-on-strong);
+              padding: 26px;
+            "
+          >
+            <div
+              class="label"
+              style="
+                color: color-mix(in srgb, var(--text-on-strong) 72%, transparent);
+                font-size: 12px;
+              "
+            >
+              Coverage
+            </div>
+            <div
+              class="disp"
+              style="font-size: 52px; font-weight: 600; line-height: 1; margin-top: 8px"
+            >
+              +35
+            </div>
+            <div
+              style="
+                font-size: 13.5px;
+                line-height: 1.5;
+                margin-top: 12px;
+                color: color-mix(in srgb, var(--text-on-strong) 72%, transparent);
+              "
+            >
+              critical processes brought under continuous risk monitoring this year.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="
+          position: absolute;
+          bottom: 34px;
+          left: 64px;
+          right: 64px;
+          border-top: 1px solid var(--border-hair);
+          padding-top: 12px;
+          display: flex;
+          justify-content: space-between;
+        "
+        class="label"
+      >
+        <span style="color: var(--text-muted); font-size: 11px; letter-spacing: 0.2em"
+          >LUIZ CASTILHO</span
+        >
+        <span style="color: var(--text-muted); font-size: 11px; letter-spacing: 0.2em"
+          >ANNUAL REVIEW 2030</span
+        >
+      </div>
+    </div>
+  </body>
+</html>

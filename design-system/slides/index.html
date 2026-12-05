@@ -1,0 +1,84 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Slide deck — overview" subtitle="All five templates" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        background: var(--surface-fill);
+        padding: 24px;
+      }
+      h1 {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-heading);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16/9;
+        border: 1px solid var(--border-hair);
+        overflow: hidden;
+        background: var(--surface-card);
+      }
+      iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1280px;
+        height: 720px;
+        border: 0;
+        transform-origin: top left;
+      }
+      .cap {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 12px;
+        color: var(--text-muted);
+        margin: 8px 0 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Luiz Castilho — Slide templates</h1>
+    <div class="grid" id="g"></div>
+    <script>
+      const slides = [
+        ['TitleSlide.html', 'Title'],
+        ['SectionDivider.html', 'Section divider'],
+        ['ContentSlide.html', 'Content'],
+        ['BigStatSlide.html', 'Big stat'],
+        ['QuoteSlide.html', 'Quote'],
+      ];
+      const g = document.getElementById('g');
+      for (const [src, cap] of slides) {
+        const d = document.createElement('div');
+        d.innerHTML =
+          '<div class="cap">' +
+          cap +
+          '</div><div class="frame"><iframe src="' +
+          src +
+          '" scrolling="no"></iframe></div>';
+        g.appendChild(d);
+      }
+      function fit() {
+        document.querySelectorAll('.frame').forEach((fr) => {
+          const f = fr.querySelector('iframe');
+          f.style.transform = 'scale(' + fr.clientWidth / 1280 + ')';
+        });
+      }
+      window.addEventListener('resize', fit);
+      setTimeout(fit, 60);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+:root {
+  /* ---- Contrato semântico — tema base neutro (papel/tinta) ----
+     Cada deck/relatório sobrescreve em [data-theme] (abaixo). Documentos fora
+     dessas chaves herdam este neutro. --color-accent é SÓ preenchimento
+     (botão/selo/régua); texto interativo usa --color-link; flourishes em
+     --color-accent-strong. --surface-fill e --color-accent-tint derivam por
+     color-mix dos tokens do tema (auto-ajustam por paleta). */
+  --surface-page: #f7f6f2;
+  --surface-card: #ffffff;
+  --surface-fill: color-mix(in srgb, var(--surface-page) 92%, var(--text-heading) 8%);
+  --color-accent: #2b2d7c;
+  --color-accent-strong: #22252b;
+  --color-accent-tint: color-mix(in srgb, var(--color-accent) 15%, var(--surface-card));
+  --text-heading: #1f2430;
+  --text-body: #1f2430;
+  --text-muted: #5a6472;
+  --text-on-accent: #ffffff;
+  --text-on-strong: #f4f5f3;
+  --color-link: #1f2430;
+  --border-hair: #e3e1db;
+
+  /* Overlay used on full-bleed photos (dark bottom protection gradient) */
+  --overlay-photo: linear-gradient(180deg, rgba(15, 20, 25, 0) 30%, rgba(10, 14, 20, 0.72) 100%);
+}
+
+/* ---- Paletas por documento (mesmos hex da Fase 1) ---- */
+[data-theme='home'] {
+  /* Decolagem — azul noturno + laranja */
+  --surface-page: #f2f5f8;
+  --surface-card: #ffffff;
+  --color-accent: #ff5a1f;
+  --color-accent-strong: #122a4a;
+  --text-heading: #122a4a;
+  --text-body: #122a4a;
+  --text-muted: #4a5a72;
+  --text-on-accent: #ffffff;
+  --text-on-strong: #f2f5f8;
+  --color-link: #122a4a;
+  --border-hair: #d8dee6;
+}
+[data-theme='certifications'] {
+  /* Baliza — índigo + vermelho-sinal */
+  --surface-page: #f7f6f2;
+  --surface-card: #ffffff;
+  --color-accent: #fc1512;
+  --color-accent-strong: #2b2d7c;
+  --text-heading: #2b2d7c;
+  --text-body: #2b2d7c;
+  --text-muted: #585d82;
+  --text-on-accent: #ffffff;
+  --text-on-strong: #f7f6f2;
+  --color-link: #2b2d7c;
+  --border-hair: #e2e1dc;
+}
+[data-theme='atuacao'] {
+  /* Vinil — ameixa + magenta */
+  --surface-page: #faf6f1;
+  --surface-card: #ffffff;
+  --color-accent: #ff2e7e;
+  --color-accent-strong: #2e1430;
+  --text-heading: #2e1430;
+  --text-body: #2e1430;
+  --text-muted: #6a5560;
+  --text-on-accent: #ffffff;
+  --text-on-strong: #faf6f1;
+  --color-link: #2e1430;
+  --border-hair: #ece4dc;
+}
+[data-theme='publications'] {
+  /* Matinê — creme + chocolate + framboesa */
+  --surface-page: #fff4e6;
+  --surface-card: #ffffff;
+  --color-accent: #cb0f3c;
+  --color-accent-strong: #4b2e2b;
+  --text-heading: #4b2e2b;
+  --text-body: #4b2e2b;
+  --text-muted: #785a55;
+  --text-on-accent: #ffffff;
+  --text-on-strong: #fff4e6;
+  --color-link: #4b2e2b;
+  --border-hair: #efe2cf;
+}
+[data-theme='resources'] {
+  /* Pomar — verde mata + verde neon */
+  --surface-page: #eef2ec;
+  --surface-card: #ffffff;
+  --color-accent: #12d66b;
+  --color-accent-strong: #143b2e;
+  --text-heading: #143b2e;
+  --text-body: #143b2e;
+  --text-muted: #44584e;
+  --text-on-accent: #06301c;
+  --text-on-strong: #eef2ec;
+  --color-link: #143b2e;
+  --border-hair: #dce7df;
+}
+[data-theme='keynotes'] {
+  /* Saque — grafite + amarelo fluor (ESCURO; só slides) */
+  --surface-page: #222326;
+  --surface-card: #2c2d31;
+  --color-accent: #ffff00;
+  --color-accent-strong: #111113;
+  --text-heading: #f2f2f0;
+  --text-body: #f2f2f0;
+  --text-muted: #b9babd;
+  --text-on-accent: #222326;
+  --text-on-strong: #f2f2f0;
+  --color-link: #f2f2f0;
+  --border-hair: #3a3b3f;
+}
