@@ -191,8 +191,13 @@ const dashboards = defineCollection({
     title: z.string(),
     description_pt: z.string().optional(),
     description_en: z.string().optional(),
+    // `cover` = capa do deck na lista; `lateral` = imagem da faixa lateral da landing.
     cover: z.string().optional(),
+    lateral: z.string().optional(),
     url: z.string().url().optional(),
+    // `fileId` = artigo em PDF com gate de e-mail (ver convenção no topo). O binário
+    // vive no backend como `<fileId>.pdf`; a landing mostra o formulário nome/e-mail.
+    fileId: z.string().optional(),
     order: z.number().optional(),
   }),
 });

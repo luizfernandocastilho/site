@@ -13,7 +13,7 @@ import { runMigrations } from './migrate.js';
  */
 
 // Coleções do site que podem ter arquivos gated.
-const COLLECTIONS = ['articles', 'keynotes', 'livros', 'relatorios'];
+const COLLECTIONS = ['articles', 'keynotes', 'livros', 'relatorios', 'dashboards'];
 
 // Conteúdo do site: no container é o mount read-only; em dev, ../src/content (cwd = api/).
 const CONTENT_DIR = process.env.CONTENT_DIR || resolve(process.cwd(), '../src/content');
