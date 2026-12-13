@@ -181,6 +181,22 @@ const relatorios = defineCollection({
     }),
 });
 
+// Dashboards — painéis hospedados externamente. Cada item vira um deck na página
+// Dashboards que abre a landing page do painel (painel + artigo). `url` é o endereço
+// externo do painel; `cover` a capa do deck. Título único (nome próprio, bilíngue não
+// se aplica). Um item por arquivo.
+const dashboards = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/dashboards' }),
+  schema: z.object({
+    title: z.string(),
+    description_pt: z.string().optional(),
+    description_en: z.string().optional(),
+    cover: z.string().optional(),
+    url: z.string().url().optional(),
+    order: z.number().optional(),
+  }),
+});
+
 // Strings de interface — um arquivo por idioma (pt.json, en.json).
 const ui = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/ui' }),
@@ -198,5 +214,6 @@ export const collections = {
   atuacao,
   livros,
   relatorios,
+  dashboards,
   ui,
 };
