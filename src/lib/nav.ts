@@ -48,6 +48,12 @@ export const NAV_CHILDREN: Record<string, NavChild[]> = {
       slugs: { pt: 'analises-e-relatorios', en: 'analyses-and-reports' },
       icon: 'report',
     },
+    {
+      key: 'dashboards',
+      labelKey: 'navPubDashboards',
+      slugs: { pt: 'dashboards', en: 'dashboards' },
+      icon: 'dashboard',
+    },
   ],
 };
 
