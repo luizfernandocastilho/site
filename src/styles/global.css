@@ -17,23 +17,26 @@
   src: url('/fonts/inter-latin.woff2') format('woff2');
 }
 
-/* ---------- Design tokens — tema base neutro (papel/tinta) ----------
-   Cada seção sobrescreve os tokens de cor em [data-theme="…"] (logo abaixo).
+/* ---------- Design tokens — paleta única "Decolagem" (azul-noturno + laranja) ----------
+   Identidade visual unificada: TODAS as seções compartilham a paleta da página
+   "Início" (ver #281). O layout e a tipografia já vêm daqui; não há mais override
+   de cor por seção. O atributo [data-theme="…"] segue no <html> (inofensivo) e o
+   navKey continua marcando o item ativo do menu.
    Contrato de cor: bg; surface; surface-strong/on-strong (preenchimento "cheio":
    cards e painéis-slide); text; muted; link (texto interativo SEGURO — não é o
    acento); accent + accent-contrast (SÓ preenchimento de botão/selo); border. */
 :root {
-  --color-bg: #f7f6f2; /* papel */
+  --color-bg: #f2f5f8; /* papel */
   --color-surface: #ffffff; /* cards/superfícies */
-  --color-surface-strong: #22252b; /* preenchimento escuro (card "cheio"/painel-slide) */
-  --color-on-strong: #f4f5f3; /* texto sobre surface-strong */
-  --color-text: #1f2430; /* tinta */
-  --color-muted: #5a6472; /* texto secundário */
-  --color-link: #1f2430; /* texto de link/ação — seguro, nunca o acento */
-  --color-accent: #2b2d7c; /* 10%: só preenchimento de botão/selo */
+  --color-surface-strong: #122a4a; /* preenchimento escuro (card "cheio"/painel-slide) */
+  --color-on-strong: #f2f5f8; /* texto sobre surface-strong */
+  --color-text: #122a4a; /* tinta (azul-noturno) */
+  --color-muted: #4a5a72; /* texto secundário */
+  --color-link: #122a4a; /* texto de link/ação — seguro, nunca o acento */
+  --color-accent: #ff5a1f; /* 10%: só preenchimento de botão/selo (laranja) */
   --color-accent-contrast: #ffffff; /* texto SOBRE o acento */
   --color-accent-vivid: var(--color-accent); /* compat: régua 3px dos painéis */
-  --color-border: #e3e1db; /* linhas/hairlines */
+  --color-border: #d8dee6; /* linhas/hairlines */
 
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
@@ -44,94 +47,6 @@
   --radius-pill: 999px; /* botões-pílula */
   --space: 1rem;
   --maxw: 68rem;
-}
-
-/* ---------- Paletas por seção (regra 60/30/10) ----------
-   Sobrescrevem só os tokens de cor; a estrutura/tipografia vem do :root.
-   Páginas fora destas chaves (ex.: privacidade) herdam o :root neutro. */
-[data-theme='home'] {
-  /* Decolagem — azul noturno + laranja */
-  --color-bg: #f2f5f8;
-  --color-surface: #ffffff;
-  --color-surface-strong: #122a4a;
-  --color-on-strong: #f2f5f8;
-  --color-text: #122a4a;
-  --color-muted: #4a5a72;
-  --color-link: #122a4a;
-  --color-accent: #ff5a1f;
-  --color-accent-contrast: #ffffff;
-  --color-accent-vivid: var(--color-accent);
-  --color-border: #d8dee6;
-}
-[data-theme='certifications'] {
-  /* Baliza — índigo + vermelho-sinal */
-  --color-bg: #f7f6f2;
-  --color-surface: #ffffff;
-  --color-surface-strong: #2b2d7c;
-  --color-on-strong: #f7f6f2;
-  --color-text: #2b2d7c;
-  --color-muted: #585d82;
-  --color-link: #2b2d7c;
-  --color-accent: #fc1512;
-  --color-accent-contrast: #ffffff;
-  --color-accent-vivid: var(--color-accent);
-  --color-border: #e2e1dc;
-}
-[data-theme='atuacao'] {
-  /* Vinil — ameixa + magenta */
-  --color-bg: #faf6f1;
-  --color-surface: #ffffff;
-  --color-surface-strong: #2e1430;
-  --color-on-strong: #faf6f1;
-  --color-text: #2e1430;
-  --color-muted: #6a5560;
-  --color-link: #2e1430;
-  --color-accent: #ff2e7e;
-  --color-accent-contrast: #ffffff;
-  --color-accent-vivid: var(--color-accent);
-  --color-border: #ece4dc;
-}
-[data-theme='publications'] {
-  /* Matinê — creme + chocolate + framboesa */
-  --color-bg: #fff4e6;
-  --color-surface: #ffffff;
-  --color-surface-strong: #4b2e2b;
-  --color-on-strong: #fff4e6;
-  --color-text: #4b2e2b;
-  --color-muted: #785a55;
-  --color-link: #4b2e2b;
-  --color-accent: #cb0f3c;
-  --color-accent-contrast: #ffffff;
-  --color-accent-vivid: var(--color-accent);
-  --color-border: #efe2cf;
-}
-[data-theme='resources'] {
-  /* Pomar — verde mata + verde neon */
-  --color-bg: #eef2ec;
-  --color-surface: #ffffff;
-  --color-surface-strong: #143b2e;
-  --color-on-strong: #eef2ec;
-  --color-text: #143b2e;
-  --color-muted: #44584e;
-  --color-link: #143b2e;
-  --color-accent: #12d66b;
-  --color-accent-contrast: #06301c;
-  --color-accent-vivid: var(--color-accent);
-  --color-border: #dce7df;
-}
-[data-theme='keynotes'] {
-  /* Saque — grafite + amarelo fluor (ESCURO: tokens invertem) */
-  --color-bg: #222326;
-  --color-surface: #2c2d31;
-  --color-surface-strong: #111113;
-  --color-on-strong: #f2f2f0;
-  --color-text: #f2f2f0;
-  --color-muted: #b9babd;
-  --color-link: #f2f2f0;
-  --color-accent: #ffff00;
-  --color-accent-contrast: #222326;
-  --color-accent-vivid: var(--color-accent);
-  --color-border: #3a3b3f;
 }
 
 /* ---------- Base ---------- */
