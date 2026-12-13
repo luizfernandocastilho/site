@@ -189,6 +189,10 @@ const dashboards = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/dashboards' }),
   schema: z.object({
     title: z.string(),
+    // Título em duas linhas na landing: `acronym` (sigla, no topo) + `subtitle` (nome
+    // por extenso, abaixo, em uma linha). Opcionais; sem eles, usa `title`.
+    acronym: z.string().optional(),
+    subtitle: z.string().optional(),
     description_pt: z.string().optional(),
     description_en: z.string().optional(),
     // `cover` = capa do deck na lista; `lateral` = imagem da faixa lateral da landing.
