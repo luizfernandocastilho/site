@@ -189,6 +189,15 @@ const counterpartHref = dashboardUrl(otherLocale(locale), dashboard.slug);
     padding-top: 1.75rem;
     border-top: 1px solid var(--color-border);
   }
+  /* Sem a régua global do h2 logo abaixo do título da seção, aqui. */
+  .iag-article h2 {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  /* Botão de envio centralizado no box (só nesta landing). */
+  .iag-article :global(.gate button) {
+    align-self: center;
+  }
   .area-soon {
     margin-top: 0.75rem;
     color: var(--color-muted);
