@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getUi, getProfile } from '../lib/content';
+import { NAV_ITEMS, NAV_CHILDREN, navChildUrl, dashboardUrl } from '../lib/nav';
+import { withBase } from '../lib/paths';
+import { t, otherLocale, type Locale } from '../lib/i18n';
+
+interface Dashboard {
+  slug: string;
+  title: string;
+  description_pt?: string;
+  description_en?: string;
+  cover?: string;
+  url?: string;
+  order?: number;
+}
+
+interface Props {
+  locale: Locale;
+  dashboard: Dashboard;
+}
+
+const { locale, dashboard } = Astro.props;
+const { strings, fallback } = await getUi(locale);
+const profile = await getProfile();
+
+const description = locale === 'pt' ? dashboard.description_pt : dashboard.description_en;
+const sectionLabel = t(strings, 'sectionDashboards', fallback);
+const pageTitle = `${dashboard.title} · ${profile?.name ?? 'Site Pessoal'}`;
+
+const base = import.meta.env.BASE_URL;
+const coverSrc = dashboard.cover
+  ? dashboard.cover.startsWith('http')
+    ? dashboard.cover
+    : withBase(dashboard.cover, base)
+  : null;
+
+// Lista de Dashboards (sub-item de Publicações) — para o link "voltar".
+const parent = NAV_ITEMS.find((i) => i.key === 'publications')!;
+const dashboardsChild = NAV_CHILDREN['publications'].find((c) => c.key === 'dashboards')!;
+const listUrl = navChildUrl(parent, dashboardsChild, locale);
+// Toggle de idioma preserva esta landing (mesmo slug nos dois idiomas).
+const counterpartHref = dashboardUrl(otherLocale(locale), dashboard.slug);
+---
+
+<BaseLayout
+  locale={locale}
+  title={pageTitle}
+  description={description ?? dashboard.title}
+  strings={strings}
+  fallback={fallback}
+  navKey="publications"
+  counterpartHref={counterpartHref}
+>
+  <section class="section">
+    <div class="container area">
+      <p class="section-label">{sectionLabel}</p>
+      <h1>{dashboard.title}</h1>
+      {description && <p class="area-lead">{description}</p>}
+
+      {
+        coverSrc && (
+          <img
+            class="area-cover"
+            src={coverSrc}
+            alt={dashboard.title}
+            width="790"
+            height="470"
+            loading="lazy"
+          />
+        )
+      }
+
+      {
+        dashboard.url && (
+          <a
+            class="area-download"
+            href={dashboard.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="external-link"
+            data-umami-event-url={dashboard.url}
+          >
+            {t(strings, 'dashboardOpen', fallback)}
+            <span aria-hidden="true"> →</span>
+          </a>
+        )
+      }
+
+      <div class="area-article">
+        <h2>{t(strings, 'dashboardArticle', fallback)}</h2>
+        <p class="area-soon">{t(strings, 'pageContentSoon', fallback)}</p>
+      </div>
+
+      <p class="area-back">
+        <a href={listUrl}>← {t(strings, 'dashboardsBack', fallback)}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .area {
+    max-width: 48rem;
+  }
+  .area-lead {
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .area-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1.5rem;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+  }
+  /* Painel externo — botão sólido destacado (CTA) que abre o dashboard. */
+  .area-download {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.75rem 1.4rem;
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1875rem;
+  }
+  .area-download:hover {
+    filter: brightness(1.08);
+  }
+  .area-article {
+    margin-top: 2.5rem;
+  }
+  .area-soon {
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+  }
+  .area-back {
+    margin-top: 2.5rem;
+  }
+  .area-back a {
+    color: var(--color-muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .area-back a:hover {
+    color: var(--color-text);
+  }
+</style>

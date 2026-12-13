@@ -1,0 +1,16 @@
+---
+import DashboardPage from '../../../../components/DashboardPage.astro';
+import { getDashboards } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  const dashboards = await getDashboards();
+  return dashboards.map((dashboard) => ({
+    params: { slug: dashboard.slug },
+    props: { dashboard },
+  }));
+}
+
+const { dashboard } = Astro.props;
+---
+
+<DashboardPage locale="en" dashboard={dashboard} />

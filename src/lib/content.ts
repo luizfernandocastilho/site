@@ -73,4 +73,13 @@ export async function getAtuacao() {
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 }
 
+/** Dashboards ordenados por `order` (asc). Inclui `slug` (id do arquivo) para as
+ *  landing pages individuais e os links dos decks. */
+export async function getDashboards() {
+  const all = await getCollection('dashboards');
+  return all
+    .map((e) => ({ slug: e.id, ...e.data }))
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+
 export { DEFAULT_LOCALE, type Locale };

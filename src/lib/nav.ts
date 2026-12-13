@@ -97,3 +97,11 @@ export function atuacaoAreaUrl(locale: Locale, slug: string): string {
 export function navChildUrl(parent: NavItem, child: NavChild, locale: Locale): string {
   return getRelativeLocaleUrl(locale, `${parent.slugs[locale]}/${child.slugs[locale]}`);
 }
+
+/** URL (base-prefixada) da landing de um dashboard, no idioma dado. O sub-slug
+ *  `dashboards` é o mesmo nos dois idiomas; só muda o prefixo da seção pai
+ *  (`publicacoes` em PT, `publications` em EN). */
+export function dashboardUrl(locale: Locale, slug: string): string {
+  const parent = NAV_ITEMS.find((i) => i.key === 'publications')!;
+  return getRelativeLocaleUrl(locale, `${parent.slugs[locale]}/dashboards/${slug}`);
+}
