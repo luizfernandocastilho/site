@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import DownloadGate from './DownloadGate.astro';
 import { getUi, getProfile } from '../lib/content';
 import { NAV_ITEMS, NAV_CHILDREN, navChildUrl, dashboardUrl } from '../lib/nav';
 import { withBase } from '../lib/paths';
@@ -11,7 +12,9 @@ interface Dashboard {
   description_pt?: string;
   description_en?: string;
   cover?: string;
+  lateral?: string;
   url?: string;
+  fileId?: string;
   order?: number;
 }
 
@@ -29,10 +32,10 @@ const sectionLabel = t(strings, 'sectionDashboards', fallback);
 const pageTitle = `${dashboard.title} · ${profile?.name ?? 'Site Pessoal'}`;
 
 const base = import.meta.env.BASE_URL;
-const coverSrc = dashboard.cover
-  ? dashboard.cover.startsWith('http')
-    ? dashboard.cover
-    : withBase(dashboard.cover, base)
+const lateralSrc = dashboard.lateral
+  ? dashboard.lateral.startsWith('http')
+    ? dashboard.lateral
+    : withBase(dashboard.lateral, base)
   : null;
 
 // Lista de Dashboards (sub-item de Publicações) — para o link "voltar".
@@ -52,56 +55,99 @@ const counterpartHref = dashboardUrl(otherLocale(locale), dashboard.slug);
   navKey="publications"
   counterpartHref={counterpartHref}
 >
-  <section class="section">
-    <div class="container area">
-      <p class="section-label">{sectionLabel}</p>
-      <h1>{dashboard.title}</h1>
-      {description && <p class="area-lead">{description}</p>}
+  <div class={`iag-hero${lateralSrc ? ' has-media' : ''}`}>
+    {
+      lateralSrc && (
+        <div
+          class="iag-hero-media"
+          style={`background-image: url('${lateralSrc}')`}
+          aria-hidden="true"
+        />
+      )
+    }
+    <div class="iag-hero-content">
+      <div class="iag-hero-inner">
+        <p class="section-label">{sectionLabel}</p>
+        <h1>{dashboard.title}</h1>
+        {description && <p class="area-lead">{description}</p>}
 
-      {
-        coverSrc && (
-          <img
-            class="area-cover"
-            src={coverSrc}
-            alt={dashboard.title}
-            width="790"
-            height="470"
-            loading="lazy"
-          />
-        )
-      }
+        {
+          dashboard.url && (
+            <a
+              class="area-download"
+              href={dashboard.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-umami-event="external-link"
+              data-umami-event-url={dashboard.url}
+            >
+              {t(strings, 'dashboardOpen', fallback)}
+              <span aria-hidden="true"> →</span>
+            </a>
+          )
+        }
 
-      {
-        dashboard.url && (
-          <a
-            class="area-download"
-            href={dashboard.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-umami-event="external-link"
-            data-umami-event-url={dashboard.url}
-          >
-            {t(strings, 'dashboardOpen', fallback)}
-            <span aria-hidden="true"> →</span>
-          </a>
-        )
-      }
+        <div class="iag-article">
+          <h2>{t(strings, 'dashboardArticle', fallback)}</h2>
+          {
+            dashboard.fileId ? (
+              <DownloadGate
+                id={`gate-${dashboard.fileId}`}
+                fileId={dashboard.fileId}
+                locale={locale}
+                strings={strings}
+                fallback={fallback}
+              />
+            ) : (
+              <p class="area-soon">{t(strings, 'pageContentSoon', fallback)}</p>
+            )
+          }
+        </div>
 
-      <div class="area-article">
-        <h2>{t(strings, 'dashboardArticle', fallback)}</h2>
-        <p class="area-soon">{t(strings, 'pageContentSoon', fallback)}</p>
+        <p class="area-back">
+          <a href={listUrl}>← {t(strings, 'dashboardsBack', fallback)}</a>
+        </p>
       </div>
-
-      <p class="area-back">
-        <a href={listUrl}>← {t(strings, 'dashboardsBack', fallback)}</a>
-      </p>
     </div>
-  </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .area {
-    max-width: 48rem;
+  /* Landing do dashboard: a imagem cobre o fundo (toda a altura, ancorada à esquerda),
+     semitransparente, e o conteúdo (título, botão do painel e formulário do PDF) fica
+     SOBREPOSTO à imagem. Os campos ficam nítidos porque os inputs têm fundo sólido e
+     há um leve painel translúcido atrás do bloco. */
+  .iag-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+  .iag-hero-media {
+    position: absolute;
+    inset: 0;
+    background-position: left center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    /* Transparente o suficiente para o conteúdo sobreposto ficar nítido. */
+    opacity: 0.5;
+    z-index: 0;
+  }
+  .iag-hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3rem);
+  }
+  .iag-hero-inner {
+    width: 100%;
+    max-width: 34rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    /* Painel translúcido: deixa a imagem transparecer, mas garante contraste dos textos. */
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    backdrop-filter: blur(3px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
   }
   .area-lead {
     margin-top: 0.75rem;
@@ -109,19 +155,10 @@ const counterpartHref = dashboardUrl(otherLocale(locale), dashboard.slug);
     font-size: 1.05rem;
     line-height: 1.6;
   }
-  .area-cover {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-top: 1.5rem;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border: 1px solid var(--color-border);
-  }
   /* Painel externo — botão sólido destacado (CTA) que abre o dashboard. */
   .area-download {
     display: inline-block;
-    margin-top: 2rem;
+    margin-top: 1.75rem;
     padding: 0.75rem 1.4rem;
     background: var(--color-accent);
     color: var(--color-accent-contrast);
@@ -133,8 +170,10 @@ const counterpartHref = dashboardUrl(otherLocale(locale), dashboard.slug);
   .area-download:hover {
     filter: brightness(1.08);
   }
-  .area-article {
+  .iag-article {
     margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-border);
   }
   .area-soon {
     margin-top: 0.75rem;
@@ -150,5 +189,12 @@ const counterpartHref = dashboardUrl(otherLocale(locale), dashboard.slug);
   }
   .area-back a:hover {
     color: var(--color-text);
+  }
+
+  /* No mobile o painel ocupa a largura toda; a imagem segue como fundo sobreposto. */
+  @media (max-width: 820px) {
+    .iag-hero-inner {
+      max-width: none;
+    }
   }
 </style>

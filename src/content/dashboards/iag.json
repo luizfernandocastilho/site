@@ -1,6 +1,8 @@
 {
   "title": "Índice de Alinhamento com o Governo - IAG",
   "cover": "/dashboards/iag.webp",
+  "lateral": "/dashboards/lateral_pagina.avif",
   "url": "https://iag.luizcastilho.com/",
+  "fileId": "iag",
   "order": 1
 }
