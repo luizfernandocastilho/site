@@ -23,6 +23,8 @@ interface FileEntry {
   id: string;
   title: string;
   filename: string;
+  // Link do painel/dashboard (coleção `dashboards`): enviado no e-mail junto do PDF.
+  boardUrl: string | null;
 }
 
 /** Varre as coleções de conteúdo e devolve um registro por item com `fileId`. */
@@ -40,7 +42,9 @@ export function collectFiles(): FileEntry[] {
         (typeof item.title_pt === 'string' && item.title_pt) ||
         (typeof item.title === 'string' && item.title) ||
         fileId;
-      byId.set(fileId, { id: fileId, title, filename: `${fileId}.pdf` });
+      // Só dashboards têm painel; `url` ali é o endereço do painel externo.
+      const boardUrl = col === 'dashboards' && typeof item.url === 'string' ? item.url : null;
+      byId.set(fileId, { id: fileId, title, filename: `${fileId}.pdf`, boardUrl });
     }
   }
   return [...byId.values()];
@@ -51,10 +55,10 @@ export async function seed(): Promise<FileEntry[]> {
   const files = collectFiles();
   for (const f of files) {
     await pool.query(
-      `INSERT INTO files (id, title, filename, mime)
-       VALUES ($1, $2, $3, 'application/pdf')
-       ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, filename = EXCLUDED.filename`,
-      [f.id, f.title, f.filename],
+      `INSERT INTO files (id, title, filename, mime, board_url)
+       VALUES ($1, $2, $3, 'application/pdf', $4)
+       ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, filename = EXCLUDED.filename, board_url = EXCLUDED.board_url`,
+      [f.id, f.title, f.filename, f.boardUrl],
     );
   }
   return files;

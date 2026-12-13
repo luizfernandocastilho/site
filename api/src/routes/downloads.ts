@@ -21,6 +21,7 @@ interface FileRow {
   title: string;
   filename: string;
   mime: string;
+  board_url: string | null;
 }
 
 interface LeadRow {
@@ -52,7 +53,7 @@ export async function downloadRoutes(app: FastifyInstance): Promise<void> {
     }
 
     const { rows } = await query<FileRow>(
-      'SELECT id, title, filename, mime FROM files WHERE id = $1',
+      'SELECT id, title, filename, mime, board_url FROM files WHERE id = $1',
       [fileId],
     );
     const file = rows[0];
@@ -71,7 +72,14 @@ export async function downloadRoutes(app: FastifyInstance): Promise<void> {
 
     const url = `${config.publicBaseUrl}/downloads/${token}`;
     try {
-      await sendDownloadLink({ to: email, name, fileTitle: file.title, url, locale });
+      await sendDownloadLink({
+        to: email,
+        name,
+        fileTitle: file.title,
+        url,
+        locale,
+        boardUrl: file.board_url,
+      });
     } catch (err) {
       // O lead já está salvo; não expomos o detalhe ao usuário.
       request.log.error({ err }, 'falha ao enviar e-mail do download');
