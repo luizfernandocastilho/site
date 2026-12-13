@@ -20,6 +20,8 @@ interface DownloadEmail {
   fileTitle: string;
   url: string;
   locale: 'pt' | 'en';
+  // Link do painel/dashboard (opcional): enviado junto do link do PDF.
+  boardUrl?: string | null;
 }
 
 export async function sendDownloadLink(msg: DownloadEmail): Promise<void> {
@@ -33,11 +35,25 @@ export async function sendDownloadLink(msg: DownloadEmail): Promise<void> {
     ? 'O link é pessoal e expira em alguns dias.'
     : 'This link is personal and expires in a few days.';
   const btnLabel = pt ? 'Baixar o arquivo' : 'Download the file';
+  const board = msg.boardUrl ?? null;
+  const boardLine = pt ? 'E aqui está o link para abrir o painel interativo:' : 'And here is the link to open the interactive dashboard:';
+  const boardBtnLabel = pt ? 'Abrir o painel' : 'Open the dashboard';
   const siteHost = config.siteUrl.replace(/^https?:\/\//, '');
   const footer = pt
     ? `Você recebeu este e-mail porque solicitou um download em ${siteHost}.`
     : `You received this email because you requested a download at ${siteHost}.`;
-  const text = `${greeting},\n\n${line}\n${msg.url}\n\n${note}\n\n— Luiz Castilho · ${siteHost}`;
+  const text =
+    `${greeting},\n\n${line}\n${msg.url}\n` +
+    (board ? `\n${boardLine}\n${board}\n` : '') +
+    `\n${note}\n\n— Luiz Castilho · ${siteHost}`;
+  // Bloco opcional do painel (HTML), espelhando o botão do PDF.
+  const boardHtml = board
+    ? `<p style="margin:0 0 22px;font-size:16px;line-height:1.5">${boardLine}</p>
+      <p style="margin:0 0 22px">
+        <a href="${board}" style="display:inline-block;background:#2f7a3a;color:#ffffff;text-decoration:none;font-weight:600;font-size:16px;padding:12px 22px;border-radius:8px">${boardBtnLabel}</a>
+      </p>
+      <p style="margin:0 0 22px;color:#8a938e;font-size:12px;word-break:break-all">${board}</p>`
+    : '';
   // HTML enxuto, com marca; estilos inline (clientes de e-mail ignoram CSS externo).
   const html = `<div style="margin:0;padding:24px;background:#f4f6f5;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1c211f">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;background:#ffffff;border:1px solid #e2e6e4;border-radius:10px;overflow:hidden">
@@ -48,8 +64,9 @@ export async function sendDownloadLink(msg: DownloadEmail): Promise<void> {
       <p style="margin:0 0 22px">
         <a href="${msg.url}" style="display:inline-block;background:#2f7a3a;color:#ffffff;text-decoration:none;font-weight:600;font-size:16px;padding:12px 22px;border-radius:8px">${btnLabel}</a>
       </p>
+      <p style="margin:0 0 22px;color:#8a938e;font-size:12px;word-break:break-all">${msg.url}</p>
+      ${boardHtml}
       <p style="margin:0 0 6px;color:#55605a;font-size:13px;line-height:1.5">${note}</p>
-      <p style="margin:0;color:#8a938e;font-size:12px;word-break:break-all">${msg.url}</p>
     </td></tr>
     <tr><td style="padding:18px 32px 26px;border-top:1px solid #eef1f0">
       <p style="margin:0;color:#8a938e;font-size:12px;line-height:1.5">— Luiz Castilho · ${footer}</p>

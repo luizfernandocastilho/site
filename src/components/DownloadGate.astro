@@ -8,9 +8,11 @@ interface Props {
   locale: Locale;
   strings: Record<string, string>;
   fallback: Record<string, string>;
+  // Texto de abertura; quando omitido, usa a string compartilhada `gateIntro`.
+  intro?: string;
 }
 
-const { id, fileId, locale, strings, fallback } = Astro.props;
+const { id, fileId, locale, strings, fallback, intro } = Astro.props;
 
 // URL pública do backend (embutida no build; ver .env.example). Fallback evita
 // `action="undefined/..."` quando a env não está definida (ex.: CI/Lighthouse).
@@ -24,7 +26,7 @@ const consentId = `${id}-consent`;
 ---
 
 <form class="gate" method="POST" action={action}>
-  <p class="gate-intro">{t(strings, 'gateIntro', fallback)}</p>
+  <p class="gate-intro">{intro ?? t(strings, 'gateIntro', fallback)}</p>
   <input type="hidden" name="file_id" value={fileId} />
   <input type="hidden" name="locale" value={locale} />
 

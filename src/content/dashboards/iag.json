@@ -1,5 +1,7 @@
 {
   "title": "Índice de Alinhamento com o Governo - IAG",
+  "acronym": "IAG",
+  "subtitle": "Índice de Alinhamento com o Governo",
   "cover": "/dashboards/iag.webp",
   "lateral": "/dashboards/lateral_pagina.avif",
   "url": "https://iag.luizcastilho.com/",
