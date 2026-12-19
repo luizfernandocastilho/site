@@ -83,4 +83,10 @@ export async function getDashboards() {
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 }
 
+/** Catálogo de instrumentos (download livre) de um livro, por slug; null se não houver. */
+export async function getInstrumentos(slug: string) {
+  const entry = await getEntry('instrumentos', slug);
+  return entry?.data ?? null;
+}
+
 export { DEFAULT_LOCALE, type Locale };

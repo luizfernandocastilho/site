@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DownloadGate from './DownloadGate.astro';
-import { getUi, getProfile } from '../lib/content';
+import BookInstruments from './BookInstruments.astro';
+import { getUi, getProfile, getInstrumentos } from '../lib/content';
 import { NAV_ITEMS, NAV_CHILDREN, navChildUrl, bookUrl } from '../lib/nav';
 import { withBase } from '../lib/paths';
 import { t, otherLocale, type Locale } from '../lib/i18n';
@@ -30,6 +31,9 @@ interface Props {
 const { locale, book } = Astro.props;
 const { strings, fallback } = await getUi(locale);
 const profile = await getProfile();
+// Catálogo de instrumentos (download livre por parte); quando presente, substitui o
+// gate de e-mail e é renderizado como seção própria abaixo do hero.
+const instrumentos = await getInstrumentos(book.slug);
 
 const description = locale === 'pt' ? book.description_pt : book.description_en;
 const pageTitle = `${book.title} · ${profile?.name ?? 'Site Pessoal'}`;
@@ -99,7 +103,11 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
         <div class="book-article">
           <h2>{t(strings, 'livroLandingArticle', fallback)}</h2>
           {
-            book.fileId ? (
+            instrumentos ? (
+              <p class="book-jump">
+                <a href="#instrumentos">{t(strings, 'livroInstrumentosJump', fallback)}</a>
+              </p>
+            ) : book.fileId ? (
               <DownloadGate
                 id={`gate-${book.fileId}`}
                 fileId={book.fileId}
@@ -124,6 +132,19 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
       </div>
     </div>
   </div>
+
+  {
+    instrumentos && (
+      <BookInstruments
+        id="instrumentos"
+        partes={instrumentos.partes}
+        locale={locale}
+        base={base}
+        strings={strings}
+        fallback={fallback}
+      />
+    )
+  }
 </BaseLayout>
 
 <style>
@@ -251,6 +272,18 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
   .area-soon {
     margin-top: 0.75rem;
     color: var(--color-muted);
+  }
+  /* Link âncora para a seção de instrumentos (abaixo do hero). */
+  .book-jump {
+    margin-top: 0.5rem;
+  }
+  .book-jump a {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .book-jump a:hover {
+    text-decoration: underline;
   }
   .area-back {
     margin-top: 2.5rem;
