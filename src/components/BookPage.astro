@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DownloadGate from './DownloadGate.astro';
+import { getUi, getProfile } from '../lib/content';
+import { NAV_ITEMS, NAV_CHILDREN, navChildUrl, bookUrl } from '../lib/nav';
+import { withBase } from '../lib/paths';
+import { t, otherLocale, type Locale } from '../lib/i18n';
+
+interface Book {
+  slug: string;
+  title: string;
+  author?: string;
+  headline?: string;
+  subtitle?: string;
+  description_pt?: string;
+  description_en?: string;
+  cover?: string;
+  lateral?: string;
+  fileId?: string;
+  landing?: boolean;
+  comingSoon?: boolean;
+  order?: number;
+}
+
+interface Props {
+  locale: Locale;
+  book: Book;
+}
+
+const { locale, book } = Astro.props;
+const { strings, fallback } = await getUi(locale);
+const profile = await getProfile();
+
+const description = locale === 'pt' ? book.description_pt : book.description_en;
+const pageTitle = `${book.title} · ${profile?.name ?? 'Site Pessoal'}`;
+
+const base = import.meta.env.BASE_URL;
+const coverSrc = book.cover
+  ? book.cover.startsWith('http')
+    ? book.cover
+    : withBase(book.cover, base)
+  : null;
+
+// Lista de Livros (sub-item de Publicações) — para o link "voltar".
+const parent = NAV_ITEMS.find((i) => i.key === 'publications')!;
+const livrosChild = NAV_CHILDREN['publications'].find((c) => c.key === 'livros')!;
+const listUrl = navChildUrl(parent, livrosChild, locale);
+// Toggle de idioma preserva esta landing (mesmo slug nos dois idiomas).
+const counterpartHref = bookUrl(otherLocale(locale), book.slug);
+
+// Motivo decorativo: matriz de risco 5×5 (verde→vermelho na diagonal). Gerado em
+// CSS/markup, puramente decorativo (aria-hidden). O nível de severidade de cada
+// célula vem de (linha + coluna), mapeado numa rampa de 5 cores.
+const RISK_RAMP = ['#2e7d4f', '#7cb342', '#e6c229', '#ef8c3b', '#c0392b'];
+const matrix = Array.from({ length: 5 }, (_, row) =>
+  Array.from({ length: 5 }, (_, col) => {
+    const severity = row + col; // 0..8
+    return RISK_RAMP[Math.round((severity / 8) * (RISK_RAMP.length - 1))];
+  }),
+).flat();
+---
+
+<BaseLayout
+  locale={locale}
+  title={pageTitle}
+  description={description ?? book.title}
+  strings={strings}
+  fallback={fallback}
+  navKey="publications"
+  counterpartHref={counterpartHref}
+>
+  <div class="book-hero">
+    <div class="book-matrix" aria-hidden="true">
+      {matrix.map((color) => <span class="book-matrix-cell" style={`background:${color}`} />)}
+    </div>
+
+    <div class="book-hero-content">
+      <div class="book-hero-inner">
+        {
+          coverSrc && (
+            <img class="book-cover" src={coverSrc} alt={book.title} width="849" height="1200" />
+          )
+        }
+
+        <h1 class="book-title">
+          {
+            book.headline ? (
+              <>
+                <span class="book-title-headline">{book.headline}</span>
+                {book.subtitle && <span class="book-title-sub">{book.subtitle}</span>}
+              </>
+            ) : (
+              book.title
+            )
+          }
+        </h1>
+        {description && <p class="area-lead">{description}</p>}
+
+        <div class="book-article">
+          <h2>{t(strings, 'livroLandingArticle', fallback)}</h2>
+          {
+            book.fileId ? (
+              <DownloadGate
+                id={`gate-${book.fileId}`}
+                fileId={book.fileId}
+                locale={locale}
+                strings={strings}
+                fallback={fallback}
+                intro={t(
+                  strings,
+                  book.comingSoon ? 'livroGateComingSoon' : 'livroGateLead',
+                  fallback,
+                )}
+              />
+            ) : (
+              <p class="area-soon">{t(strings, 'pageContentSoon', fallback)}</p>
+            )
+          }
+        </div>
+
+        <p class="area-back">
+          <a href={listUrl}>← {t(strings, 'livrosBack', fallback)}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Landing do livro — direção A. A paleta da capa (teal + dourado) fica ESCOPADA
+     ao hero; o header/footer seguem o tema padrão do site (como no IAG). O motivo
+     da matriz de risco (a própria "capa" do livro é essa matriz sobre o teal) é
+     reproduzido em CSS como decoração de fundo, em baixa opacidade. */
+  .book-hero {
+    /* Paleta escopada (sobrescreve as variáveis globais só aqui dentro). */
+    --color-bg: #123f3c;
+    --color-text: #eef3ef;
+    --color-muted: #a7c0bb;
+    --color-accent: #e2a63c;
+    --color-accent-contrast: #12201d;
+    --color-border: color-mix(in srgb, #eef3ef 22%, transparent);
+
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(120% 120% at 15% 0%, #1a5a53 0%, var(--color-bg) 55%, #0d2e2b 100%)
+      var(--color-bg);
+    color: var(--color-text);
+  }
+
+  /* Matriz de risco 5×5: grade de quadrados arredondados, diagonal verde→vermelho.
+     Decoração de fundo à direita, baixa opacidade, por trás do conteúdo. */
+  .book-matrix {
+    position: absolute;
+    top: 50%;
+    right: clamp(-6rem, -4vw, 2rem);
+    transform: translateY(-50%) rotate(-8deg);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: clamp(0.4rem, 1vw, 0.75rem);
+    width: clamp(18rem, 42vw, 32rem);
+    aspect-ratio: 1;
+    opacity: 0.18;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .book-matrix-cell {
+    border-radius: 14%;
+    aspect-ratio: 1;
+  }
+
+  .book-hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3rem);
+  }
+  /* Painel translúcido: deixa o teal/matriz transparecerem; o blur e os inputs de
+     fundo sólido preservam a legibilidade dos campos do formulário. */
+  .book-hero-inner {
+    width: 100%;
+    max-width: 36rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: color-mix(in srgb, var(--color-bg) 42%, transparent);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  /* Miniatura da capa real, emoldurada, no topo do painel. */
+  .book-cover {
+    display: block;
+    width: clamp(8rem, 22vw, 11rem);
+    height: auto;
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.35);
+  }
+
+  /* Título: headline grande em dourado + subtítulo menor abaixo. */
+  .book-title {
+    margin-bottom: 0.4em;
+    color: var(--color-text);
+  }
+  .book-title-headline {
+    display: block;
+    color: var(--color-accent);
+    font-size: clamp(2.3rem, 6vw, 3.4rem);
+    line-height: 1.05;
+  }
+  .book-title-sub {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: clamp(0.95rem, 2.4vw, 1.2rem);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text);
+  }
+  .area-lead {
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .book-article {
+    margin-top: 1rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+  /* Sem a régua global do h2 logo abaixo do título da seção, aqui. */
+  .book-article h2 {
+    padding-bottom: 0;
+    border-bottom: 0;
+    color: var(--color-text);
+  }
+  /* Botão de envio centralizado e com mais respiro acima (só nesta landing). */
+  .book-article :global(.gate button) {
+    align-self: center;
+    margin-top: 0.85rem;
+  }
+  .area-soon {
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+  }
+  .area-back {
+    margin-top: 2.5rem;
+  }
+  .area-back a {
+    color: var(--color-muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .area-back a:hover {
+    color: var(--color-text);
+  }
+
+  /* No mobile o painel ocupa a largura toda; a matriz some para não competir. */
+  @media (max-width: 820px) {
+    .book-hero-inner {
+      max-width: none;
+    }
+    .book-matrix {
+      opacity: 0.1;
+      right: -8rem;
+    }
+  }
+</style>
