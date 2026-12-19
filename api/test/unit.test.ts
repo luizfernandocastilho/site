@@ -1,4 +1,7 @@
 import { describe, it, expect } from 'vitest';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { generateToken, hashToken, safeEqualHex } from '../src/tokens';
 import {
   cleanFileId,
@@ -77,5 +80,32 @@ describe('csv', () => {
 
   it('só cabeçalho quando não há linhas', () => {
     expect(toCsv([], ['a', 'b'])).toBe('a,b\n');
+  });
+});
+
+describe('collectFiles', () => {
+  it('lê comingSoon do conteúdo (default false) e deriva o filename', async () => {
+    // seed.ts importa db/config (exigem env vars na carga); o Pool é lazy, nada conecta.
+    process.env.DATABASE_URL ??= 'postgres://test:test@localhost:5432/test';
+    process.env.APP_SECRET ??= 'test-secret';
+    const { collectFiles } = await import('../src/seed');
+    const dir = mkdtempSync(join(tmpdir(), 'content-'));
+    try {
+      mkdirSync(join(dir, 'livros'));
+      writeFileSync(
+        join(dir, 'livros', 'a.json'),
+        JSON.stringify({ title: 'A', fileId: 'a', comingSoon: true }),
+      );
+      writeFileSync(join(dir, 'livros', 'b.json'), JSON.stringify({ title: 'B', fileId: 'b' }));
+      const files = collectFiles(dir);
+      const a = files.find((f) => f.id === 'a');
+      const b = files.find((f) => f.id === 'b');
+      expect(a?.comingSoon).toBe(true);
+      expect(a?.filename).toBe('a.pdf');
+      expect(b?.comingSoon).toBe(false);
+      expect(b?.filename).toBe('b.pdf');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
