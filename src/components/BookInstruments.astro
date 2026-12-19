@@ -1,0 +1,196 @@
+---
+import { withBase } from '../lib/paths';
+import { t, type Locale } from '../lib/i18n';
+
+interface Item {
+  num: string;
+  titulo: string;
+  arquivo: string;
+  formato: 'docx' | 'xlsx' | 'pdf';
+}
+interface Parte {
+  slug: string;
+  titulo: string;
+  itens: Item[];
+}
+
+interface Props {
+  id: string;
+  partes: Parte[];
+  locale: Locale;
+  base: string;
+  strings: Record<string, string>;
+  fallback: Record<string, string>;
+}
+
+const { id, partes, locale, base, strings, fallback } = Astro.props;
+const partWord = t(strings, 'livroInstrumentosPart', fallback);
+const filesWord = t(strings, 'livroInstrumentosFiles', fallback);
+---
+
+<section class="section instrumentos-sec" id={id}>
+  <div class="container">
+    <h2>{t(strings, 'livroInstrumentosTitle', fallback)}</h2>
+    <p class="instrumentos-lead">{t(strings, 'livroInstrumentosLead', fallback)}</p>
+    {
+      locale === 'en' && (
+        <p class="instrumentos-note">{t(strings, 'livroInstrumentosPtNote', fallback)}</p>
+      )
+    }
+
+    {
+      partes.map((parte, i) => (
+        <details class="instrumentos-parte" open={i === 0}>
+          <summary>
+            <span class="parte-label">
+              {partWord} {i + 1}
+            </span>
+            <span class="parte-titulo">{parte.titulo}</span>
+            <span class="parte-count">
+              {parte.itens.length} {filesWord}
+            </span>
+          </summary>
+          <ul class="instrumentos-list">
+            {parte.itens.map((item) => (
+              <li>
+                <a
+                  class="instrumento"
+                  href={withBase(`/instrumentos/${parte.slug}/${item.arquivo}`, base)}
+                  download
+                  data-umami-event="download-instrumento"
+                  data-umami-event-file={item.arquivo}
+                >
+                  <span class="instrumento-num">{item.num}</span>
+                  <span class="instrumento-titulo">{item.titulo}</span>
+                  <span class={`fmt fmt-${item.formato}`}>{item.formato.toUpperCase()}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .instrumentos-sec {
+    background: var(--color-bg);
+  }
+  .instrumentos-lead {
+    color: var(--color-muted);
+    max-width: 42rem;
+    margin-bottom: 0.5rem;
+  }
+  .instrumentos-note {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .instrumentos-parte {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    margin-bottom: 0.75rem;
+    background: var(--color-surface, transparent);
+  }
+  .instrumentos-parte > summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+  }
+  .instrumentos-parte > summary::-webkit-details-marker {
+    display: none;
+  }
+  /* Triângulo de divulgação próprio (gira ao abrir). */
+  .instrumentos-parte > summary::before {
+    content: '';
+    flex: none;
+    width: 0;
+    height: 0;
+    border-left: 0.4rem solid var(--color-accent);
+    border-top: 0.3rem solid transparent;
+    border-bottom: 0.3rem solid transparent;
+    transition: transform 0.15s ease;
+  }
+  .instrumentos-parte[open] > summary::before {
+    transform: rotate(90deg);
+  }
+  .parte-label {
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.8rem;
+  }
+  .parte-titulo {
+    flex: 1 1 auto;
+  }
+  .parte-count {
+    color: var(--color-muted);
+    font-weight: 400;
+    font-size: 0.85rem;
+  }
+
+  .instrumentos-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0.75rem 0.75rem;
+  }
+  .instrumento {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--color-text);
+  }
+  .instrumento:hover,
+  .instrumento:focus-visible {
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  }
+  .instrumento-num {
+    flex: none;
+    min-width: 2.75rem;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+  }
+  .instrumento-titulo {
+    flex: 1 1 auto;
+  }
+  .fmt {
+    flex: none;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.3rem;
+    border: 1px solid var(--color-border);
+    color: var(--color-muted);
+  }
+  .fmt-docx {
+    color: #2b579a;
+    border-color: color-mix(in srgb, #2b579a 45%, transparent);
+  }
+  .fmt-xlsx {
+    color: #1d6f42;
+    border-color: color-mix(in srgb, #1d6f42 45%, transparent);
+  }
+  .fmt-pdf {
+    color: #b3261e;
+    border-color: color-mix(in srgb, #b3261e 45%, transparent);
+  }
+
+  @media (max-width: 560px) {
+    .instrumento-num {
+      min-width: 2.25rem;
+    }
+  }
+</style>

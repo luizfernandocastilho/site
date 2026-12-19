@@ -212,6 +212,29 @@ const dashboards = defineCollection({
   }),
 });
 
+// Instrumentos — catálogo de arquivos para download livre (sem gate) da landing de um
+// livro, organizados por parte. Um arquivo por livro (id = slug do livro). Os binários
+// vivem em public/instrumentos/<parte.slug>/<item.arquivo> (download direto).
+const instrumentos = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/instrumentos' }),
+  schema: z.object({
+    partes: z.array(
+      z.object({
+        slug: z.string(),
+        titulo: z.string(),
+        itens: z.array(
+          z.object({
+            num: z.string(),
+            titulo: z.string(),
+            arquivo: z.string(),
+            formato: z.enum(['docx', 'xlsx', 'pdf']),
+          }),
+        ),
+      }),
+    ),
+  }),
+});
+
 // Strings de interface — um arquivo por idioma (pt.json, en.json).
 const ui = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/ui' }),
@@ -230,5 +253,6 @@ export const collections = {
   livros,
   relatorios,
   dashboards,
+  instrumentos,
   ui,
 };
