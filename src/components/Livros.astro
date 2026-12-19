@@ -1,6 +1,7 @@
 ---
 import { withBase } from '../lib/paths';
 import { t, type Locale } from '../lib/i18n';
+import { bookUrl } from '../lib/nav';
 import DownloadGate from './DownloadGate.astro';
 
 interface Livro {
@@ -14,6 +15,8 @@ interface Livro {
   url?: string;
   pdf?: string;
   fileId?: string;
+  slug?: string;
+  landing?: boolean;
   order?: number;
 }
 
@@ -60,6 +63,22 @@ const base = import.meta.env.BASE_URL;
               {description && <span class="livro-desc">{description}</span>}
             </>
           );
+
+          // Com landing própria: o card inteiro é link interno para a página do livro
+          // (a captura de leads acontece lá, não inline).
+          if (l.landing && l.slug) {
+            return (
+              <li class="livro-card">
+                <a href={bookUrl(locale, l.slug)}>
+                  {coverEl}
+                  <span class="livro-body">
+                    {bodyMeta}
+                    <span class="livro-action">{t(strings, 'livroView', fallback)} →</span>
+                  </span>
+                </a>
+              </li>
+            );
+          }
 
           // Gated (tem fileId): o card não é link; o CTA abre um <details> com o
           // formulário de solicitação (nome/e-mail). Sem runtime JS (divulgação nativa).
