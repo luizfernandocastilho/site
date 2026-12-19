@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { comingSoonConfirmationPage } from '../src/views';
 import { generateToken, hashToken, safeEqualHex } from '../src/tokens';
 import {
   cleanFileId,
@@ -107,5 +108,20 @@ describe('collectFiles', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+});
+
+describe('comingSoonConfirmationPage', () => {
+  const site = 'https://www.luizcastilho.com';
+  it('PT: avisa "em breve", sem link de download, e linka o site', () => {
+    const html = comingSoonConfirmationPage('pt', site);
+    expect(html).toContain('em breve');
+    expect(html).not.toContain('link de download');
+    expect(html).toContain(site);
+  });
+  it('EN: avisa "soon" e linka o site', () => {
+    const html = comingSoonConfirmationPage('en', site);
+    expect(html).toContain('soon');
+    expect(html).toContain(site);
   });
 });
