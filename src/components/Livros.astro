@@ -72,7 +72,8 @@ const base = import.meta.env.BASE_URL;
                 <a href={bookUrl(locale, l.slug)}>
                   {coverEl}
                   <span class="livro-body">
-                    {bodyMeta}
+                    <span class="livro-title">{l.title}</span>
+                    {meta && <span class="livro-meta">{meta}</span>}
                     <span class="livro-action">{t(strings, 'livroView', fallback)} →</span>
                   </span>
                 </a>
