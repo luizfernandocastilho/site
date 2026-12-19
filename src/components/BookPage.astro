@@ -86,7 +86,7 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
           {
             book.headline ? (
               <>
-                <span class="book-title-headline">{book.headline}</span>
+                <span class="book-title-headline">{book.headline}</span>{' '}
                 {book.subtitle && <span class="book-title-sub">{book.subtitle}</span>}
               </>
             ) : (
@@ -241,6 +241,12 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
   .book-article :global(.gate button) {
     align-self: center;
     margin-top: 0.85rem;
+  }
+  /* Campos brancos com texto escuro e borda visível (contraste não-textual, WCAG 1.4.11). */
+  .book-article :global(.gate-field input) {
+    background: #fff;
+    color: #12201d;
+    border-color: #0e3230;
   }
   .area-soon {
     margin-top: 0.75rem;
