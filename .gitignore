@@ -33,3 +33,6 @@ fotos/
 
 # Mockups de brainstorming (não versionar)
 .superpowers/
+
+# Design docs e planos internos (superpowers) — fora do repo público
+docs/superpowers/

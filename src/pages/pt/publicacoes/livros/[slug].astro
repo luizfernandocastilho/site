@@ -1,0 +1,18 @@
+---
+import BookPage from '../../../../components/BookPage.astro';
+import { getLivros } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  const livros = await getLivros();
+  return livros
+    .filter((book) => book.landing === true)
+    .map((book) => ({
+      params: { slug: book.slug },
+      props: { book },
+    }));
+}
+
+const { book } = Astro.props;
+---
+
+<BookPage locale="pt" book={book} />

@@ -157,6 +157,12 @@ const livros = defineCollection({
     // Todos opcionais: um livro pode ser só descritivo (sem download/link).
     pdf: z.string().optional(),
     fileId: z.string().optional(),
+    // Landing própria do livro (opcionais; livros sem `landing` seguem só como card).
+    headline: z.string().optional(),
+    subtitle: z.string().optional(),
+    lateral: z.string().optional(),
+    landing: z.boolean().optional(),
+    comingSoon: z.boolean().optional(),
     order: z.number().optional(),
   }),
 });

@@ -12,9 +12,9 @@ import {
   isValidEmail,
   normalizeLocale,
 } from '../validation.js';
-import { sendDownloadLink } from '../mailer.js';
+import { sendComingSoonEmail, sendDownloadLink } from '../mailer.js';
 import { trackEvent } from '../umami.js';
-import { confirmationPage, errorPage } from '../views.js';
+import { comingSoonConfirmationPage, confirmationPage, errorPage } from '../views.js';
 
 interface FileRow {
   id: string;
@@ -22,6 +22,7 @@ interface FileRow {
   filename: string;
   mime: string;
   board_url: string | null;
+  coming_soon: boolean;
 }
 
 interface LeadRow {
@@ -53,7 +54,7 @@ export async function downloadRoutes(app: FastifyInstance): Promise<void> {
     }
 
     const { rows } = await query<FileRow>(
-      'SELECT id, title, filename, mime, board_url FROM files WHERE id = $1',
+      'SELECT id, title, filename, mime, board_url, coming_soon FROM files WHERE id = $1',
       [fileId],
     );
     const file = rows[0];
@@ -69,6 +70,17 @@ export async function downloadRoutes(app: FastifyInstance): Promise<void> {
        VALUES ($1, $2, $3, $4, $5, $6)`,
       [file.id, file.title, name, email, hashToken(token), expires],
     );
+
+    // Arquivo "em breve": o lead já foi capturado; avisa por e-mail, sem link de download.
+    // (token/expires acima só satisfazem as colunas NOT NULL; ficam sem uso.)
+    if (file.coming_soon) {
+      try {
+        await sendComingSoonEmail({ to: email, name, fileTitle: file.title, locale });
+      } catch (err) {
+        request.log.error({ err }, 'falha ao enviar e-mail "em breve"');
+      }
+      return reply.type('text/html').send(comingSoonConfirmationPage(locale, config.siteUrl));
+    }
 
     const url = `${config.publicBaseUrl}/downloads/${token}`;
     try {

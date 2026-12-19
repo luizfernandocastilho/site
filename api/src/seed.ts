@@ -25,13 +25,15 @@ interface FileEntry {
   filename: string;
   // Link do painel/dashboard (coleção `dashboards`): enviado no e-mail junto do PDF.
   boardUrl: string | null;
+  // Em breve: o arquivo está registrado (captura leads), mas ainda não tem binário para servir.
+  comingSoon: boolean;
 }
 
 /** Varre as coleções de conteúdo e devolve um registro por item com `fileId`. */
-export function collectFiles(): FileEntry[] {
+export function collectFiles(contentDir: string = CONTENT_DIR): FileEntry[] {
   const byId = new Map<string, FileEntry>();
   for (const col of COLLECTIONS) {
-    const dir = join(CONTENT_DIR, col);
+    const dir = join(contentDir, col);
     if (!existsSync(dir)) continue;
     for (const name of readdirSync(dir)) {
       if (!name.endsWith('.json')) continue;
@@ -44,7 +46,8 @@ export function collectFiles(): FileEntry[] {
         fileId;
       // Só dashboards têm painel; `url` ali é o endereço do painel externo.
       const boardUrl = col === 'dashboards' && typeof item.url === 'string' ? item.url : null;
-      byId.set(fileId, { id: fileId, title, filename: `${fileId}.pdf`, boardUrl });
+      const comingSoon = item.comingSoon === true;
+      byId.set(fileId, { id: fileId, title, filename: `${fileId}.pdf`, boardUrl, comingSoon });
     }
   }
   return [...byId.values()];
@@ -55,10 +58,10 @@ export async function seed(): Promise<FileEntry[]> {
   const files = collectFiles();
   for (const f of files) {
     await pool.query(
-      `INSERT INTO files (id, title, filename, mime, board_url)
-       VALUES ($1, $2, $3, 'application/pdf', $4)
-       ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, filename = EXCLUDED.filename, board_url = EXCLUDED.board_url`,
-      [f.id, f.title, f.filename, f.boardUrl],
+      `INSERT INTO files (id, title, filename, mime, board_url, coming_soon)
+       VALUES ($1, $2, $3, 'application/pdf', $4, $5)
+       ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, filename = EXCLUDED.filename, board_url = EXCLUDED.board_url, coming_soon = EXCLUDED.coming_soon`,
+      [f.id, f.title, f.filename, f.boardUrl, f.comingSoon],
     );
   }
   return files;
@@ -68,8 +71,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   seed()
     .then((files) => {
       console.log(`Seed concluído: ${files.length} arquivo(s) registrado(s) a partir do conteúdo.`);
-      // Fecha a lacuna de consistência: avisa se algum <fileId>.pdf não existir no storage.
-      const missing = files.filter((f) => !existsSync(join(STORAGE_DIR, f.filename)));
+      // Fecha a lacuna de consistência: avisa se algum <fileId>.pdf não existir no storage
+      // (itens "em breve" ainda não têm binário, então ficam de fora do aviso).
+      const missing = files.filter(
+        (f) => !f.comingSoon && !existsSync(join(STORAGE_DIR, f.filename)),
+      );
       if (missing.length) {
         console.warn(
           `\n⚠ ${missing.length} arquivo(s) SEM binário em ${STORAGE_DIR}:\n` +

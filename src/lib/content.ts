@@ -56,11 +56,12 @@ export async function getRelatorios() {
     );
 }
 
-/** Livros ordenados por `order` (asc) e depois ano desc. */
+/** Livros ordenados por `order` (asc) e depois ano desc. Inclui `slug` (id do
+ *  arquivo) para as páginas individuais. */
 export async function getLivros() {
   const all = await getCollection('livros');
   return all
-    .map((e) => e.data)
+    .map((e) => ({ slug: e.id, ...e.data }))
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || (b.year ?? 0) - (a.year ?? 0));
 }
 

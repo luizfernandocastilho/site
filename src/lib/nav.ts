@@ -105,3 +105,12 @@ export function dashboardUrl(locale: Locale, slug: string): string {
   const parent = NAV_ITEMS.find((i) => i.key === 'publications')!;
   return getRelativeLocaleUrl(locale, `${parent.slugs[locale]}/dashboards/${slug}`);
 }
+
+/** URL (base-prefixada) da landing de um livro, no idioma dado. Diferente de
+ *  `dashboardUrl`, o sub-slug de livros muda por idioma (`livros` / `books`),
+ *  então é resolvido via `NAV_CHILDREN`. */
+export function bookUrl(locale: Locale, slug: string): string {
+  const parent = NAV_ITEMS.find((i) => i.key === 'publications')!;
+  const childSlug = NAV_CHILDREN['publications'].find((c) => c.key === 'livros')!.slugs[locale];
+  return getRelativeLocaleUrl(locale, `${parent.slugs[locale]}/${childSlug}/${slug}`);
+}

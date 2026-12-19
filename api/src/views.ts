@@ -31,6 +31,18 @@ export function confirmationPage(locale: 'pt' | 'en', siteUrl: string): string {
   return page(title, body);
 }
 
+/** Confirmação para arquivos "em breve": lead capturado, sem link de download. */
+export function comingSoonConfirmationPage(locale: 'pt' | 'en', siteUrl: string): string {
+  const pt = locale === 'pt';
+  const title = pt ? 'Inscrição confirmada' : 'Subscription confirmed';
+  const body = pt
+    ? `<h1>Inscrição confirmada</h1><p>Você está na lista! Os Instrumentos chegam em breve. Assim que forem
+       publicados, avisaremos você por e-mail.</p><p><a href="${siteUrl}">← Voltar ao site</a></p>`
+    : `<h1>Subscription confirmed</h1><p>You're on the list! As soon as the Instruments are
+       published, we'll let you know by email.</p><p><a href="${siteUrl}">← Back to site</a></p>`;
+  return page(title, body);
+}
+
 export function errorPage(locale: 'pt' | 'en', message: string): string {
   const pt = locale === 'pt';
   const title = pt ? 'Não foi possível concluir' : 'Something went wrong';
