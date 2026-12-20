@@ -31,8 +31,9 @@ interface Props {
 const { locale, book } = Astro.props;
 const { strings, fallback } = await getUi(locale);
 const profile = await getProfile();
-// Catálogo de instrumentos (download livre por parte); quando presente, substitui o
-// gate de e-mail e é renderizado como seção própria abaixo do hero.
+// Catálogo de instrumentos (download livre por parte), renderizado como seção própria
+// abaixo do hero. Coexiste com o gate de e-mail do livro: o formulário captura o lead
+// de acesso ao livro, e os instrumentos (conteúdo do livro) ficam livres logo abaixo.
 const instrumentos = await getInstrumentos(book.slug);
 
 const description = locale === 'pt' ? book.description_pt : book.description_en;
@@ -103,11 +104,7 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
         <div class="book-article">
           <h2>{t(strings, 'livroLandingArticle', fallback)}</h2>
           {
-            instrumentos ? (
-              <p class="book-jump">
-                <a href="#instrumentos">{t(strings, 'livroInstrumentosJump', fallback)}</a>
-              </p>
-            ) : book.fileId ? (
+            book.fileId && (
               <DownloadGate
                 id={`gate-${book.fileId}`}
                 fileId={book.fileId}
@@ -120,7 +117,17 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
                   fallback,
                 )}
               />
-            ) : (
+            )
+          }
+          {
+            instrumentos && (
+              <p class="book-jump">
+                <a href="#instrumentos">{t(strings, 'livroInstrumentosJump', fallback)}</a>
+              </p>
+            )
+          }
+          {
+            !book.fileId && !instrumentos && (
               <p class="area-soon">{t(strings, 'pageContentSoon', fallback)}</p>
             )
           }
@@ -273,9 +280,10 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
     margin-top: 0.75rem;
     color: var(--color-muted);
   }
-  /* Link âncora para a seção de instrumentos (abaixo do hero). */
+  /* Link âncora para a seção de instrumentos (abaixo do hero); vem logo após o
+     formulário de captura, por isso o respiro acima. */
   .book-jump {
-    margin-top: 0.5rem;
+    margin-top: 1rem;
   }
   .book-jump a {
     color: var(--color-accent);
