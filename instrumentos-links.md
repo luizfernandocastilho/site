@@ -106,4 +106,3 @@ Página do livro: https://www.luizcastilho.com/pt/publicacoes/livros/gestao-de-r
 - 22.2 Cláusula de continuidade (DOCX): https://www.luizcastilho.com/instrumentos/parte-5-fazer-durar/instrumento-22.2-clausula-continuidade.docx
 - 22.3 Apresentação ao dirigente (DOCX): https://www.luizcastilho.com/instrumentos/parte-5-fazer-durar/instrumento-22.3-apresentacao-dirigente.docx
 - 22.4 Roteiro dos doze meses (PDF): https://www.luizcastilho.com/instrumentos/parte-5-fazer-durar/instrumento-22.4-roteiro-doze-meses.pdf
-
