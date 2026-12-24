@@ -10,9 +10,11 @@ interface Props {
   fallback: Record<string, string>;
   // Texto de abertura; quando omitido, usa a string compartilhada `gateIntro`.
   intro?: string;
+  // Rótulo do botão; quando omitido, usa a string compartilhada `gateSubmit`.
+  submitLabel?: string;
 }
 
-const { id, fileId, locale, strings, fallback, intro } = Astro.props;
+const { id, fileId, locale, strings, fallback, intro, submitLabel } = Astro.props;
 
 // URL pública do backend (embutida no build; ver .env.example). Fallback evita
 // `action="undefined/..."` quando a env não está definida (ex.: CI/Lighthouse).
@@ -57,7 +59,7 @@ const consentId = `${id}-consent`;
   </label>
 
   <button type="submit" data-umami-event="download-submit" data-umami-event-file={fileId}>
-    {t(strings, 'gateSubmit', fallback)}
+    {submitLabel ?? t(strings, 'gateSubmit', fallback)}
   </button>
 </form>
 
