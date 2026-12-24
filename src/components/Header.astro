@@ -13,17 +13,29 @@ interface Props {
   navKey: string;
   atuacaoSlug?: string;
   counterpartHref?: string;
+  /** Variante de tema do cabeçalho (ex.: 'riscos' = fundo verde + assinatura verde,
+   *  na landing do livro de gestão de riscos). Ausente, usa o tema claro padrão. */
+  headerTheme?: string;
 }
 
-const { locale, strings, fallback, navKey, atuacaoSlug, counterpartHref } = Astro.props;
+const { locale, strings, fallback, navKey, atuacaoSlug, counterpartHref, headerTheme } =
+  Astro.props;
 const homeUrl = navUrl(NAV_ITEMS[0], locale);
-const brandLogoSrc = withBase('images/assinatura-luiz-castilho.webp', import.meta.env.BASE_URL);
+const base = import.meta.env.BASE_URL;
+// Na variante 'riscos' a assinatura é a versão verde (traço claro sobre o fundo
+// verde do cabeçalho); caso contrário, a assinatura azul-noturno sobre fundo claro.
+const brandLogoSrc = withBase(
+  headerTheme === 'riscos'
+    ? 'images/assinatura-luiz-castilho-verde.svg'
+    : 'images/assinatura-luiz-castilho.webp',
+  base,
+);
 const navLabel = locale === 'pt' ? 'Navegação principal' : 'Main navigation';
 // Áreas de Atuação para o dropdown do menu.
 const atuacaoAreas = await getAtuacao();
 ---
 
-<header class="site-header">
+<header class:list={['site-header', headerTheme && `theme-${headerTheme}`]}>
   <div class="container header-inner">
     <a class="brand" href={homeUrl}>
       <img
@@ -123,6 +135,20 @@ const atuacaoAreas = await getAtuacao();
     background: color-mix(in srgb, var(--color-bg) 88%, transparent);
     backdrop-filter: saturate(1.2) blur(6px);
     border-bottom: 1px solid var(--color-border);
+  }
+  /* Variante 'riscos': cabeçalho verde (casando com a landing do livro). Reescreve
+     os tokens de cor SÓ dentro do header — nav, dropdown e toggle (descendentes)
+     herdam automaticamente —, e usa fundo verde sólido para a assinatura verde
+     (traço claro + pingos dourados) se integrar. */
+  .site-header.theme-riscos {
+    --color-bg: #234542;
+    --color-text: #eff3ef;
+    --color-muted: #a7c0bb;
+    --color-link: #eff3ef;
+    --color-surface: color-mix(in srgb, #eff3ef 14%, transparent);
+    --color-border: color-mix(in srgb, #eff3ef 22%, transparent);
+    --color-accent: #d9a851;
+    background: #234542;
   }
   .header-inner {
     display: flex;
