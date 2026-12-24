@@ -17,6 +17,7 @@ interface Livro {
   fileId?: string;
   slug?: string;
   landing?: boolean;
+  showInResources?: boolean;
   order?: number;
 }
 
@@ -26,15 +27,22 @@ interface Props {
   items: Livro[];
   strings: Record<string, string>;
   fallback: Record<string, string>;
+  /** Título da seção. Omitido, usa a string 'sectionLivros' (página Livros). */
+  heading?: string;
+  /** Destino do card por slug. Presente para um slug, o card inteiro vira link
+   *  para essa URL (sobrepõe landing/gate/pdf/url). Usado pela seção Recursos para
+   *  apontar o deck à página de recursos do livro, não à landing. */
+  linkOverrides?: Record<string, string>;
 }
 
-const { id, locale, items, strings, fallback } = Astro.props;
+const { id, locale, items, strings, fallback, heading, linkOverrides } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const headingText = heading ?? t(strings, 'sectionLivros', fallback);
 ---
 
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
   <div class="container">
-    <h2 id={`${id}-title`}>{t(strings, 'sectionLivros', fallback)}</h2>
+    <h2 id={`${id}-title`}>{headingText}</h2>
     <ul class="livro-grid">
       {
         items.map((l) => {
@@ -63,6 +71,24 @@ const base = import.meta.env.BASE_URL;
               {description && <span class="livro-desc">{description}</span>}
             </>
           );
+
+          // Destino sobreposto (ex.: seção Recursos → página de recursos do livro):
+          // o card inteiro é link para essa URL, sem gate nem landing.
+          const override = l.slug ? linkOverrides?.[l.slug] : undefined;
+          if (override) {
+            return (
+              <li class="livro-card">
+                <a href={override}>
+                  {coverEl}
+                  <span class="livro-body">
+                    <span class="livro-title">{l.title}</span>
+                    {meta && <span class="livro-meta">{meta}</span>}
+                    <span class="livro-action">{t(strings, 'livroView', fallback)} →</span>
+                  </span>
+                </a>
+              </li>
+            );
+          }
 
           // Com landing própria: o card inteiro é link interno para a página do livro
           // (a captura de leads acontece lá, não inline).
