@@ -133,6 +133,12 @@ const atuacaoAreas = await getAtuacao();
   .brand {
     display: inline-flex;
     align-items: center;
+    /* Centraliza a assinatura sobre a foto redonda do Hero: a foto tem 210px e
+       começa na mesma borda do .container, então uma "pista" de 210px com a
+       imagem centralizada alinha o centro da assinatura ao centro da foto. */
+    justify-content: center;
+    width: 210px;
+    max-width: 100%;
     text-decoration: none;
     /* Encolhe antes do menu em telas apertadas, mas nunca some de todo. */
     flex: 0 1 auto;
