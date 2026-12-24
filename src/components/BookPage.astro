@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DownloadGate from './DownloadGate.astro';
 import BookInstruments from './BookInstruments.astro';
 import { getUi, getProfile, getInstrumentos } from '../lib/content';
-import { NAV_ITEMS, NAV_CHILDREN, navChildUrl, bookUrl } from '../lib/nav';
+import { NAV_ITEMS, NAV_CHILDREN, navChildUrl, bookUrl, bookResourcesUrl } from '../lib/nav';
 import { withBase } from '../lib/paths';
 import { t, otherLocale, type Locale } from '../lib/i18n';
 
@@ -20,6 +20,7 @@ interface Book {
   fileId?: string;
   landing?: boolean;
   comingSoon?: boolean;
+  showInResources?: boolean;
   order?: number;
 }
 
@@ -35,6 +36,9 @@ const profile = await getProfile();
 // abaixo do hero. Coexiste com o gate de e-mail do livro: o formulário captura o lead
 // de acesso ao livro, e os instrumentos (conteúdo do livro) ficam livres logo abaixo.
 const instrumentos = await getInstrumentos(book.slug);
+// Quando o livro tem página própria de Recursos (a "toolbox"), a landing linka
+// para ela por um botão, em vez de repetir a lista de instrumentos aqui embaixo.
+const resourcesUrl = book.showInResources ? bookResourcesUrl(locale, book.slug) : null;
 
 const description = locale === 'pt' ? book.description_pt : book.description_en;
 const pageTitle = `${book.title} · ${profile?.name ?? 'Site Pessoal'}`;
@@ -133,10 +137,23 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
             )
           }
           {
-            instrumentos && (
+            resourcesUrl ? (
               <p class="book-jump">
-                <a href="#instrumentos">{t(strings, 'livroInstrumentosJump', fallback)}</a>
+                <a
+                  class="book-toolbox-btn"
+                  href={resourcesUrl}
+                  data-umami-event="nav"
+                  data-umami-event-section="toolbox"
+                >
+                  {t(strings, 'livroToolboxCta', fallback)}
+                </a>
               </p>
+            ) : (
+              instrumentos && (
+                <p class="book-jump">
+                  <a href="#instrumentos">{t(strings, 'livroInstrumentosJump', fallback)}</a>
+                </p>
+              )
             )
           }
           {
@@ -154,7 +171,7 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
   </div>
 
   {
-    instrumentos && (
+    instrumentos && !resourcesUrl && (
       <BookInstruments
         id="instrumentos"
         partes={instrumentos.partes}
@@ -357,6 +374,22 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
   }
   .book-jump a:hover {
     text-decoration: underline;
+  }
+  /* Botão "Acesse a toolbox": leva à página de Recursos do livro. Mesmo visual
+     (pill dourado) do botão do formulário, para ler como ação principal. O seletor
+     precisa vencer `.book-jump a` (senão o texto herda a cor dourada e some). */
+  .book-jump a.book-toolbox-btn {
+    display: inline-block;
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    padding: 0.7rem 1.4rem;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 1.1875rem;
+  }
+  .book-jump a.book-toolbox-btn:hover {
+    text-decoration: none;
+    filter: brightness(1.05);
   }
   .area-back {
     margin-top: 2.5rem;
