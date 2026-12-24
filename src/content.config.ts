@@ -163,6 +163,9 @@ const livros = defineCollection({
     lateral: z.string().optional(),
     landing: z.boolean().optional(),
     comingSoon: z.boolean().optional(),
+    // Também exibe o deck deste livro na seção Recursos (o card aponta para a mesma
+    // landing; nada é duplicado além do deck). A página Livros segue mostrando todos.
+    showInResources: z.boolean().optional(),
     order: z.number().optional(),
   }),
 });

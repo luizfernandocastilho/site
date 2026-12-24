@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookInstruments from './BookInstruments.astro';
+import { getUi, getProfile, getInstrumentos } from '../lib/content';
+import { NAV_ITEMS, navUrl, bookResourcesUrl } from '../lib/nav';
+import { t, otherLocale, type Locale } from '../lib/i18n';
+
+interface Book {
+  slug: string;
+  title: string;
+  author?: string;
+  description_pt?: string;
+  description_en?: string;
+}
+
+interface Props {
+  locale: Locale;
+  book: Book;
+}
+
+const { locale, book } = Astro.props;
+const { strings, fallback } = await getUi(locale);
+const profile = await getProfile();
+// Os "recursos" do livro são os instrumentos (download livre por parte), os mesmos
+// da landing — aqui numa página própria da seção Recursos, sem o gate/landing.
+const instrumentos = await getInstrumentos(book.slug);
+
+const description = locale === 'pt' ? book.description_pt : book.description_en;
+const sectionLabel = t(strings, 'sectionResources', fallback);
+const pageTitle = `${book.title} · ${profile?.name ?? 'Site Pessoal'}`;
+const base = import.meta.env.BASE_URL;
+
+// Volta para a lista da seção Recursos; o toggle de idioma preserva esta página.
+const resourcesUrl = navUrl(
+  NAV_ITEMS.find((i) => i.key === 'resources')!,
+  locale,
+);
+const counterpartHref = bookResourcesUrl(otherLocale(locale), book.slug);
+---
+
+<BaseLayout
+  locale={locale}
+  title={pageTitle}
+  description={description ?? book.title}
+  strings={strings}
+  fallback={fallback}
+  navKey="resources"
+  counterpartHref={counterpartHref}
+>
+  <section class="section">
+    <div class="container area">
+      <p class="section-label">{sectionLabel}</p>
+      <h1>{book.title}</h1>
+      {description && <p class="area-lead">{description}</p>}
+    </div>
+  </section>
+
+  {
+    instrumentos ? (
+      <BookInstruments
+        id="instrumentos"
+        partes={instrumentos.partes}
+        locale={locale}
+        base={base}
+        strings={strings}
+        fallback={fallback}
+      />
+    ) : (
+      <section class="section">
+        <div class="container area">
+          <p class="area-soon">{t(strings, 'pageContentSoon', fallback)}</p>
+        </div>
+      </section>
+    )
+  }
+
+  <div class="container area">
+    <p class="area-back">
+      <a href={resourcesUrl}>← {t(strings, 'recursosBack', fallback)}</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .area {
+    max-width: 48rem;
+  }
+  .area-lead {
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .area-soon {
+    color: var(--color-muted);
+  }
+  .area-back {
+    margin-block: 2.5rem;
+  }
+  .area-back a {
+    color: var(--color-muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .area-back a:hover {
+    color: var(--color-text);
+  }
+</style>

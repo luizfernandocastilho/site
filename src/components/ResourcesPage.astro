@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionDecks from './SectionDecks.astro';
-import { getUi, getProfile } from '../lib/content';
+import Livros from './Livros.astro';
+import { getUi, getProfile, getLivros } from '../lib/content';
+import { bookResourcesUrl } from '../lib/nav';
 import { t, type Locale } from '../lib/i18n';
 
 interface Props {
@@ -11,6 +12,14 @@ interface Props {
 const { locale } = Astro.props;
 const { strings, fallback } = await getUi(locale);
 const profile = await getProfile();
+
+// Decks reaproveitados de Publicações/Livros: só os livros marcados com
+// `showInResources`. Mantém a ordenação de getLivros.
+const resourceLivros = (await getLivros()).filter((l) => l.showInResources);
+// O deck da Recursos leva à página de recursos do livro (não à landing).
+const linkOverrides = Object.fromEntries(
+  resourceLivros.map((l) => [l.slug, bookResourcesUrl(locale, l.slug)]),
+);
 
 const section = t(strings, 'sectionResources', fallback);
 const title = `${section} · ${profile?.name ?? 'Site Pessoal'}`;
@@ -24,12 +33,13 @@ const title = `${section} · ${profile?.name ?? 'Site Pessoal'}`;
   fallback={fallback}
   navKey="resources"
 >
-  <SectionDecks
+  <Livros
     id="resources"
     locale={locale}
+    items={resourceLivros}
     strings={strings}
     fallback={fallback}
-    parentKey="resources"
-    sectionLabelKey="sectionResources"
+    heading={section}
+    linkOverrides={linkOverrides}
   />
 </BaseLayout>

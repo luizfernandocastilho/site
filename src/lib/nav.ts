@@ -114,3 +114,11 @@ export function bookUrl(locale: Locale, slug: string): string {
   const childSlug = NAV_CHILDREN['publications'].find((c) => c.key === 'livros')!.slugs[locale];
   return getRelativeLocaleUrl(locale, `${parent.slugs[locale]}/${childSlug}/${slug}`);
 }
+
+/** URL (base-prefixada) da página de recursos (instrumentos) de um livro dentro da
+ *  seção Recursos, no idioma dado: `/recursos/<slug>` (PT) · `/resources/<slug>` (EN).
+ *  É distinta da landing do livro (em Publicações/Livros). */
+export function bookResourcesUrl(locale: Locale, slug: string): string {
+  const parent = NAV_ITEMS.find((i) => i.key === 'resources')!;
+  return getRelativeLocaleUrl(locale, `${parent.slugs[locale]}/${slug}`);
+}
