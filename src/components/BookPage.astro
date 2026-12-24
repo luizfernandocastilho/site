@@ -82,24 +82,26 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
 
     <div class="book-hero-content">
       <div class="book-hero-inner">
-        {
-          coverSrc && (
-            <img class="book-cover" src={coverSrc} alt={book.title} width="1050" height="1400" />
-          )
-        }
-
-        <h1 class="book-title">
+        <div class="book-head">
           {
-            book.headline ? (
-              <>
-                <span class="book-title-headline">{book.headline}</span>{' '}
-                {book.subtitle && <span class="book-title-sub">{book.subtitle}</span>}
-              </>
-            ) : (
-              book.title
+            coverSrc && (
+              <img class="book-cover" src={coverSrc} alt={book.title} width="1050" height="1510" />
             )
           }
-        </h1>
+
+          <h1 class="book-title">
+            {
+              book.headline ? (
+                <>
+                  <span class="book-title-headline">{book.headline}</span>{' '}
+                  {book.subtitle && <span class="book-title-sub">{book.subtitle}</span>}
+                </>
+              ) : (
+                book.title
+              )
+            }
+          </h1>
+        </div>
         {description && <p class="area-lead">{description}</p>}
 
         <div class="book-article">
@@ -218,20 +220,38 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
     border-radius: var(--radius);
   }
 
-  /* Miniatura da capa real, emoldurada, no topo do painel. */
+  /* Cabeçalho do hero: capa à esquerda, título + subtítulo ao lado dela. */
+  .book-head {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 1.75rem);
+    margin-bottom: 1.25rem;
+  }
+  /* No mobile (painel estreito) a capa e o texto voltam a empilhar, centralizados. */
+  @media (max-width: 560px) {
+    .book-head {
+      flex-direction: column;
+    }
+  }
+
+  /* Miniatura da capa real, emoldurada. */
   .book-cover {
     display: block;
+    flex: 0 0 auto;
     width: clamp(8rem, 22vw, 11rem);
     height: auto;
-    margin-bottom: 1.5rem;
     border-radius: var(--radius);
     border: 1px solid var(--color-border);
     box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.35);
   }
 
-  /* Título: headline grande em dourado + subtítulo menor abaixo. */
+  /* Título: headline grande em dourado + subtítulo menor abaixo. Ao lado da capa,
+     ocupa o espaço restante e fica centralizado horizontalmente (título e subtítulo). */
   .book-title {
-    margin-bottom: 0.4em;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    text-align: center;
     color: var(--color-text);
   }
   .book-title-headline {
