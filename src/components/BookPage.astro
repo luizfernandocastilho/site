@@ -126,6 +126,9 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
                   book.comingSoon ? 'livroGateComingSoon' : 'livroGateLead',
                   fallback,
                 )}
+                submitLabel={
+                  book.comingSoon ? t(strings, 'gateSubmitComingSoon', fallback) : undefined
+                }
               />
             )
           }
