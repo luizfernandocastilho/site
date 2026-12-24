@@ -13,10 +13,21 @@ interface Props {
   navKey: string;
   atuacaoSlug?: string;
   counterpartHref?: string;
+  /** Variante de tema do cabeçalho (repassada ao Header; ex.: 'riscos'). */
+  headerTheme?: string;
 }
 
-const { locale, title, description, strings, fallback, navKey, atuacaoSlug, counterpartHref } =
-  Astro.props;
+const {
+  locale,
+  title,
+  description,
+  strings,
+  fallback,
+  navKey,
+  atuacaoSlug,
+  counterpartHref,
+  headerTheme,
+} = Astro.props;
 const year = new Date().getFullYear();
 
 // Analytics Umami (self-hosted). O snippet só é injetado quando AMBAS as envs
@@ -59,6 +70,7 @@ const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
       navKey={navKey}
       atuacaoSlug={atuacaoSlug}
       counterpartHref={counterpartHref}
+      headerTheme={headerTheme}
     />
     <main id="main">
       <slot />
