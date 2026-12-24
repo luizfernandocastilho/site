@@ -90,6 +90,7 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
           }
 
           <div class="book-headtext">
+            <div class="book-headtext-spacer" aria-hidden="true"></div>
             <div class="book-headtext-main">
               <h1 class="book-title">
                 {
@@ -104,7 +105,9 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
                 }
               </h1>
             </div>
-            {description && <p class="area-lead">{description}</p>}
+            <div class="book-headtext-foot">
+              {description && <p class="area-lead">{description}</p>}
+            </div>
           </div>
         </div>
 
@@ -252,8 +255,10 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
     box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.35);
   }
 
-  /* Coluna de texto ao lado da capa: título/subtítulo centralizados ao centro e a
-     descrição ancorada perto do rodapé da capa. */
+  /* Coluna de texto ao lado da capa. Espaçador superior + rodapé têm o mesmo
+     flex, então o título/subtítulo ficam centralizados verticalmente na coluna e
+     a descrição fica centralizada na metade inferior, ou seja, no meio vertical
+     entre o subtítulo e a margem inferior da capa. */
   .book-headtext {
     flex: 1;
     min-width: 0;
@@ -261,7 +266,13 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
     flex-direction: column;
     text-align: center;
   }
+  .book-headtext-spacer {
+    flex: 1;
+  }
   .book-headtext-main {
+    flex: 0 0 auto;
+  }
+  .book-headtext-foot {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -289,11 +300,10 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
     /* Mesma cor do título (dourado), não o texto claro. */
     color: var(--color-accent);
   }
-  /* Descrição curta: ao lado da capa, centralizada e um pouco acima da margem
-     inferior da capa (fica no rodapé da coluna, com um respiro embaixo). */
+  /* Descrição curta: ao lado da capa, centralizada no meio vertical da metade
+     inferior (entre o subtítulo e a margem inferior da capa). */
   .area-lead {
     margin: 0;
-    padding-bottom: 0.6rem;
     color: var(--color-muted);
     font-size: 0.82rem;
     line-height: 1.5;
