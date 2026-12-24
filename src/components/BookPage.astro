@@ -366,6 +366,12 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
      formulário de captura, por isso o respiro acima. */
   .book-jump {
     margin-top: 1rem;
+    text-align: center;
+  }
+  /* Nesta landing, o botão "Enviar" do formulário fica centralizado, igual ao
+     botão "Acesse a toolbox" (ambos pills, mesma fonte e tamanho). */
+  .book-article :global(.gate button) {
+    align-self: center;
   }
   .book-jump a {
     color: var(--color-accent);

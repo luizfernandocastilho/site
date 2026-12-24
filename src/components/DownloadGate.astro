@@ -116,6 +116,9 @@ const consentId = `${id}-consent`;
     border: 0;
     padding: 0.7rem 1.4rem;
     border-radius: var(--radius-pill);
+    /* <button> não herda a fonte do site por padrão; fixa a fonte de corpo
+       (Inter) para casar com os demais botões/links. */
+    font-family: var(--font-body);
     font-weight: 700;
     font-size: 1.1875rem;
     cursor: pointer;
