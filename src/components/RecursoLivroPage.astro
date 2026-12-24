@@ -46,42 +46,64 @@ const counterpartHref = bookResourcesUrl(otherLocale(locale), book.slug);
   fallback={fallback}
   navKey="resources"
   counterpartHref={counterpartHref}
+  headerTheme="riscos"
 >
-  <section class="section">
+  <div class="recurso-page">
+    <section class="section">
+      <div class="container area">
+        <p class="section-label">{sectionLabel}</p>
+        <h1>{book.title}</h1>
+        {description && <p class="area-lead">{description}</p>}
+      </div>
+    </section>
+
+    {
+      instrumentos ? (
+        <BookInstruments
+          id="instrumentos"
+          partes={instrumentos.partes}
+          locale={locale}
+          base={base}
+          strings={strings}
+          fallback={fallback}
+        />
+      ) : (
+        <section class="section">
+          <div class="container area">
+            <p class="area-soon">{t(strings, 'pageContentSoon', fallback)}</p>
+          </div>
+        </section>
+      )
+    }
+
     <div class="container area">
-      <p class="section-label">{sectionLabel}</p>
-      <h1>{book.title}</h1>
-      {description && <p class="area-lead">{description}</p>}
+      <p class="area-back">
+        <a href={resourcesUrl}>← {t(strings, 'recursosBack', fallback)}</a>
+      </p>
     </div>
-  </section>
-
-  {
-    instrumentos ? (
-      <BookInstruments
-        id="instrumentos"
-        partes={instrumentos.partes}
-        locale={locale}
-        base={base}
-        strings={strings}
-        fallback={fallback}
-      />
-    ) : (
-      <section class="section">
-        <div class="container area">
-          <p class="area-soon">{t(strings, 'pageContentSoon', fallback)}</p>
-        </div>
-      </section>
-    )
-  }
-
-  <div class="container area">
-    <p class="area-back">
-      <a href={resourcesUrl}>← {t(strings, 'recursosBack', fallback)}</a>
-    </p>
   </div>
 </BaseLayout>
 
 <style>
+  /* Mesma identidade de cores da landing do livro (teal + dourado): a paleta é
+     escopada a esta página; o header já vem verde via headerTheme="riscos" e o
+     footer segue o tema padrão do site, como na landing. Como BookInstruments e
+     os títulos usam as variáveis --color-*, re-tematizam por herança. */
+  .recurso-page {
+    --color-bg: #123f3c;
+    --color-text: #eef3ef;
+    --color-muted: #a7c0bb;
+    --color-accent: #e2a63c;
+    --color-accent-contrast: #12201d;
+    --color-link: #e2a63c;
+    --color-border: color-mix(in srgb, #eef3ef 22%, transparent);
+    --color-surface: color-mix(in srgb, #eef3ef 7%, transparent);
+
+    background: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+  }
+
   .area {
     max-width: 48rem;
   }
