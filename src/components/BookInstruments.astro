@@ -3,11 +3,13 @@ import { withBase } from '../lib/paths';
 import { t, type Locale } from '../lib/i18n';
 import Icon from './Icon.astro';
 
+type Porte = 'P' | 'M' | 'G';
 interface Item {
   num: string;
   titulo: string;
   resumo: string;
   icone: string;
+  porte: Porte[];
   arquivo: string;
   formato: 'docx' | 'xlsx' | 'pdf';
   infoPdf?: string;
@@ -33,6 +35,21 @@ const { id, grupos, locale, base, strings, fallback } = Astro.props;
 const baixarWord = t(strings, 'toolboxBaixar', fallback);
 const sobreWord = t(strings, 'toolboxSobre', fallback);
 const emBreveWord = t(strings, 'toolboxEmBreve', fallback);
+const parteWord = t(strings, 'toolboxParte', fallback);
+const porteWord = t(strings, 'toolboxPorte', fallback);
+
+const PORTES: Porte[] = ['P', 'M', 'G'];
+
+// Parte (I–V) do livro a que o instrumento pertence, derivada do capítulo do nº.
+const ROMANOS = ['I', 'II', 'III', 'IV', 'V'];
+function parteRomana(num: string): string {
+  const cap = parseInt(num.split('.')[0], 10);
+  if (cap <= 4) return ROMANOS[0];
+  if (cap <= 10) return ROMANOS[1];
+  if (cap <= 15) return ROMANOS[2];
+  if (cap <= 19) return ROMANOS[3];
+  return ROMANOS[4];
+}
 ---
 
 <section class="toolbox" id={id}>
@@ -94,7 +111,27 @@ const emBreveWord = t(strings, 'toolboxEmBreve', fallback);
                       <span class="deck-icon">
                         <Icon name={item.icone} />
                       </span>
-                      <h4 class="deck-title">{item.titulo}</h4>
+                      <h4 class="deck-title">
+                        <span class="deck-num">{item.num}</span> {item.titulo}
+                      </h4>
+                    </div>
+                    <div class="deck-tags">
+                      <span class="deck-parte">
+                        {parteWord} {parteRomana(item.num)}
+                      </span>
+                      <span
+                        class="deck-portes"
+                        aria-label={`${porteWord}: ${item.porte.join(', ')}`}
+                      >
+                        {PORTES.map((p) => (
+                          <span
+                            class:list={['porte', item.porte.includes(p) ? 'is-on' : 'is-off']}
+                            aria-hidden="true"
+                          >
+                            {p}
+                          </span>
+                        ))}
+                      </span>
                     </div>
                     <p class="deck-resumo">{item.resumo}</p>
                     <div class="deck-actions">
@@ -304,6 +341,53 @@ const emBreveWord = t(strings, 'toolboxEmBreve', fallback);
     line-height: 1.3;
     font-weight: 600;
     color: var(--color-text);
+  }
+  .deck-num {
+    color: var(--color-accent);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Etiqueta logo abaixo do título: Parte do livro + porte (P/M/G). */
+  .deck-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.6rem;
+    margin-top: -0.1rem;
+  }
+  .deck-parte {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-pill, 999px);
+    padding: 0.12rem 0.5rem;
+  }
+  .deck-portes {
+    display: inline-flex;
+    gap: 0.22rem;
+  }
+  .porte {
+    width: 1.15rem;
+    height: 1.15rem;
+    display: grid;
+    place-items: center;
+    border-radius: 0.28rem;
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .porte.is-on {
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+  .porte.is-off {
+    border: 1px solid var(--color-border);
+    color: var(--color-muted);
+    opacity: 0.55;
   }
   .deck-resumo {
     margin: 0;
