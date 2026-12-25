@@ -27,7 +27,7 @@ export async function getCertifications() {
 export async function getArticles() {
   const all = await getCollection('articles');
   return all
-    .map((e) => e.data)
+    .map((e) => ({ slug: e.id, ...e.data }))
     .sort(
       (a, b) =>
         (a.order ?? 0) - (b.order ?? 0) || b.publishedAt.getTime() - a.publishedAt.getTime(),

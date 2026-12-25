@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getUi, getProfile } from '../lib/content';
+import Livros from './Livros.astro';
+import Articles from './Articles.astro';
+import { getUi, getProfile, getLivros, getArticles } from '../lib/content';
 import { navUrl } from '../lib/nav';
 import { NAV_ITEMS } from '../lib/nav';
 import { withBase } from '../lib/paths';
@@ -21,6 +23,8 @@ interface Area {
   pdf_pt?: string;
   pdf_en?: string;
   cover?: string;
+  relatedBooks?: string[];
+  relatedArticles?: string[];
   order?: number;
 }
 
@@ -53,6 +57,26 @@ const coverSrc = area.cover
 const gridUrl = navUrl(
   NAV_ITEMS.find((i) => i.key === 'atuacao')!,
   locale,
+);
+
+// Publicações relacionadas (livros/artigos por slug), renderizadas com os mesmos
+// cards das páginas Livros/Artigos (incluindo o gate de download).
+const relatedBooks = area.relatedBooks?.length
+  ? (await getLivros()).filter((l) => area.relatedBooks!.includes(l.slug))
+  : [];
+const relatedArticles = area.relatedArticles?.length
+  ? (await getArticles()).filter((a) => area.relatedArticles!.includes(a.slug))
+  : [];
+const hasRelated = relatedBooks.length > 0 || relatedArticles.length > 0;
+const booksHeading = t(
+  strings,
+  relatedBooks.length > 1 ? 'atuacaoRelatedBooks' : 'atuacaoRelatedBook',
+  fallback,
+);
+const articlesHeading = t(
+  strings,
+  relatedArticles.length > 1 ? 'atuacaoRelatedArticles' : 'atuacaoRelatedArticle',
+  fallback,
 );
 ---
 
@@ -122,11 +146,53 @@ const gridUrl = navUrl(
         )
       }
 
-      <p class="area-back">
-        <a href={gridUrl}>← {t(strings, 'atuacaoBack', fallback)}</a>
-      </p>
+      {
+        !hasRelated && (
+          <p class="area-back">
+            <a href={gridUrl}>← {t(strings, 'atuacaoBack', fallback)}</a>
+          </p>
+        )
+      }
     </div>
   </section>
+
+  {
+    relatedBooks.length > 0 && (
+      <Livros
+        id="atuacao-livros"
+        locale={locale}
+        items={relatedBooks}
+        strings={strings}
+        fallback={fallback}
+        heading={booksHeading}
+      />
+    )
+  }
+
+  {
+    relatedArticles.length > 0 && (
+      <Articles
+        id="atuacao-artigos"
+        locale={locale}
+        items={relatedArticles}
+        strings={strings}
+        fallback={fallback}
+        heading={articlesHeading}
+      />
+    )
+  }
+
+  {
+    hasRelated && (
+      <section class="section">
+        <div class="container area">
+          <p class="area-back">
+            <a href={gridUrl}>← {t(strings, 'atuacaoBack', fallback)}</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>
 
 <style>

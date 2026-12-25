@@ -25,6 +25,8 @@
   ],
   "pdf_pt": "atuacao/luiz-castilho-gestao-de-processos.pdf",
   "pdf_en": "atuacao/luiz-castilho-process-management.pdf",
+  "relatedBooks": ["modelagem-de-processos-com-bpmn-2-0"],
+  "relatedArticles": ["paradoxo-abilene"],
   "order": 3,
   "icon": "process"
 }
