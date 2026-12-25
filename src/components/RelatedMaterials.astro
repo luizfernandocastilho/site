@@ -96,9 +96,9 @@ const items: Item[] = [
 ];
 ---
 
-<section class="section" id={id} aria-labelledby={`${id}-title`}>
-  <div class="container">
-    <h2 id={`${id}-title`} class="related-heading">{heading}</h2>
+<section class="section" id={id} aria-labelledby={`${id}-heading`}>
+  <div class="container related-container">
+    <h2 id={`${id}-heading`} class="related-heading">{heading}</h2>
     <ul class="related-grid">
       {
         items.map((it) => {
@@ -187,8 +187,15 @@ const items: Item[] = [
 </section>
 
 <style>
+  /* Alinha a seção à mesma coluna do texto da área (48rem), não à largura cheia. */
+  .container.related-container {
+    max-width: 48rem;
+  }
+  /* Título não maior que o h1 da página ("Gestão de Processos", ~2rem): some com o
+     tamanho grande de h2[id$='-title'] e usa um corpo menor/igual. */
   .related-heading {
     margin-bottom: 0;
+    font-size: clamp(1.5rem, 3.5vw, 1.9rem);
   }
   /* Grade compacta: cards estreitos lado a lado (não esticam para a largura toda). */
   .related-grid {
