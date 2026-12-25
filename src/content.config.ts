@@ -234,6 +234,7 @@ const instrumentos = defineCollection({
             titulo: z.string(),
             resumo: z.string(),
             icone: z.string(),
+            porte: z.array(z.enum(['P', 'M', 'G'])),
             arquivo: z.string(),
             formato: z.enum(['docx', 'xlsx', 'pdf']),
             infoPdf: z.string().optional(),
