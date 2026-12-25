@@ -1,0 +1,291 @@
+---
+// Publicações relacionadas de uma página de área (Atuação): livros e artigos
+// juntos, numa única seção e grade compacta (cards lado a lado), para que o
+// material seja percebido sem precisar rolar muito. Reaproveita o gate de
+// download (DownloadGate) e a mesma linguagem visual dos cards do site.
+import { withBase } from '../lib/paths';
+import { t, type Locale } from '../lib/i18n';
+import { bookUrl } from '../lib/nav';
+import DownloadGate from './DownloadGate.astro';
+
+interface Book {
+  slug?: string;
+  title: string;
+  author?: string;
+  publisher?: string;
+  year?: number;
+  cover?: string;
+  url?: string;
+  pdf?: string;
+  fileId?: string;
+  landing?: boolean;
+}
+interface Article {
+  slug?: string;
+  title_pt: string;
+  title_en: string;
+  publishedAt: Date;
+  venue: string;
+  cover?: string;
+  pdf?: string;
+  fileId?: string;
+}
+
+interface Props {
+  id: string;
+  locale: Locale;
+  heading: string;
+  books: Book[];
+  articles: Article[];
+  strings: Record<string, string>;
+  fallback: Record<string, string>;
+}
+
+const { id, locale, heading, books, articles, strings, fallback } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const dateFmt = new Intl.DateTimeFormat(locale === 'pt' ? 'pt-BR' : 'en-US', {
+  year: 'numeric',
+  month: 'long',
+});
+const coverUrl = (c?: string) => (c ? (c.startsWith('http') ? c : withBase(c, base)) : null);
+
+type HrefType = 'internal' | 'pdf' | 'external' | null;
+interface Item {
+  key: string;
+  title: string;
+  meta: string;
+  cover: string | null;
+  fileId: string | null;
+  href: string | null;
+  hrefType: HrefType;
+  downloadLabel: string;
+  viewLabel: string;
+}
+
+// Unifica livros e artigos numa só lista, preservando a lógica de cada tipo
+// (gate por fileId; senão landing/pdf/url).
+const items: Item[] = [
+  ...books.map((l): Item => {
+    const landingHref = l.landing && l.slug ? bookUrl(locale, l.slug) : null;
+    const directHref = l.pdf ? withBase(l.pdf, base) : (l.url ?? null);
+    const href = landingHref ?? directHref;
+    const hrefType: HrefType = landingHref ? 'internal' : l.pdf ? 'pdf' : l.url ? 'external' : null;
+    return {
+      key: `book-${l.slug ?? l.title}`,
+      title: l.title,
+      meta: [l.author, l.publisher, l.year].filter(Boolean).join(' · '),
+      cover: coverUrl(l.cover),
+      fileId: l.fileId ?? null,
+      href: l.fileId ? null : href,
+      hrefType: l.fileId ? null : hrefType,
+      downloadLabel: t(strings, 'livroDownload', fallback),
+      viewLabel: t(strings, 'livroView', fallback),
+    };
+  }),
+  ...articles.map((a): Item => ({
+    key: `article-${a.slug ?? a.title_pt}`,
+    title: locale === 'pt' ? a.title_pt : a.title_en,
+    meta: `${a.venue} · ${dateFmt.format(a.publishedAt)}`,
+    cover: coverUrl(a.cover),
+    fileId: a.fileId ?? null,
+    href: a.fileId ? null : a.pdf ? withBase(a.pdf, base) : null,
+    hrefType: a.fileId ? null : a.pdf ? 'pdf' : null,
+    downloadLabel: t(strings, 'articleDownload', fallback),
+    viewLabel: t(strings, 'livroView', fallback),
+  })),
+];
+---
+
+<section class="section" id={id} aria-labelledby={`${id}-title`}>
+  <div class="container">
+    <h2 id={`${id}-title`} class="related-heading">{heading}</h2>
+    <ul class="related-grid">
+      {
+        items.map((it) => {
+          const coverEl = (
+            <span class="related-cover">
+              {it.cover ? (
+                <img src={it.cover} alt={it.title} loading="lazy" width="300" height="400" />
+              ) : (
+                <span class="related-slide">
+                  <span>{it.title}</span>
+                </span>
+              )}
+            </span>
+          );
+          const bodyMeta = (
+            <>
+              <span class="related-title">{it.title}</span>
+              {it.meta && <span class="related-meta">{it.meta}</span>}
+            </>
+          );
+
+          if (it.fileId) {
+            return (
+              <li class="related-card">
+                <div>
+                  {coverEl}
+                  <span class="related-body">
+                    {bodyMeta}
+                    <details class="related-gate">
+                      <summary
+                        class="related-action"
+                        data-umami-event="download-request"
+                        data-umami-event-file={it.fileId}
+                      >
+                        {it.downloadLabel} →
+                      </summary>
+                      <DownloadGate
+                        id={`gate-rel-${it.fileId}`}
+                        fileId={it.fileId}
+                        locale={locale}
+                        strings={strings}
+                        fallback={fallback}
+                      />
+                    </details>
+                  </span>
+                </div>
+              </li>
+            );
+          }
+
+          if (it.href) {
+            const linkProps =
+              it.hrefType === 'internal'
+                ? { href: it.href }
+                : {
+                    href: it.href,
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                    'data-umami-event': it.hrefType === 'pdf' ? 'download-pdf' : 'external-link',
+                  };
+            return (
+              <li class="related-card">
+                <a {...linkProps}>
+                  {coverEl}
+                  <span class="related-body">
+                    {bodyMeta}
+                    <span class="related-action">{it.viewLabel} →</span>
+                  </span>
+                </a>
+              </li>
+            );
+          }
+
+          return (
+            <li class="related-card">
+              <div>
+                {coverEl}
+                <span class="related-body">{bodyMeta}</span>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .related-heading {
+    margin-bottom: 0;
+  }
+  /* Grade compacta: cards estreitos lado a lado (não esticam para a largura toda). */
+  .related-grid {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 220px));
+    gap: 1.1rem;
+  }
+  .related-card > a,
+  .related-card > div {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    overflow: hidden;
+    height: 100%;
+  }
+  .related-card > a:hover {
+    border-color: var(--color-accent);
+  }
+  .related-cover {
+    display: block;
+    flex-shrink: 0;
+    min-height: 0;
+    aspect-ratio: 3 / 4;
+  }
+  .related-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .related-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    height: 100%;
+    padding: 0.9rem 1rem;
+    background: var(--color-surface-strong);
+    color: var(--color-on-strong);
+    border-top: 3px solid var(--color-accent);
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .related-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: 0.7rem 0.8rem 0.8rem;
+  }
+  .related-title {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.3;
+    font-size: 0.95rem;
+  }
+  .related-meta {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  .related-action {
+    display: block;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: var(--color-link);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .related-gate {
+    margin-top: auto;
+  }
+  summary.related-action {
+    margin-top: 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary.related-action::-webkit-details-marker {
+    display: none;
+  }
+  summary.related-action:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  /* Em telas bem estreitas, empilha (dois cards de 190px não cabem lado a lado). */
+  @media (max-width: 440px) {
+    .related-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+  }
+</style>
