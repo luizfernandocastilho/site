@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Livros from './Livros.astro';
-import Articles from './Articles.astro';
+import RelatedMaterials from './RelatedMaterials.astro';
 import { getUi, getProfile, getLivros, getArticles } from '../lib/content';
 import { navUrl } from '../lib/nav';
 import { NAV_ITEMS } from '../lib/nav';
@@ -68,16 +67,7 @@ const relatedArticles = area.relatedArticles?.length
   ? (await getArticles()).filter((a) => area.relatedArticles!.includes(a.slug))
   : [];
 const hasRelated = relatedBooks.length > 0 || relatedArticles.length > 0;
-const booksHeading = t(
-  strings,
-  relatedBooks.length > 1 ? 'atuacaoRelatedBooks' : 'atuacaoRelatedBook',
-  fallback,
-);
-const articlesHeading = t(
-  strings,
-  relatedArticles.length > 1 ? 'atuacaoRelatedArticles' : 'atuacaoRelatedArticle',
-  fallback,
-);
+const relatedHeading = t(strings, 'atuacaoRelated', fallback);
 ---
 
 <BaseLayout
@@ -157,27 +147,15 @@ const articlesHeading = t(
   </section>
 
   {
-    relatedBooks.length > 0 && (
-      <Livros
-        id="atuacao-livros"
+    hasRelated && (
+      <RelatedMaterials
+        id="atuacao-relacionados"
         locale={locale}
-        items={relatedBooks}
+        heading={relatedHeading}
+        books={relatedBooks}
+        articles={relatedArticles}
         strings={strings}
         fallback={fallback}
-        heading={booksHeading}
-      />
-    )
-  }
-
-  {
-    relatedArticles.length > 0 && (
-      <Articles
-        id="atuacao-artigos"
-        locale={locale}
-        items={relatedArticles}
-        strings={strings}
-        fallback={fallback}
-        heading={articlesHeading}
       />
     )
   }
