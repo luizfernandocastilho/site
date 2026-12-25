@@ -121,6 +121,10 @@ const atuacao = defineCollection({
     // Quando a própria imagem de `cover` já traz o título embutido, oculta o título
     // sobreposto do card (evita duplicação); o ícone e a imagem seguem visíveis.
     coverHasTitle: z.boolean().optional(),
+    // Publicações relacionadas exibidas na página da área: slugs (id do arquivo) das
+    // coleções `livros` e `articles`. A página renderiza os mesmos cards (com gate).
+    relatedBooks: z.array(z.string()).optional(),
+    relatedArticles: z.array(z.string()).optional(),
     order: z.number().optional(),
     // Ícone temático do card (renderizado por AtuacaoIcon.astro).
     icon: z
