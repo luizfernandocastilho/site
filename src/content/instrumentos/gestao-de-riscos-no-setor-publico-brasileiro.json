@@ -1,565 +1,769 @@
 {
-  "partes": [
+  "grupos": [
     {
-      "slug": "parte-1-o-lugar-do-risco",
-      "titulo": "O lugar do risco",
+      "letra": "A",
+      "titulo": "Instrumentos de governança",
+      "resumo": "Instâncias, comitês, três linhas e estrutura.",
       "itens": [
+        {
+          "num": "A.1",
+          "titulo": "Mapa de instâncias de governança",
+          "resumo": "Quadro de quem decide, assessora e controla o risco na organização.",
+          "icone": "network",
+          "arquivo": "parte-1-o-lugar-do-risco/instrumento-2.1-mapa-de-instancias.pdf",
+          "formato": "pdf"
+        },
+        {
+          "num": "A.2",
+          "titulo": "Regimento do Comitê de Governança, Riscos e Controles (versão enxuta)",
+          "resumo": "Minuta curta de regimento do comitê, para órgãos de pequeno porte.",
+          "icone": "file-text",
+          "arquivo": "parte-1-o-lugar-do-risco/instrumento-2.2-regimento-cgrc-enxuto.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "A.3",
+          "titulo": "Regimento do Comitê de Governança, Riscos e Controles (versão completa)",
+          "resumo": "Minuta completa do regimento, com competências e ritos detalhados.",
+          "icone": "file-text",
+          "arquivo": "parte-1-o-lugar-do-risco/instrumento-2.3-regimento-cgrc-completo.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "A.4",
+          "titulo": "Matriz de Três Linhas por processo",
+          "resumo": "Papéis das três linhas por processo, com coluna de acumulação.",
+          "icone": "table",
+          "arquivo": "parte-1-o-lugar-do-risco/instrumento-3.1-matriz-tres-linhas.xlsx",
+          "formato": "xlsx"
+        },
+        {
+          "num": "A.5",
+          "titulo": "Checklist de salvaguardas para acumulação de linhas",
+          "resumo": "Salvaguardas para quando a mesma pessoa acumula primeira e segunda linha.",
+          "icone": "shield-check",
+          "arquivo": "parte-1-o-lugar-do-risco/instrumento-3.2-checklist-salvaguardas.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "A.6",
+          "titulo": "Termo de independência da auditoria interna",
+          "resumo": "Registra a independência da auditoria interna frente à gestão.",
+          "icone": "scale",
+          "arquivo": "parte-1-o-lugar-do-risco/instrumento-3.3-termo-independencia-auditoria.docx",
+          "formato": "docx"
+        },
         {
           "num": "1.1",
           "titulo": "Diagnóstico de decisões",
-          "arquivo": "instrumento-1.1-diagnostico-de-decisoes.xlsx",
+          "resumo": "Mapeia onde as decisões de risco realmente acontecem.",
+          "icone": "search",
+          "arquivo": "parte-1-o-lugar-do-risco/instrumento-1.1-diagnostico-de-decisoes.xlsx",
           "formato": "xlsx"
         },
         {
           "num": "1.2",
           "titulo": "Teste de utilidade",
-          "arquivo": "instrumento-1.2-teste-de-utilidade.xlsx",
+          "resumo": "Testa se o registro de risco muda alguma decisão.",
+          "icone": "help-circle",
+          "arquivo": "parte-1-o-lugar-do-risco/instrumento-1.2-teste-de-utilidade.xlsx",
           "formato": "xlsx"
         },
-        {
-          "num": "2.1",
-          "titulo": "Mapa de instâncias",
-          "arquivo": "instrumento-2.1-mapa-de-instancias.pdf",
-          "formato": "pdf"
-        },
-        {
-          "num": "2.2",
-          "titulo": "Regimento do CGRC (enxuto)",
-          "arquivo": "instrumento-2.2-regimento-cgrc-enxuto.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "2.3",
-          "titulo": "Regimento do CGRC (completo)",
-          "arquivo": "instrumento-2.3-regimento-cgrc-completo.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "3.1",
-          "titulo": "Matriz das três linhas",
-          "arquivo": "instrumento-3.1-matriz-tres-linhas.xlsx",
-          "formato": "xlsx"
-        },
-        {
-          "num": "3.2",
-          "titulo": "Checklist de salvaguardas",
-          "arquivo": "instrumento-3.2-checklist-salvaguardas.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "3.3",
-          "titulo": "Termo de independência da auditoria",
-          "arquivo": "instrumento-3.3-termo-independencia-auditoria.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "4.1",
-          "titulo": "Decreto municipal",
-          "arquivo": "instrumento-4.1-decreto-municipal.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "4.2",
-          "titulo": "Portaria/resolução",
-          "arquivo": "instrumento-4.2-portaria-resolucao.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "4.3",
-          "titulo": "Carta de compromisso",
-          "arquivo": "instrumento-4.3-carta-de-compromisso.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "4.4",
-          "titulo": "Roteiro de dez minutos",
-          "arquivo": "instrumento-4.4-roteiro-dez-minutos.docx",
-          "formato": "docx"
-        }
-      ]
-    },
-    {
-      "slug": "parte-2-a-estrutura",
-      "titulo": "A estrutura",
-      "itens": [
         {
           "num": "5.1",
           "titulo": "Questionário de contexto",
-          "arquivo": "instrumento-5.1-questionario-contexto.docx",
+          "resumo": "Levanta o contexto externo e interno da organização.",
+          "icone": "edit",
+          "arquivo": "parte-2-a-estrutura/instrumento-5.1-questionario-contexto.docx",
           "formato": "docx"
         },
         {
           "num": "5.2",
           "titulo": "Inventário de controles",
-          "arquivo": "instrumento-5.2-inventario-controles.xlsx",
+          "resumo": "Inventaria os controles que a organização já tem.",
+          "icone": "list",
+          "arquivo": "parte-2-a-estrutura/instrumento-5.2-inventario-controles.xlsx",
           "formato": "xlsx"
         },
         {
           "num": "5.3",
           "titulo": "Escala de prontidão",
-          "arquivo": "instrumento-5.3-escala-prontidao.docx",
+          "resumo": "Mede a prontidão mínima para começar, não a maturidade.",
+          "icone": "sliders",
+          "arquivo": "parte-2-a-estrutura/instrumento-5.3-escala-prontidao.docx",
           "formato": "docx"
         },
         {
           "num": "5.4",
           "titulo": "Ficha de linha de base",
-          "arquivo": "instrumento-5.4-ficha-linha-base.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "6.1",
-          "titulo": "Política (modelo P)",
-          "arquivo": "instrumento-6.1-politica-p.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "6.2",
-          "titulo": "Política (modelo M)",
-          "arquivo": "instrumento-6.2-politica-m.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "6.3",
-          "titulo": "Política (modelo G)",
-          "arquivo": "instrumento-6.3-politica-g.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "6.4",
-          "titulo": "Checklist da política",
-          "arquivo": "instrumento-6.4-checklist-politica.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "7.1",
-          "titulo": "Declaração de apetite",
-          "arquivo": "instrumento-7.1-declaracao-apetite.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "7.2",
-          "titulo": "Alçadas e escalonamento",
-          "arquivo": "instrumento-7.2-alcadas-escalonamento.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "7.3",
-          "titulo": "Roteiro da oficina de apetite",
-          "arquivo": "instrumento-7.3-roteiro-oficina-apetite.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "7.4",
-          "titulo": "Apetite simplificado",
-          "arquivo": "instrumento-7.4-apetite-simplificado.docx",
+          "resumo": "Registra a linha de base para comparar a evolução depois.",
+          "icone": "flag",
+          "arquivo": "parte-2-a-estrutura/instrumento-5.4-ficha-linha-base.docx",
           "formato": "docx"
         },
         {
           "num": "8.1",
           "titulo": "Matriz de papéis",
-          "arquivo": "instrumento-8.1-matriz-papeis.xlsx",
+          "resumo": "Distribui os cinco papéis do processo, mesmo sem cinco pessoas.",
+          "icone": "table",
+          "arquivo": "parte-2-a-estrutura/instrumento-8.1-matriz-papeis.xlsx",
           "formato": "xlsx"
         },
         {
           "num": "8.2",
           "titulo": "Calculadora de horas",
-          "arquivo": "instrumento-8.2-calculadora-horas.xlsx",
+          "resumo": "Dimensiona as horas para manter o processo por ano.",
+          "icone": "calculator",
+          "arquivo": "parte-2-a-estrutura/instrumento-8.2-calculadora-horas.xlsx",
           "formato": "xlsx"
         },
         {
           "num": "8.3",
-          "titulo": "Descrição do coordenador",
-          "arquivo": "instrumento-8.3-descricao-coordenador.docx",
+          "titulo": "Descrição do coordenador de riscos",
+          "resumo": "Perfil do coordenador de riscos, que não precisa ser o auditor.",
+          "icone": "briefcase",
+          "arquivo": "parte-2-a-estrutura/instrumento-8.3-descricao-coordenador.docx",
           "formato": "docx"
         },
         {
           "num": "8.4",
           "titulo": "Termo de referência de consultoria",
-          "arquivo": "instrumento-8.4-tr-consultoria.docx",
+          "resumo": "O que exigir na contratação de consultoria, sem virar dependência.",
+          "icone": "file-text",
+          "arquivo": "parte-2-a-estrutura/instrumento-8.4-tr-consultoria.docx",
           "formato": "docx"
         },
         {
           "num": "8.5",
           "titulo": "Trilha de capacitação",
-          "arquivo": "instrumento-8.5-trilha-capacitacao.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "9.1",
-          "titulo": "Taxonomia de riscos",
-          "arquivo": "instrumento-9.1-taxonomia-riscos.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "9.2",
-          "titulo": "Glossário",
-          "arquivo": "instrumento-9.2-glossario.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "9.3",
-          "titulo": "Plano de comunicação",
-          "arquivo": "instrumento-9.3-plano-comunicacao.xlsx",
-          "formato": "xlsx"
-        },
-        {
-          "num": "9.4",
-          "titulo": "Matriz de partes interessadas",
-          "arquivo": "instrumento-9.4-matriz-partes.xlsx",
-          "formato": "xlsx"
-        },
-        {
-          "num": "9.5",
-          "titulo": "Critérios de publicidade",
-          "arquivo": "instrumento-9.5-criterios-publicidade.docx",
+          "resumo": "Trilha mínima de capacitação: quem treinar primeiro.",
+          "icone": "award",
+          "arquivo": "parte-2-a-estrutura/instrumento-8.5-trilha-capacitacao.docx",
           "formato": "docx"
         },
         {
           "num": "10.1",
           "titulo": "Plano de ondas",
-          "arquivo": "instrumento-10.1-plano-ondas.docx",
+          "resumo": "Plano de implantação por ondas, que cabe em um mandato.",
+          "icone": "layers",
+          "arquivo": "parte-2-a-estrutura/instrumento-10.1-plano-ondas.docx",
           "formato": "docx"
         },
         {
           "num": "10.2",
           "titulo": "Seleção do piloto",
-          "arquivo": "instrumento-10.2-selecao-piloto.xlsx",
+          "resumo": "Cinco critérios para escolher a área piloto.",
+          "icone": "target",
+          "arquivo": "parte-2-a-estrutura/instrumento-10.2-selecao-piloto.xlsx",
           "formato": "xlsx"
         },
         {
           "num": "10.3",
           "titulo": "Gestão da mudança",
-          "arquivo": "instrumento-10.3-gestao-mudanca.docx",
+          "resumo": "Desarma as três resistências previsíveis à implantação.",
+          "icone": "repeat",
+          "arquivo": "parte-2-a-estrutura/instrumento-10.3-gestao-mudanca.docx",
           "formato": "docx"
         },
         {
           "num": "10.4",
           "titulo": "Critérios de escalonamento",
-          "arquivo": "instrumento-10.4-criterios-escalonamento.docx",
+          "resumo": "Critérios objetivos para escalar, corrigir ou parar.",
+          "icone": "git-branch",
+          "arquivo": "parte-2-a-estrutura/instrumento-10.4-criterios-escalonamento.docx",
           "formato": "docx"
         },
         {
           "num": "10.5",
           "titulo": "Requisitos da ferramenta",
-          "arquivo": "instrumento-10.5-requisitos-ferramenta.docx",
+          "resumo": "Requisitos para escolher planilha, sistema ou módulo do ERP.",
+          "icone": "check-square",
+          "arquivo": "parte-2-a-estrutura/instrumento-10.5-requisitos-ferramenta.docx",
           "formato": "docx"
         }
       ]
     },
     {
-      "slug": "parte-3-o-processo",
-      "titulo": "O processo",
+      "letra": "B",
+      "titulo": "Instrumentos normativos",
+      "resumo": "Decreto, portaria, carta e política.",
       "itens": [
         {
-          "num": "11.1",
-          "titulo": "Termo de abertura",
-          "arquivo": "instrumento-11.1-termo-abertura.docx",
+          "num": "B.1",
+          "titulo": "Minuta de decreto municipal de política de gestão de riscos",
+          "resumo": "Decreto municipal que institui a política de gestão de riscos.",
+          "icone": "file-text",
+          "arquivo": "parte-1-o-lugar-do-risco/instrumento-4.1-decreto-municipal.docx",
           "formato": "docx"
         },
         {
-          "num": "11.2",
-          "titulo": "Árvore de decisão do recorte",
-          "arquivo": "instrumento-11.2-arvore-decisao-recorte.pdf",
-          "formato": "pdf"
-        },
-        {
-          "num": "11.3",
-          "titulo": "Ficha da política pública",
-          "arquivo": "instrumento-11.3-ficha-politica-publica.docx",
+          "num": "B.2",
+          "titulo": "Minuta de portaria ou resolução instituidora",
+          "resumo": "Portaria ou resolução para instituir a política por ato próprio.",
+          "icone": "file-text",
+          "arquivo": "parte-1-o-lugar-do-risco/instrumento-4.2-portaria-resolucao.docx",
           "formato": "docx"
         },
         {
-          "num": "12.1",
-          "titulo": "Formulário de enunciado",
-          "arquivo": "instrumento-12.1-formulario-enunciado.docx",
+          "num": "B.3",
+          "titulo": "Carta de compromisso da alta administração",
+          "resumo": "Compromisso formal da alta administração com a gestão de riscos.",
+          "icone": "handshake",
+          "arquivo": "parte-1-o-lugar-do-risco/instrumento-4.3-carta-de-compromisso.docx",
           "formato": "docx"
         },
         {
-          "num": "12.2",
-          "titulo": "Roteiro de identificação",
-          "arquivo": "instrumento-12.2-roteiro-identificacao.docx",
+          "num": "B.4",
+          "titulo": "Roteiro de apresentação executiva de dez minutos",
+          "resumo": "Roteiro de dez minutos para aprovar a política com o dirigente.",
+          "icone": "presentation",
+          "arquivo": "parte-1-o-lugar-do-risco/instrumento-4.4-roteiro-dez-minutos.docx",
           "formato": "docx"
         },
         {
-          "num": "12.3",
-          "titulo": "Checklists setoriais",
-          "arquivo": "instrumento-12.3-checklists-setoriais.docx",
+          "num": "B.5",
+          "titulo": "Modelo de Política de Gestão de Riscos (versão de três páginas)",
+          "resumo": "Política mínima viável, em três páginas.",
+          "icone": "file-text",
+          "arquivo": "parte-2-a-estrutura/instrumento-6.1-politica-p.docx",
           "formato": "docx"
         },
         {
-          "num": "12.4",
-          "titulo": "Triagem",
-          "arquivo": "instrumento-12.4-triagem.docx",
+          "num": "B.6",
+          "titulo": "Modelo de Política de Gestão de Riscos (versão intermediária)",
+          "resumo": "Política intermediária, com mais detalhe de processo e papéis.",
+          "icone": "file-text",
+          "arquivo": "parte-2-a-estrutura/instrumento-6.2-politica-m.docx",
           "formato": "docx"
         },
         {
-          "num": "13.1",
-          "titulo": "Escalas calibradas",
-          "arquivo": "instrumento-13.1-escalas-calibradas.xlsx",
+          "num": "B.7",
+          "titulo": "Modelo de Política de Gestão de Riscos (versão plena, com anexos)",
+          "resumo": "Política plena, integrada a conduta, compliance e dados pessoais.",
+          "icone": "file-text",
+          "arquivo": "parte-2-a-estrutura/instrumento-6.3-politica-g.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "B.8",
+          "titulo": "Checklist de completude da política (catorze itens)",
+          "resumo": "Catorze itens para conferir se a política está completa.",
+          "icone": "check-square",
+          "arquivo": "parte-2-a-estrutura/instrumento-6.4-checklist-politica.docx",
+          "formato": "docx"
+        }
+      ]
+    },
+    {
+      "letra": "C",
+      "titulo": "Instrumentos de apetite, critérios e escalas",
+      "resumo": "Apetite, alçadas, critérios e escalas.",
+      "itens": [
+        {
+          "num": "C.1",
+          "titulo": "Declaração de Apetite a Risco",
+          "resumo": "Declara quanto risco a organização aceita, por categoria.",
+          "icone": "target",
+          "arquivo": "parte-2-a-estrutura/instrumento-7.1-declaracao-apetite.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "C.2",
+          "titulo": "Tabela de alçadas e escalonamento",
+          "resumo": "Quem pode aceitar o quê, e quando o risco sobe de nível.",
+          "icone": "layers",
+          "arquivo": "parte-2-a-estrutura/instrumento-7.2-alcadas-escalonamento.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "C.3",
+          "titulo": "Roteiro da oficina de apetite",
+          "resumo": "Roteiro da oficina que produz a declaração de apetite.",
+          "icone": "users",
+          "arquivo": "parte-2-a-estrutura/instrumento-7.3-roteiro-oficina-apetite.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "C.4",
+          "titulo": "Escalas calibradas de probabilidade e impacto",
+          "resumo": "Escalas calibradas em moeda, prazo, pessoas e legalidade.",
+          "icone": "sliders",
+          "arquivo": "parte-3-o-processo/instrumento-13.1-escalas-calibradas.xlsx",
           "formato": "xlsx"
         },
         {
-          "num": "13.2",
-          "titulo": "Matriz de risco",
-          "arquivo": "instrumento-13.2-matriz-risco.pdf",
+          "num": "C.5",
+          "titulo": "Matriz de risco com critérios de aceitação",
+          "resumo": "Matriz de risco com os critérios de aceitação já definidos.",
+          "icone": "table",
+          "arquivo": "parte-3-o-processo/instrumento-13.2-matriz-risco.pdf",
           "formato": "pdf"
         },
         {
-          "num": "13.3",
-          "titulo": "Ficha de eficácia do controle",
-          "arquivo": "instrumento-13.3-ficha-eficacia-controle.docx",
+          "num": "C.6",
+          "titulo": "Checklist antiviés para condução de oficina",
+          "resumo": "Corrige os vieses mais comuns na condução da oficina.",
+          "icone": "brain",
+          "arquivo": "parte-3-o-processo/instrumento-13.5-checklist-antivies.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "7.4",
+          "titulo": "Apetite simplificado",
+          "resumo": "Versão simplificada da declaração de apetite.",
+          "icone": "target",
+          "arquivo": "parte-2-a-estrutura/instrumento-7.4-apetite-simplificado.docx",
           "formato": "docx"
         },
         {
           "num": "13.4",
           "titulo": "Mapa de calor",
-          "arquivo": "instrumento-13.4-mapa-calor.xlsx",
+          "resumo": "Mapa de calor para visualizar a matriz de risco.",
+          "icone": "bar-chart",
+          "arquivo": "parte-3-o-processo/instrumento-13.4-mapa-calor.xlsx",
+          "formato": "xlsx"
+        }
+      ]
+    },
+    {
+      "letra": "D",
+      "titulo": "Instrumentos do processo de gestão de riscos",
+      "resumo": "Do termo de abertura ao plano de contingência.",
+      "itens": [
+        {
+          "num": "D.1",
+          "titulo": "Termo de abertura da análise de riscos",
+          "resumo": "Define escopo, contexto e recorte antes de começar a análise.",
+          "icone": "flag",
+          "arquivo": "parte-3-o-processo/instrumento-11.1-termo-abertura.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "D.2",
+          "titulo": "Árvore de decisão para escolha de recorte",
+          "resumo": "Ajuda a escolher o recorte certo para cada decisão.",
+          "icone": "git-branch",
+          "arquivo": "parte-3-o-processo/instrumento-11.2-arvore-decisao-recorte.pdf",
+          "formato": "pdf"
+        },
+        {
+          "num": "D.3",
+          "titulo": "Formulário padronizado de enunciado de risco",
+          "resumo": "Enuncia o risco em três partes, sem virar lista de reclamações.",
+          "icone": "edit",
+          "arquivo": "parte-3-o-processo/instrumento-12.1-formulario-enunciado.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "D.4",
+          "titulo": "Roteiro de oficina de identificação",
+          "resumo": "Roteiro da oficina de identificação de riscos.",
+          "icone": "users",
+          "arquivo": "parte-3-o-processo/instrumento-12.2-roteiro-identificacao.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "D.5",
+          "titulo": "Checklists setoriais de riscos",
+          "resumo": "Checklists por setor para não esquecer riscos típicos.",
+          "icone": "check-square",
+          "arquivo": "parte-3-o-processo/instrumento-12.3-checklists-setoriais.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "D.6",
+          "titulo": "Ficha de avaliação de eficácia de controle",
+          "resumo": "Avalia a eficácia do controle com evidência, teste e nota.",
+          "icone": "shield-check",
+          "arquivo": "parte-3-o-processo/instrumento-13.3-ficha-eficacia-controle.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "D.7",
+          "titulo": "Plano de tratamento de riscos",
+          "resumo": "Plano de resposta com dono, prazo, orçamento e evidência.",
+          "icone": "clipboard",
+          "arquivo": "parte-3-o-processo/instrumento-14.1-plano-tratamento.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "D.8",
+          "titulo": "Termo de aceitação de risco",
+          "resumo": "Registra quem aceita o risco, por quanto tempo e por quê.",
+          "icone": "check-circle",
+          "arquivo": "parte-3-o-processo/instrumento-14.2-termo-aceitacao.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "D.9",
+          "titulo": "Modelo enxuto de plano de contingência",
+          "resumo": "Plano de contingência curto, para riscos sem tratamento possível.",
+          "icone": "life-buoy",
+          "arquivo": "parte-3-o-processo/instrumento-14.4-plano-contingencia.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "9.1",
+          "titulo": "Taxonomia de riscos",
+          "resumo": "As oito categorias de risco do setor público.",
+          "icone": "network",
+          "arquivo": "parte-2-a-estrutura/instrumento-9.1-taxonomia-riscos.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "9.2",
+          "titulo": "Glossário",
+          "resumo": "Glossário mínimo: os termos que precisam estar acordados.",
+          "icone": "book",
+          "arquivo": "parte-2-a-estrutura/instrumento-9.2-glossario.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "9.3",
+          "titulo": "Plano de comunicação",
+          "resumo": "Quem ouvir, quando, e o que fazer com o que se ouve.",
+          "icone": "megaphone",
+          "arquivo": "parte-2-a-estrutura/instrumento-9.3-plano-comunicacao.xlsx",
           "formato": "xlsx"
         },
         {
-          "num": "13.5",
-          "titulo": "Checklist antiviés",
-          "arquivo": "instrumento-13.5-checklist-antivies.docx",
+          "num": "9.4",
+          "titulo": "Matriz de partes interessadas",
+          "resumo": "Partes interessadas externas do processo de risco.",
+          "icone": "users",
+          "arquivo": "parte-2-a-estrutura/instrumento-9.4-matriz-partes.xlsx",
+          "formato": "xlsx"
+        },
+        {
+          "num": "9.5",
+          "titulo": "Critérios de publicidade",
+          "resumo": "O que publicar sobre risco sem criar vulnerabilidade.",
+          "icone": "shield-check",
+          "arquivo": "parte-2-a-estrutura/instrumento-9.5-criterios-publicidade.docx",
           "formato": "docx"
         },
         {
-          "num": "14.1",
-          "titulo": "Plano de tratamento",
-          "arquivo": "instrumento-14.1-plano-tratamento.docx",
+          "num": "11.3",
+          "titulo": "Ficha da política pública",
+          "resumo": "Liga a teoria da mudança ao risco de não gerar resultado.",
+          "icone": "edit",
+          "arquivo": "parte-3-o-processo/instrumento-11.3-ficha-politica-publica.docx",
           "formato": "docx"
         },
         {
-          "num": "14.2",
-          "titulo": "Termo de aceitação",
-          "arquivo": "instrumento-14.2-termo-aceitacao.docx",
+          "num": "12.4",
+          "titulo": "Triagem",
+          "resumo": "Separa risco de problema atual, demanda e reclamação.",
+          "icone": "check-square",
+          "arquivo": "parte-3-o-processo/instrumento-12.4-triagem.docx",
           "formato": "docx"
         },
         {
           "num": "14.3",
           "titulo": "Teste de proporcionalidade",
-          "arquivo": "instrumento-14.3-teste-proporcionalidade.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "14.4",
-          "titulo": "Plano de contingência",
-          "arquivo": "instrumento-14.4-plano-contingencia.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "14.5",
-          "titulo": "Cláusulas de alocação",
-          "arquivo": "instrumento-14.5-clausulas-alocacao.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "15.1",
-          "titulo": "Registro simplificado",
-          "arquivo": "instrumento-15.1-registro-simplificado.xlsx",
-          "formato": "xlsx"
-        },
-        {
-          "num": "15.2",
-          "titulo": "Registro completo",
-          "arquivo": "instrumento-15.2-registro-completo.xlsx",
-          "formato": "xlsx"
-        },
-        {
-          "num": "15.3",
-          "titulo": "Painel de KRIs",
-          "arquivo": "instrumento-15.3-painel-kri.xlsx",
-          "formato": "xlsx"
-        },
-        {
-          "num": "15.4",
-          "titulo": "Relatório trimestral",
-          "arquivo": "instrumento-15.4-relatorio-trimestral.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "15.5",
-          "titulo": "Calendário de rodadas",
-          "arquivo": "instrumento-15.5-calendario-rodadas.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "15.6",
-          "titulo": "Ficha de risco materializado",
-          "arquivo": "instrumento-15.6-ficha-risco-materializado.docx",
+          "resumo": "Compara o custo do controle com a exposição.",
+          "icone": "scale",
+          "arquivo": "parte-3-o-processo/instrumento-14.3-teste-proporcionalidade.docx",
           "formato": "docx"
         }
       ]
     },
     {
-      "slug": "parte-4-amarrar-ao-que-existe",
-      "titulo": "Amarrar ao que existe",
+      "letra": "E",
+      "titulo": "Instrumentos de registro, monitoramento e relato",
+      "resumo": "Registro, indicadores, relatório e calendário.",
       "itens": [
         {
-          "num": "16.1",
-          "titulo": "Calendário integrado",
-          "arquivo": "instrumento-16.1-calendario-integrado.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "16.2",
-          "titulo": "Ficha de vinculação orçamentária",
-          "arquivo": "instrumento-16.2-ficha-vinculacao-orcamentaria.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "16.3",
-          "titulo": "Roteiro do anexo de riscos fiscais",
-          "arquivo": "instrumento-16.3-roteiro-anexo-riscos-fiscais.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "17.1",
-          "titulo": "Mapa de riscos da contratação",
-          "arquivo": "instrumento-17.1-mapa-riscos-contratacao.xlsx",
+          "num": "E.1",
+          "titulo": "Registro de riscos (versão simplificada)",
+          "resumo": "Registro de riscos com os campos mínimos.",
+          "icone": "table",
+          "arquivo": "parte-3-o-processo/instrumento-15.1-registro-simplificado.xlsx",
           "formato": "xlsx"
         },
         {
-          "num": "17.2",
-          "titulo": "Matriz de alocação contratual",
-          "arquivo": "instrumento-17.2-matriz-alocacao-contratual.docx",
+          "num": "E.2",
+          "titulo": "Registro de riscos (versão completa)",
+          "resumo": "Registro de riscos com todos os campos de controle.",
+          "icone": "table",
+          "arquivo": "parte-3-o-processo/instrumento-15.2-registro-completo.xlsx",
+          "formato": "xlsx"
+        },
+        {
+          "num": "E.3",
+          "titulo": "Painel de indicadores-chave de risco",
+          "resumo": "Painel para acompanhar os indicadores-chave de risco.",
+          "icone": "bar-chart",
+          "arquivo": "parte-3-o-processo/instrumento-15.3-painel-kri.xlsx",
+          "formato": "xlsx"
+        },
+        {
+          "num": "E.4",
+          "titulo": "Relatório trimestral de riscos à governança",
+          "resumo": "Relatório de quatro páginas, com a pergunta de decisão de cada seção.",
+          "icone": "file-text",
+          "arquivo": "parte-3-o-processo/instrumento-15.4-relatorio-trimestral.docx",
           "formato": "docx"
         },
         {
-          "num": "17.3",
-          "titulo": "Checklist de fiscalização",
-          "arquivo": "instrumento-17.3-checklist-fiscalizacao.docx",
+          "num": "E.5",
+          "titulo": "Calendário anual de rodadas e gatilhos",
+          "resumo": "Calendário das rodadas de risco e dos gatilhos de reavaliação.",
+          "icone": "calendar",
+          "arquivo": "parte-3-o-processo/instrumento-15.5-calendario-rodadas.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "E.6",
+          "titulo": "Ficha de risco materializado",
+          "resumo": "Registra o evento ocorrido e realimenta as escalas.",
+          "icone": "alert-octagon",
+          "arquivo": "parte-3-o-processo/instrumento-15.6-ficha-risco-materializado.docx",
+          "formato": "docx"
+        }
+      ]
+    },
+    {
+      "letra": "F",
+      "titulo": "Instrumentos de integração",
+      "resumo": "Planejamento, orçamento, contratações e integridade.",
+      "itens": [
+        {
+          "num": "F.1",
+          "titulo": "Calendário integrado de riscos, planejamento e orçamento",
+          "resumo": "Casa as rodadas de risco com o ciclo do PPA, da LDO e da LOA.",
+          "icone": "calendar",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-16.1-calendario-integrado.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "F.2",
+          "titulo": "Ficha de vinculação entre tratamento e ação orçamentária",
+          "resumo": "Pendura cada tratamento em uma ação orçamentária existente.",
+          "icone": "link",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-16.2-ficha-vinculacao-orcamentaria.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "F.3",
+          "titulo": "Roteiro de contribuição ao anexo de riscos fiscais da LDO",
+          "resumo": "Alimenta o anexo de riscos fiscais da LDO.",
+          "icone": "coins",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-16.3-roteiro-anexo-riscos-fiscais.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "F.4",
+          "titulo": "Mapa de riscos da contratação",
+          "resumo": "Mapa de riscos para a fase preparatória da contratação.",
+          "icone": "map",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-17.1-mapa-riscos-contratacao.xlsx",
+          "formato": "xlsx"
+        },
+        {
+          "num": "F.5",
+          "titulo": "Matriz de alocação de riscos contratual",
+          "resumo": "Define quem suporta cada risco no contrato.",
+          "icone": "table",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-17.2-matriz-alocacao-contratual.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "F.6",
+          "titulo": "Checklist de fiscalização baseada em risco",
+          "resumo": "Prioriza a fiscalização do contrato pelo risco.",
+          "icone": "check-square",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-17.3-checklist-fiscalizacao.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "F.7",
+          "titulo": "Matriz de riscos de integridade",
+          "resumo": "Mapeia riscos de fraude, corrupção e conflito de interesses.",
+          "icone": "shield-check",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-18.1-matriz-integridade.xlsx",
+          "formato": "xlsx"
+        },
+        {
+          "num": "F.8",
+          "titulo": "Inventário de obrigações de conformidade",
+          "resumo": "Lista as obrigações de conformidade que geram risco.",
+          "icone": "list",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-18.2-inventario-obrigacoes.xlsx",
+          "formato": "xlsx"
+        },
+        {
+          "num": "14.5",
+          "titulo": "Cláusulas de alocação de risco",
+          "resumo": "Aloca risco compartilhado em consórcios, convênios e contratos.",
+          "icone": "handshake",
+          "arquivo": "parte-3-o-processo/instrumento-14.5-clausulas-alocacao.docx",
           "formato": "docx"
         },
         {
           "num": "17.4",
           "titulo": "Checklist de integridade do contratado",
-          "arquivo": "instrumento-17.4-checklist-integridade-contratado.docx",
+          "resumo": "Checa integridade do contratado em obras de grande vulto.",
+          "icone": "check-square",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-17.4-checklist-integridade-contratado.docx",
           "formato": "docx"
-        },
-        {
-          "num": "18.1",
-          "titulo": "Matriz de integridade",
-          "arquivo": "instrumento-18.1-matriz-integridade.xlsx",
-          "formato": "xlsx"
-        },
-        {
-          "num": "18.2",
-          "titulo": "Inventário de obrigações",
-          "arquivo": "instrumento-18.2-inventario-obrigacoes.xlsx",
-          "formato": "xlsx"
         },
         {
           "num": "18.3",
           "titulo": "Fluxo de denúncia",
-          "arquivo": "instrumento-18.3-fluxo-denuncia.pdf",
+          "resumo": "Fluxo entre canal de denúncias, ouvidoria e corregedoria.",
+          "icone": "git-branch",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-18.3-fluxo-denuncia.pdf",
           "formato": "pdf"
         },
         {
           "num": "18.4",
           "titulo": "Checklist de sobreposição de colegiados",
-          "arquivo": "instrumento-18.4-checklist-sobreposicao-colegiados.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "19.1",
-          "titulo": "Mapa de perguntas de controle",
-          "arquivo": "instrumento-19.1-mapa-perguntas-controle.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "19.2",
-          "titulo": "Seção do relatório de gestão",
-          "arquivo": "instrumento-19.2-secao-relatorio-gestao.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "19.3",
-          "titulo": "Dossiê de evidências",
-          "arquivo": "instrumento-19.3-dossie-evidencias.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "19.4",
-          "titulo": "Checklist de resposta a achado",
-          "arquivo": "instrumento-19.4-checklist-resposta-achado.docx",
+          "resumo": "Evita sobreposição entre os colegiados de governança.",
+          "icone": "check-square",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-18.4-checklist-sobreposicao-colegiados.docx",
           "formato": "docx"
         }
       ]
     },
     {
-      "slug": "parte-5-fazer-durar",
-      "titulo": "Fazer durar",
+      "letra": "G",
+      "titulo": "Instrumentos de prestação de contas e avaliação",
+      "resumo": "Controle externo, relatório de gestão e avaliação.",
       "itens": [
         {
-          "num": "20.1",
-          "titulo": "Painel dos sete indicadores",
-          "arquivo": "instrumento-20.1-painel-sete-indicadores.xlsx",
+          "num": "G.1",
+          "titulo": "Mapa de perguntas do controle externo e evidência correspondente",
+          "resumo": "O que tribunais e controladorias perguntam, e qual evidência responde.",
+          "icone": "help-circle",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-19.1-mapa-perguntas-controle.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "G.2",
+          "titulo": "Modelo de seção de gestão de riscos do relatório de gestão",
+          "resumo": "Seção pronta de gestão de riscos para o relatório de gestão.",
+          "icone": "file-text",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-19.2-secao-relatorio-gestao.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "G.3",
+          "titulo": "Dossiê de evidências (estrutura de pastas e nomenclatura)",
+          "resumo": "Estrutura de pastas e nomes para guardar a evidência.",
+          "icone": "folder",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-19.3-dossie-evidencias.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "G.4",
+          "titulo": "Checklist de resposta a achado de auditoria",
+          "resumo": "Responde a achado de auditoria com evidência, sem inflar.",
+          "icone": "check-square",
+          "arquivo": "parte-4-amarrar-ao-que-existe/instrumento-19.4-checklist-resposta-achado.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "G.5",
+          "titulo": "Painel de sete indicadores de eficácia da estrutura",
+          "resumo": "Sete indicadores que mostram se o processo está vivo.",
+          "icone": "bar-chart",
+          "arquivo": "parte-5-fazer-durar/instrumento-20.1-painel-sete-indicadores.xlsx",
           "formato": "xlsx"
         },
         {
-          "num": "20.2",
+          "num": "G.6",
           "titulo": "Roteiro de autoavaliação anual",
-          "arquivo": "instrumento-20.2-roteiro-autoavaliacao-anual.docx",
+          "resumo": "Roteiro para avaliar a estrutura sem autoavaliação complacente.",
+          "icone": "check-circle",
+          "arquivo": "parte-5-fazer-durar/instrumento-20.2-roteiro-autoavaliacao-anual.docx",
+          "formato": "docx"
+        },
+        {
+          "num": "G.7",
+          "titulo": "Protocolo de avaliação por pares entre entes",
+          "resumo": "Avaliação por pares entre municípios e consórcios.",
+          "icone": "users",
+          "arquivo": "parte-5-fazer-durar/instrumento-20.4-protocolo-avaliacao-pares.docx",
           "formato": "docx"
         },
         {
           "num": "20.3",
           "titulo": "Plano de melhoria da estrutura",
-          "arquivo": "instrumento-20.3-plano-melhoria-estrutura.docx",
+          "resumo": "O que mudar na estrutura depois de cada ciclo.",
+          "icone": "clipboard",
+          "arquivo": "parte-5-fazer-durar/instrumento-20.3-plano-melhoria-estrutura.docx",
           "formato": "docx"
-        },
+        }
+      ]
+    },
+    {
+      "letra": "H",
+      "titulo": "Instrumentos de sustentação",
+      "resumo": "Cultura, transição e continuidade.",
+      "itens": [
         {
-          "num": "20.4",
-          "titulo": "Protocolo de avaliação por pares",
-          "arquivo": "instrumento-20.4-protocolo-avaliacao-pares.docx",
-          "formato": "docx"
-        },
-        {
-          "num": "21.1",
-          "titulo": "Pesquisa de cultura de risco",
-          "arquivo": "instrumento-21.1-pesquisa-cultura-risco.xlsx",
+          "num": "H.1",
+          "titulo": "Pesquisa curta de cultura de risco (doze itens)",
+          "resumo": "Doze itens para medir cultura de risco sem pesquisa genérica.",
+          "icone": "bar-chart",
+          "arquivo": "parte-5-fazer-durar/instrumento-21.1-pesquisa-cultura-risco.xlsx",
           "formato": "xlsx"
         },
         {
-          "num": "21.2",
-          "titulo": "Protocolo do erro honesto",
-          "arquivo": "instrumento-21.2-protocolo-erro-honesto.docx",
+          "num": "H.2",
+          "titulo": "Protocolo de tratamento do erro honesto",
+          "resumo": "Distingue erro honesto de conduta irregular, por escrito.",
+          "icone": "shield-check",
+          "arquivo": "parte-5-fazer-durar/instrumento-21.2-protocolo-erro-honesto.docx",
           "formato": "docx"
         },
         {
-          "num": "21.3",
-          "titulo": "Kit de comunicação interna",
-          "arquivo": "instrumento-21.3-kit-comunicacao-interna.docx",
+          "num": "H.3",
+          "titulo": "Kit de comunicação interna (três peças)",
+          "resumo": "Três peças prontas de comunicação interna sobre risco.",
+          "icone": "megaphone",
+          "arquivo": "parte-5-fazer-durar/instrumento-21.3-kit-comunicacao-interna.docx",
           "formato": "docx"
         },
         {
-          "num": "21.4",
-          "titulo": "Roteiro de conversa com a chefia",
-          "arquivo": "instrumento-21.4-roteiro-conversa-chefia.docx",
+          "num": "H.4",
+          "titulo": "Roteiro de conversa com chefia resistente",
+          "resumo": "Roteiro para conversar com a chefia que resiste ao processo.",
+          "icone": "message-square",
+          "arquivo": "parte-5-fazer-durar/instrumento-21.4-roteiro-conversa-chefia.docx",
           "formato": "docx"
         },
         {
-          "num": "22.1",
-          "titulo": "Dossiê de transição",
-          "arquivo": "instrumento-22.1-dossie-transicao.docx",
+          "num": "H.5",
+          "titulo": "Dossiê de transição da gestão de riscos",
+          "resumo": "Conteúdo mínimo do dossiê de transição de governo ou dirigente.",
+          "icone": "folder",
+          "arquivo": "parte-5-fazer-durar/instrumento-22.1-dossie-transicao.docx",
           "formato": "docx"
         },
         {
-          "num": "22.2",
-          "titulo": "Cláusula de continuidade",
-          "arquivo": "instrumento-22.2-clausula-continuidade.docx",
+          "num": "H.6",
+          "titulo": "Cláusula de continuidade para o ato normativo",
+          "resumo": "Cláusula que mantém a gestão de riscos de pé na troca de gestor.",
+          "icone": "repeat",
+          "arquivo": "parte-5-fazer-durar/instrumento-22.2-clausula-continuidade.docx",
           "formato": "docx"
         },
         {
-          "num": "22.3",
-          "titulo": "Apresentação ao dirigente",
-          "arquivo": "instrumento-22.3-apresentacao-dirigente.docx",
+          "num": "H.7",
+          "titulo": "Apresentação de vinte minutos para dirigente recém-empossado",
+          "resumo": "Apresentação de vinte minutos para o dirigente recém-empossado.",
+          "icone": "presentation",
+          "arquivo": "parte-5-fazer-durar/instrumento-22.3-apresentacao-dirigente.docx",
           "formato": "docx"
         },
         {
-          "num": "22.4",
-          "titulo": "Roteiro dos doze meses",
-          "arquivo": "instrumento-22.4-roteiro-doze-meses.pdf",
+          "num": "H.8",
+          "titulo": "Roteiro consolidado de doze meses, por porte",
+          "resumo": "Roteiro dos doze meses seguintes à leitura, por porte.",
+          "icone": "calendar",
+          "arquivo": "parte-5-fazer-durar/instrumento-22.4-roteiro-doze-meses.pdf",
           "formato": "pdf"
         }
       ]
