@@ -4,7 +4,6 @@ import BookInstruments from './BookInstruments.astro';
 import { getUi, getProfile, getInstrumentos } from '../lib/content';
 import { NAV_ITEMS, navUrl, bookResourcesUrl } from '../lib/nav';
 import { t, otherLocale, type Locale } from '../lib/i18n';
-import { withBase } from '../lib/paths';
 
 interface Book {
   slug: string;
@@ -33,13 +32,6 @@ const description = locale === 'pt' ? book.description_pt : book.description_en;
 const pageTitle = `${book.title} · ${profile?.name ?? 'Site Pessoal'}`;
 const base = import.meta.env.BASE_URL;
 
-// Mesma capa real da landing (webp em public/livros), ao lado do cabeçalho.
-const coverSrc = book.cover
-  ? book.cover.startsWith('http')
-    ? book.cover
-    : withBase(book.cover, base)
-  : null;
-
 // Volta para a lista da seção Recursos; o toggle de idioma preserva esta página.
 const resourcesUrl = navUrl(
   NAV_ITEMS.find((i) => i.key === 'resources')!,
@@ -59,30 +51,7 @@ const counterpartHref = bookResourcesUrl(otherLocale(locale), book.slug);
   headerTheme="riscos"
 >
   <div class="recurso-page">
-    <section class="section">
-      <div class="container recurso-head">
-        {
-          coverSrc && (
-            <img class="recurso-cover" src={coverSrc} alt={book.title} width="1050" height="1510" />
-          )
-        }
-        <div class="recurso-headtext">
-          <h1 class="recurso-title">
-            {
-              book.headline ? (
-                <>
-                  <span class="recurso-title-headline">{book.headline}</span>{' '}
-                  {book.subtitle && <span class="recurso-title-sub">{book.subtitle}</span>}
-                </>
-              ) : (
-                book.title
-              )
-            }
-          </h1>
-          {description && <p class="area-lead">{description}</p>}
-        </div>
-      </div>
-    </section>
+    <h1 class="recurso-sr-title">{book.title}</h1>
 
     {
       instrumentos ? (
@@ -135,61 +104,21 @@ const counterpartHref = bookResourcesUrl(otherLocale(locale), book.slug);
     max-width: 48rem;
   }
 
-  /* Cabeçalho com a capa real do livro à esquerda do texto. */
-  .recurso-head {
-    display: flex;
-    align-items: center;
-    gap: clamp(1.25rem, 4vw, 2.5rem);
-    max-width: 56rem;
+  /* Cabeçalho removido: o título do livro fica só para leitores de tela/SEO,
+     e a página começa direto na toolbox de instrumentos. */
+  .recurso-sr-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
   }
-  .recurso-cover {
-    display: block;
-    flex: 0 0 auto;
-    width: clamp(7rem, 18vw, 9.5rem);
-    height: auto;
-    border-radius: var(--radius);
-    border: 1px solid var(--color-border);
-    box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.35);
-  }
-  .recurso-headtext {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  /* Mesmo tratamento do título da landing: headline grande em dourado +
-     subtítulo menor em dourado + descrição curta em cinza. */
-  .recurso-title {
-    margin: 0;
-    color: var(--color-text);
-  }
-  .recurso-title-headline {
-    display: block;
-    color: var(--color-accent);
-    font-size: clamp(2rem, 6vw, 2.2rem);
-    line-height: 1.05;
-  }
-  .recurso-title-sub {
-    display: block;
-    margin-top: 0.4rem;
-    font-size: clamp(0.95rem, 2.4vw, 1.2rem);
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--color-accent);
-  }
-  @media (max-width: 560px) {
-    .recurso-head {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    .recurso-cover {
-      width: clamp(7rem, 34vw, 9.5rem);
-    }
-  }
-  .area-lead {
-    margin: 0.9rem 0 0;
-    color: var(--color-muted);
-    font-size: 0.82rem;
-    line-height: 1.5;
+  .recurso-page :global(.toolbox) {
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
   }
   .area-soon {
     color: var(--color-muted);
