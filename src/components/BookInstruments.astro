@@ -38,23 +38,99 @@ const emBreveWord = t(strings, 'toolboxEmBreve', fallback);
 const parteWord = t(strings, 'toolboxParte', fallback);
 const porteWord = t(strings, 'toolboxPorte', fallback);
 
+const todasWord = t(strings, 'toolboxTodas', fallback);
+const todosWord = t(strings, 'toolboxTodos', fallback);
+
 const PORTES: Porte[] = ['P', 'M', 'G'];
+const PARTES = [1, 2, 3, 4, 5] as const;
+const ROMANOS = ['I', 'II', 'III', 'IV', 'V'];
 
 // Parte (I–V) do livro a que o instrumento pertence, derivada do capítulo do nº.
-const ROMANOS = ['I', 'II', 'III', 'IV', 'V'];
-function parteRomana(num: string): string {
+function parteNum(num: string): number {
   const cap = parseInt(num.split('.')[0], 10);
-  if (cap <= 4) return ROMANOS[0];
-  if (cap <= 10) return ROMANOS[1];
-  if (cap <= 15) return ROMANOS[2];
-  if (cap <= 19) return ROMANOS[3];
-  return ROMANOS[4];
+  if (cap <= 4) return 1;
+  if (cap <= 10) return 2;
+  if (cap <= 15) return 3;
+  if (cap <= 19) return 4;
+  return 5;
 }
+function parteRomana(num: string): string {
+  return ROMANOS[parteNum(num) - 1];
+}
+
+// Ordena os decks de cada grupo pelo número do instrumento (capítulo.sub).
+function numKey(num: string): number {
+  const [cap, sub] = num.split('.');
+  return parseInt(cap, 10) * 100 + (parseInt(sub, 10) || 0);
+}
+const gruposOrdenados = grupos.map((g) => ({
+  ...g,
+  itens: [...g.itens].sort((a, b) => numKey(a.num) - numKey(b.num)),
+}));
 ---
 
 <section class="toolbox" id={id}>
   <div class="container">
-    <h2>{t(strings, 'livroInstrumentosTitle', fallback)}</h2>
+    <div class="toolbox-header">
+      <h2 class="toolbox-title">{t(strings, 'livroInstrumentosTitle', fallback)}</h2>
+      <div class="toolbox-filters">
+        <details class="filter filter-parte">
+          <summary class="filter-summary">
+            <span class="filter-label">{parteWord}</span>
+            <span class="filter-val">
+              <span data-v="all">{todasWord}</span>
+              {PARTES.map((n) => <span data-v={String(n)}>{ROMANOS[n - 1]}</span>)}
+            </span>
+            <span class="filter-caret" aria-hidden="true">
+              <Icon name="chevron-right" />
+            </span>
+          </summary>
+          <div class="filter-menu">
+            <label class="filter-opt">
+              <input type="radio" name="f-parte" id="fp-all" checked />
+              <span>{todasWord}</span>
+            </label>
+            {
+              PARTES.map((n) => (
+                <label class="filter-opt">
+                  <input type="radio" name="f-parte" id={`fp-${n}`} />
+                  <span>
+                    {parteWord} {ROMANOS[n - 1]}
+                  </span>
+                </label>
+              ))
+            }
+          </div>
+        </details>
+
+        <details class="filter filter-porte">
+          <summary class="filter-summary">
+            <span class="filter-label">{porteWord}</span>
+            <span class="filter-val">
+              <span data-v="all">{todosWord}</span>
+              {PORTES.map((p) => <span data-v={p}>{p}</span>)}
+            </span>
+            <span class="filter-caret" aria-hidden="true">
+              <Icon name="chevron-right" />
+            </span>
+          </summary>
+          <div class="filter-menu">
+            <label class="filter-opt">
+              <input type="radio" name="f-porte" id="fo-all" checked />
+              <span>{todosWord}</span>
+            </label>
+            {
+              PORTES.map((p) => (
+                <label class="filter-opt">
+                  <input type="radio" name="f-porte" id={`fo-${p}`} />
+                  <span>{p}</span>
+                </label>
+              ))
+            }
+          </div>
+        </details>
+      </div>
+    </div>
     <p class="toolbox-lead">{t(strings, 'livroInstrumentosLead', fallback)}</p>
     {
       locale === 'en' && (
@@ -98,7 +174,7 @@ function parteRomana(num: string): string {
 
       <div class="toolbox-panels">
         {
-          grupos.map((g) => (
+          gruposOrdenados.map((g) => (
             <div class="panel" data-grupo={g.letra}>
               <h3 class="panel-title">
                 <span class="panel-letra">{g.letra}</span>
@@ -106,7 +182,13 @@ function parteRomana(num: string): string {
               </h3>
               <div class="deck-grid">
                 {g.itens.map((item) => (
-                  <article class="deck">
+                  <article
+                    class:list={[
+                      'deck',
+                      `parte-${parteNum(item.num)}`,
+                      ...item.porte.map((p) => `porte-${p}`),
+                    ]}
+                  >
                     <div class="deck-head">
                       <span class="deck-icon">
                         <Icon name={item.icone} />
@@ -168,6 +250,7 @@ function parteRomana(num: string): string {
                   </article>
                 ))}
               </div>
+              <p class="panel-empty">{t(strings, 'toolboxVazio', fallback)}</p>
             </div>
           ))
         }
@@ -190,6 +273,170 @@ function parteRomana(num: string): string {
     font-size: 0.9rem;
     font-style: italic;
     margin-bottom: 1.5rem;
+  }
+
+  /* Cabeçalho da toolbox: título à esquerda, filtros à direita. */
+  .toolbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+  .toolbox-title {
+    margin: 0;
+  }
+  .toolbox-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Filtro dropdown, sem JS (via <details>/<summary>). */
+  .filter {
+    position: relative;
+  }
+  .filter-summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill, 999px);
+    color: var(--color-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    user-select: none;
+  }
+  .filter-summary::-webkit-details-marker {
+    display: none;
+  }
+  .filter-summary:hover,
+  .filter[open] .filter-summary {
+    border-color: var(--color-accent);
+  }
+  .filter-label {
+    color: var(--color-muted);
+    font-weight: 600;
+  }
+  .filter-label::after {
+    content: ':';
+  }
+  .filter-val > span {
+    display: none;
+    color: var(--color-accent);
+  }
+  .filter-caret {
+    display: inline-flex;
+    color: var(--color-muted);
+    transform: rotate(90deg);
+    transition: transform 0.15s ease;
+  }
+  .filter-caret :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .filter[open] .filter-caret {
+    transform: rotate(270deg);
+  }
+  .filter-menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 0.35rem);
+    right: 0;
+    min-width: 10rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.35rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface, var(--color-bg));
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.35);
+  }
+  .filter-opt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.55rem;
+    border-radius: calc(var(--radius) * 0.6);
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--color-text);
+  }
+  .filter-opt:hover {
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  }
+  .filter-opt input {
+    accent-color: var(--color-accent);
+    margin: 0;
+  }
+
+  /* Valor ativo exibido no botão do filtro (só o selecionado aparece). */
+  .filter-parte:has(#fp-all:checked) .filter-val > span[data-v='all'],
+  .filter-parte:has(#fp-1:checked) .filter-val > span[data-v='1'],
+  .filter-parte:has(#fp-2:checked) .filter-val > span[data-v='2'],
+  .filter-parte:has(#fp-3:checked) .filter-val > span[data-v='3'],
+  .filter-parte:has(#fp-4:checked) .filter-val > span[data-v='4'],
+  .filter-parte:has(#fp-5:checked) .filter-val > span[data-v='5'],
+  .filter-porte:has(#fo-all:checked) .filter-val > span[data-v='all'],
+  .filter-porte:has(#fo-P:checked) .filter-val > span[data-v='P'],
+  .filter-porte:has(#fo-M:checked) .filter-val > span[data-v='M'],
+  .filter-porte:has(#fo-G:checked) .filter-val > span[data-v='G'] {
+    display: inline;
+  }
+
+  /* Filtragem dos decks pelo estado dos filtros (Parte E Porte). */
+  .toolbox:has(#fp-1:checked) .deck:not(.parte-1),
+  .toolbox:has(#fp-2:checked) .deck:not(.parte-2),
+  .toolbox:has(#fp-3:checked) .deck:not(.parte-3),
+  .toolbox:has(#fp-4:checked) .deck:not(.parte-4),
+  .toolbox:has(#fp-5:checked) .deck:not(.parte-5),
+  .toolbox:has(#fo-P:checked) .deck:not(.porte-P),
+  .toolbox:has(#fo-M:checked) .deck:not(.porte-M),
+  .toolbox:has(#fo-G:checked) .deck:not(.porte-G) {
+    display: none;
+  }
+
+  /* Aviso de vazio: aparece quando o grupo ativo não tem instrumento que
+     atenda aos filtros (fica oculto nos grupos não visíveis pois o painel
+     inteiro é display:none). */
+  .panel-empty {
+    display: none;
+    margin: 0;
+    padding: 1.5rem 0;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+  /* Só Parte selecionada (Porte = Todos) */
+  .toolbox:has(#fo-all:checked):has(#fp-1:checked) .panel:not(:has(.deck.parte-1)) .panel-empty,
+  .toolbox:has(#fo-all:checked):has(#fp-2:checked) .panel:not(:has(.deck.parte-2)) .panel-empty,
+  .toolbox:has(#fo-all:checked):has(#fp-3:checked) .panel:not(:has(.deck.parte-3)) .panel-empty,
+  .toolbox:has(#fo-all:checked):has(#fp-4:checked) .panel:not(:has(.deck.parte-4)) .panel-empty,
+  .toolbox:has(#fo-all:checked):has(#fp-5:checked) .panel:not(:has(.deck.parte-5)) .panel-empty,
+  /* Só Porte selecionado (Parte = Todas) */
+  .toolbox:has(#fp-all:checked):has(#fo-P:checked) .panel:not(:has(.deck.porte-P)) .panel-empty,
+  .toolbox:has(#fp-all:checked):has(#fo-M:checked) .panel:not(:has(.deck.porte-M)) .panel-empty,
+  .toolbox:has(#fp-all:checked):has(#fo-G:checked) .panel:not(:has(.deck.porte-G)) .panel-empty,
+  /* Parte e Porte combinados */
+  .toolbox:has(#fp-1:checked):has(#fo-P:checked) .panel:not(:has(.deck.parte-1.porte-P)) .panel-empty,
+  .toolbox:has(#fp-1:checked):has(#fo-M:checked) .panel:not(:has(.deck.parte-1.porte-M)) .panel-empty,
+  .toolbox:has(#fp-1:checked):has(#fo-G:checked) .panel:not(:has(.deck.parte-1.porte-G)) .panel-empty,
+  .toolbox:has(#fp-2:checked):has(#fo-P:checked) .panel:not(:has(.deck.parte-2.porte-P)) .panel-empty,
+  .toolbox:has(#fp-2:checked):has(#fo-M:checked) .panel:not(:has(.deck.parte-2.porte-M)) .panel-empty,
+  .toolbox:has(#fp-2:checked):has(#fo-G:checked) .panel:not(:has(.deck.parte-2.porte-G)) .panel-empty,
+  .toolbox:has(#fp-3:checked):has(#fo-P:checked) .panel:not(:has(.deck.parte-3.porte-P)) .panel-empty,
+  .toolbox:has(#fp-3:checked):has(#fo-M:checked) .panel:not(:has(.deck.parte-3.porte-M)) .panel-empty,
+  .toolbox:has(#fp-3:checked):has(#fo-G:checked) .panel:not(:has(.deck.parte-3.porte-G)) .panel-empty,
+  .toolbox:has(#fp-4:checked):has(#fo-P:checked) .panel:not(:has(.deck.parte-4.porte-P)) .panel-empty,
+  .toolbox:has(#fp-4:checked):has(#fo-M:checked) .panel:not(:has(.deck.parte-4.porte-M)) .panel-empty,
+  .toolbox:has(#fp-4:checked):has(#fo-G:checked) .panel:not(:has(.deck.parte-4.porte-G)) .panel-empty,
+  .toolbox:has(#fp-5:checked):has(#fo-P:checked) .panel:not(:has(.deck.parte-5.porte-P)) .panel-empty,
+  .toolbox:has(#fp-5:checked):has(#fo-M:checked) .panel:not(:has(.deck.parte-5.porte-M)) .panel-empty,
+  .toolbox:has(#fp-5:checked):has(#fo-G:checked) .panel:not(:has(.deck.parte-5.porte-G)) .panel-empty {
+    display: block;
   }
 
   /* Radios de controle das abas: fora da tela, mas focáveis por teclado. */
