@@ -181,7 +181,7 @@ const gruposOrdenados = grupos.map((g) => ({
                 {g.titulo}
               </h3>
               <div class="deck-grid">
-                {g.itens.map((item) => (
+                {g.itens.map((item, idx) => (
                   <article
                     class:list={[
                       'deck',
@@ -194,7 +194,10 @@ const gruposOrdenados = grupos.map((g) => ({
                         <Icon name={item.icone} />
                       </span>
                       <h4 class="deck-title">
-                        <span class="deck-num">{item.num}</span> {item.titulo}
+                        <span class="deck-num">
+                          {item.num} - {g.letra}.{idx + 1}
+                        </span>{' '}
+                        {item.titulo}
                       </h4>
                     </div>
                     <div class="deck-tags">
