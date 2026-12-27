@@ -58,9 +58,12 @@ const consentId = `${id}-consent`;
     </span>
   </label>
 
-  <button type="submit" data-umami-event="download-submit" data-umami-event-file={fileId}>
-    {submitLabel ?? t(strings, 'gateSubmit', fallback)}
-  </button>
+  <div class="gate-actions">
+    <slot name="secondary-action" />
+    <button type="submit" data-umami-event="download-submit" data-umami-event-file={fileId}>
+      {submitLabel ?? t(strings, 'gateSubmit', fallback)}
+    </button>
+  </div>
 </form>
 
 <style>
@@ -109,8 +112,16 @@ const consentId = `${id}-consent`;
     margin-top: 0.2rem;
     flex: 0 0 auto;
   }
+  /* Linha de ações do form: por padrão à esquerda (igual ao botão solto de antes).
+     As landings centralizam via `justify-content` (ver BookPage/DashboardPage). O
+     slot `secondary-action` entra ANTES do submit, então renderiza à sua esquerda. */
+  .gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
   .gate button {
-    align-self: flex-start;
     background: var(--color-accent);
     color: var(--color-accent-contrast);
     border: 0;

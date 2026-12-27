@@ -131,13 +131,26 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
                   fallback,
                 )}
                 submitLabel={
-                  book.comingSoon ? t(strings, 'gateSubmitComingSoon', fallback) : undefined
+                  book.comingSoon ? t(strings, 'recursoDownloadLivro', fallback) : undefined
                 }
-              />
+              >
+                {resourcesUrl && (
+                  <a
+                    slot="secondary-action"
+                    class="book-toolbox-btn"
+                    href={resourcesUrl}
+                    data-umami-event="nav"
+                    data-umami-event-section="toolbox"
+                  >
+                    {t(strings, 'livroToolboxCta', fallback)}
+                  </a>
+                )}
+              </DownloadGate>
             )
           }
           {
-            resourcesUrl ? (
+            /* Sem gate (sem fileId): a toolbox vira um botão solto, como antes. */
+            !book.fileId && resourcesUrl && (
               <p class="book-jump">
                 <a
                   class="book-toolbox-btn"
@@ -148,12 +161,14 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
                   {t(strings, 'livroToolboxCta', fallback)}
                 </a>
               </p>
-            ) : (
-              instrumentos && (
-                <p class="book-jump">
-                  <a href="#instrumentos">{t(strings, 'livroInstrumentosJump', fallback)}</a>
-                </p>
-              )
+            )
+          }
+          {
+            /* Sem página de Recursos dedicada: âncora para a seção de instrumentos abaixo. */
+            !resourcesUrl && instrumentos && (
+              <p class="book-jump">
+                <a href="#instrumentos">{t(strings, 'livroInstrumentosJump', fallback)}</a>
+              </p>
             )
           }
           {
@@ -347,9 +362,11 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
     border-bottom: 0;
     color: var(--color-text);
   }
-  /* Botão de envio centralizado e com mais respiro acima (só nesta landing). */
-  .book-article :global(.gate button) {
-    align-self: center;
+  /* Linha de ações do form centralizada e com mais respiro acima (só nesta landing).
+     Com o botão "Acesse a toolbox" no slot, os dois pills ficam lado a lado,
+     centralizados; a toolbox à esquerda, o submit à direita. */
+  .book-article :global(.gate-actions) {
+    justify-content: center;
     margin-top: 0.85rem;
   }
   /* Campos brancos com texto escuro e borda visível (contraste não-textual, WCAG 1.4.11). */
@@ -368,11 +385,6 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
     margin-top: 1rem;
     text-align: center;
   }
-  /* Nesta landing, o botão "Enviar" do formulário fica centralizado, igual ao
-     botão "Acesse a toolbox" (ambos pills, mesma fonte e tamanho). */
-  .book-article :global(.gate button) {
-    align-self: center;
-  }
   .book-jump a {
     color: var(--color-accent);
     text-decoration: none;
@@ -382,9 +394,10 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
     text-decoration: underline;
   }
   /* Botão "Acesse a toolbox": leva à página de Recursos do livro. Mesmo visual
-     (pill dourado) do botão do formulário, para ler como ação principal. O seletor
-     precisa vencer `.book-jump a` (senão o texto herda a cor dourada e some). */
-  .book-jump a.book-toolbox-btn {
+     (pill dourado) do botão do formulário, para ler como ação principal. Vale tanto
+     dentro da linha de ações do form (slot, lado a lado com o submit) quanto solto
+     em `.book-jump`. O seletor vence `.book-jump a` (senão o texto herda o dourado). */
+  .book-article a.book-toolbox-btn {
     display: inline-block;
     background: var(--color-accent);
     color: var(--color-accent-contrast);
@@ -392,8 +405,9 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
     border-radius: var(--radius-pill);
     font-weight: 700;
     font-size: 1.1875rem;
+    text-decoration: none;
   }
-  .book-jump a.book-toolbox-btn:hover {
+  .book-article a.book-toolbox-btn:hover {
     text-decoration: none;
     filter: brightness(1.05);
   }
