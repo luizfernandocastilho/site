@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookInstruments from './BookInstruments.astro';
 import { getUi, getProfile, getInstrumentos } from '../lib/content';
-import { NAV_ITEMS, navUrl, bookResourcesUrl } from '../lib/nav';
+import { NAV_ITEMS, navUrl, bookResourcesUrl, bookUrl } from '../lib/nav';
 import { t, otherLocale, type Locale } from '../lib/i18n';
 
 interface Book {
@@ -14,6 +14,7 @@ interface Book {
   description_pt?: string;
   description_en?: string;
   cover?: string;
+  landing?: boolean;
 }
 
 interface Props {
@@ -38,6 +39,8 @@ const resourcesUrl = navUrl(
   locale,
 );
 const counterpartHref = bookResourcesUrl(otherLocale(locale), book.slug);
+// CTA para a landing do livro (Publicações › Livros), no mesmo idioma.
+const bookHref = bookUrl(locale, book.slug);
 ---
 
 <BaseLayout
@@ -52,6 +55,21 @@ const counterpartHref = bookResourcesUrl(otherLocale(locale), book.slug);
 >
   <div class="recurso-page">
     <h1 class="recurso-sr-title">{book.title}</h1>
+
+    {
+      book.landing && (
+        <div class="container recurso-cta">
+          <a
+            class="recurso-download-btn"
+            href={bookHref}
+            data-umami-event="nav"
+            data-umami-event-section="recurso"
+          >
+            {t(strings, 'recursoDownloadLivro', fallback)}
+          </a>
+        </div>
+      )
+    }
 
     {
       instrumentos ? (
@@ -117,8 +135,25 @@ const counterpartHref = bookResourcesUrl(otherLocale(locale), book.slug);
     white-space: nowrap;
     border: 0;
   }
-  .recurso-page :global(.toolbox) {
+  .recurso-cta {
     padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .recurso-cta .recurso-download-btn {
+    display: inline-block;
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    padding: 0.7rem 1.4rem;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 1.1875rem;
+    text-decoration: none;
+  }
+  .recurso-cta .recurso-download-btn:hover {
+    filter: brightness(1.06);
+  }
+  /* O CTA já dá o respiro no topo; a toolbox entra logo abaixo. */
+  .recurso-page :global(.toolbox) {
+    padding-top: clamp(1.5rem, 4vw, 2.5rem);
   }
   .area-soon {
     color: var(--color-muted);
