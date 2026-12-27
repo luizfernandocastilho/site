@@ -132,6 +132,9 @@ const consentId = `${id}-consent`;
     font-family: var(--font-body);
     font-weight: 700;
     font-size: 1.1875rem;
+    /* Mesma métrica do pill global (.btn): garante altura igual à de um <a> que
+       herda o line-height do corpo (1.6), quando os dois ficam lado a lado. */
+    line-height: 1.15;
     cursor: pointer;
   }
   .gate button:hover {

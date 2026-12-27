@@ -405,6 +405,9 @@ const matrix = Array.from({ length: 5 }, (_, row) =>
     border-radius: var(--radius-pill);
     font-weight: 700;
     font-size: 1.1875rem;
+    /* Igual ao submit (e ao pill global .btn): sem isto o <a> herda o
+       line-height 1.6 do corpo e fica mais alto que o <button> ao lado. */
+    line-height: 1.15;
     text-decoration: none;
   }
   .book-article a.book-toolbox-btn:hover {
