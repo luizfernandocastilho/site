@@ -65,8 +65,9 @@ The `api/` service has its own package/tooling — see its section below.
   needs `astro:i18n` (URL building, the language toggle) lives in `src/lib/nav.ts` and
   `LanguageToggle.astro`; `counterpartUrl` keeps the current page when toggling language.
 
-- **Only non-trivial logic is unit-tested** (`tests/unit/`): `i18n.ts`. Static content and
-  presentation are not unit-tested; the format/type gates cover the rest.
+- **Only non-trivial logic is unit-tested** (`tests/unit/`): `i18n.ts` and `certifications.ts`
+  (the issuer-grouping helper). Static content and presentation are not unit-tested; the
+  format/type gates cover the rest.
 
 ## Conventions & gotchas
 
