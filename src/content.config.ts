@@ -235,6 +235,9 @@ const instrumentos = defineCollection({
         itens: z.array(
           z.object({
             num: z.string(),
+            // Identificador no apêndice do livro (ex.: "A.1"); ausente se o
+            // instrumento não é reproduzido no apêndice.
+            apendice: z.string().optional(),
             titulo: z.string(),
             resumo: z.string(),
             icone: z.string(),
