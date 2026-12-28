@@ -6,6 +6,7 @@ import Icon from './Icon.astro';
 type Porte = 'P' | 'M' | 'G';
 interface Item {
   num: string;
+  apendice?: string;
   titulo: string;
   resumo: string;
   icone: string;
@@ -181,7 +182,7 @@ const gruposOrdenados = grupos.map((g) => ({
                 {g.titulo}
               </h3>
               <div class="deck-grid">
-                {g.itens.map((item, idx) => (
+                {g.itens.map((item) => (
                   <article
                     class:list={[
                       'deck',
@@ -195,8 +196,9 @@ const gruposOrdenados = grupos.map((g) => ({
                       </span>
                       <h4 class="deck-title">
                         <span class="deck-num">
-                          {item.num} - {g.letra}.{idx + 1}
-                        </span>{' '}
+                          {item.apendice ? `${item.num} - ${item.apendice}` : item.num}
+                        </span>
+                        {item.apendice ? ' - ' : ' '}
                         {item.titulo}
                       </h4>
                     </div>

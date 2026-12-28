@@ -7,6 +7,7 @@
       "itens": [
         {
           "num": "2.1",
+          "apendice": "A.1",
           "titulo": "Mapa de instâncias de governança",
           "resumo": "Quadro de quem decide, assessora e controla o risco na organização.",
           "icone": "network",
@@ -16,6 +17,7 @@
         },
         {
           "num": "2.2",
+          "apendice": "A.2",
           "titulo": "Regimento do Comitê de Governança, Riscos e Controles (versão enxuta)",
           "resumo": "Minuta curta de regimento do comitê, para órgãos de pequeno porte.",
           "icone": "file-text",
@@ -25,6 +27,7 @@
         },
         {
           "num": "2.3",
+          "apendice": "A.3",
           "titulo": "Regimento do Comitê de Governança, Riscos e Controles (versão completa)",
           "resumo": "Minuta completa do regimento, com competências e ritos detalhados.",
           "icone": "file-text",
@@ -34,6 +37,7 @@
         },
         {
           "num": "3.1",
+          "apendice": "A.4",
           "titulo": "Matriz de Três Linhas por processo",
           "resumo": "Papéis das três linhas por processo, com coluna de acumulação.",
           "icone": "table",
@@ -43,6 +47,7 @@
         },
         {
           "num": "3.2",
+          "apendice": "A.5",
           "titulo": "Checklist de salvaguardas para acumulação de linhas",
           "resumo": "Salvaguardas para quando a mesma pessoa acumula primeira e segunda linha.",
           "icone": "shield-check",
@@ -52,6 +57,7 @@
         },
         {
           "num": "3.3",
+          "apendice": "A.6",
           "titulo": "Termo de independência da auditoria interna",
           "resumo": "Registra a independência da auditoria interna frente à gestão.",
           "icone": "scale",
@@ -212,6 +218,7 @@
       "itens": [
         {
           "num": "4.1",
+          "apendice": "B.1",
           "titulo": "Minuta de decreto municipal de política de gestão de riscos",
           "resumo": "Decreto municipal que institui a política de gestão de riscos.",
           "icone": "file-text",
@@ -221,6 +228,7 @@
         },
         {
           "num": "4.2",
+          "apendice": "B.2",
           "titulo": "Minuta de portaria ou resolução instituidora",
           "resumo": "Portaria ou resolução para instituir a política por ato próprio.",
           "icone": "file-text",
@@ -230,6 +238,7 @@
         },
         {
           "num": "4.3",
+          "apendice": "B.3",
           "titulo": "Carta de compromisso da alta administração",
           "resumo": "Compromisso formal da alta administração com a gestão de riscos.",
           "icone": "handshake",
@@ -239,6 +248,7 @@
         },
         {
           "num": "4.4",
+          "apendice": "B.4",
           "titulo": "Roteiro de apresentação executiva de dez minutos",
           "resumo": "Roteiro de dez minutos para aprovar a política com o dirigente.",
           "icone": "presentation",
@@ -248,6 +258,7 @@
         },
         {
           "num": "6.1",
+          "apendice": "B.5",
           "titulo": "Modelo de Política de Gestão de Riscos (versão de três páginas)",
           "resumo": "Política mínima viável, em três páginas.",
           "icone": "file-text",
@@ -257,6 +268,7 @@
         },
         {
           "num": "6.2",
+          "apendice": "B.6",
           "titulo": "Modelo de Política de Gestão de Riscos (versão intermediária)",
           "resumo": "Política intermediária, com mais detalhe de processo e papéis.",
           "icone": "file-text",
@@ -266,6 +278,7 @@
         },
         {
           "num": "6.3",
+          "apendice": "B.7",
           "titulo": "Modelo de Política de Gestão de Riscos (versão plena, com anexos)",
           "resumo": "Política plena, integrada a conduta, compliance e dados pessoais.",
           "icone": "file-text",
@@ -275,6 +288,7 @@
         },
         {
           "num": "6.4",
+          "apendice": "B.8",
           "titulo": "Checklist de completude da política (catorze itens)",
           "resumo": "Catorze itens para conferir se a política está completa.",
           "icone": "check-square",
@@ -291,6 +305,7 @@
       "itens": [
         {
           "num": "7.1",
+          "apendice": "C.1",
           "titulo": "Declaração de Apetite a Risco",
           "resumo": "Declara quanto risco a organização aceita, por categoria.",
           "icone": "target",
@@ -300,6 +315,7 @@
         },
         {
           "num": "7.2",
+          "apendice": "C.2",
           "titulo": "Tabela de alçadas e escalonamento",
           "resumo": "Quem pode aceitar o quê, e quando o risco sobe de nível.",
           "icone": "layers",
@@ -309,6 +325,7 @@
         },
         {
           "num": "7.3",
+          "apendice": "C.3",
           "titulo": "Roteiro da oficina de apetite",
           "resumo": "Roteiro da oficina que produz a declaração de apetite.",
           "icone": "users",
@@ -318,6 +335,7 @@
         },
         {
           "num": "13.1",
+          "apendice": "C.4",
           "titulo": "Escalas calibradas de probabilidade e impacto",
           "resumo": "Escalas calibradas em moeda, prazo, pessoas e legalidade.",
           "icone": "sliders",
@@ -327,6 +345,7 @@
         },
         {
           "num": "13.2",
+          "apendice": "C.5",
           "titulo": "Matriz de risco com critérios de aceitação",
           "resumo": "Matriz de risco com os critérios de aceitação já definidos.",
           "icone": "table",
@@ -336,6 +355,7 @@
         },
         {
           "num": "13.5",
+          "apendice": "C.6",
           "titulo": "Checklist antiviés para condução de oficina",
           "resumo": "Corrige os vieses mais comuns na condução da oficina.",
           "icone": "brain",
@@ -370,6 +390,7 @@
       "itens": [
         {
           "num": "11.1",
+          "apendice": "D.1",
           "titulo": "Termo de abertura da análise de riscos",
           "resumo": "Define escopo, contexto e recorte antes de começar a análise.",
           "icone": "flag",
@@ -379,6 +400,7 @@
         },
         {
           "num": "11.2",
+          "apendice": "D.2",
           "titulo": "Árvore de decisão para escolha de recorte",
           "resumo": "Ajuda a escolher o recorte certo para cada decisão.",
           "icone": "git-branch",
@@ -388,6 +410,7 @@
         },
         {
           "num": "12.1",
+          "apendice": "D.3",
           "titulo": "Formulário padronizado de enunciado de risco",
           "resumo": "Enuncia o risco em três partes, sem virar lista de reclamações.",
           "icone": "edit",
@@ -397,6 +420,7 @@
         },
         {
           "num": "12.2",
+          "apendice": "D.4",
           "titulo": "Roteiro de oficina de identificação",
           "resumo": "Roteiro da oficina de identificação de riscos.",
           "icone": "users",
@@ -406,6 +430,7 @@
         },
         {
           "num": "12.3",
+          "apendice": "D.5",
           "titulo": "Checklists setoriais de riscos",
           "resumo": "Checklists por setor para não esquecer riscos típicos.",
           "icone": "check-square",
@@ -415,6 +440,7 @@
         },
         {
           "num": "13.3",
+          "apendice": "D.6",
           "titulo": "Ficha de avaliação de eficácia de controle",
           "resumo": "Avalia a eficácia do controle com evidência, teste e nota.",
           "icone": "shield-check",
@@ -424,6 +450,7 @@
         },
         {
           "num": "14.1",
+          "apendice": "D.7",
           "titulo": "Plano de tratamento de riscos",
           "resumo": "Plano de resposta com dono, prazo, orçamento e evidência.",
           "icone": "clipboard",
@@ -433,6 +460,7 @@
         },
         {
           "num": "14.2",
+          "apendice": "D.8",
           "titulo": "Termo de aceitação de risco",
           "resumo": "Registra quem aceita o risco, por quanto tempo e por quê.",
           "icone": "check-circle",
@@ -442,6 +470,7 @@
         },
         {
           "num": "14.4",
+          "apendice": "D.9",
           "titulo": "Modelo enxuto de plano de contingência",
           "resumo": "Plano de contingência curto, para riscos sem tratamento possível.",
           "icone": "life-buoy",
@@ -530,6 +559,7 @@
       "itens": [
         {
           "num": "15.1",
+          "apendice": "E.1",
           "titulo": "Registro de riscos (versão simplificada)",
           "resumo": "Registro de riscos com os campos mínimos.",
           "icone": "table",
@@ -539,6 +569,7 @@
         },
         {
           "num": "15.2",
+          "apendice": "E.2",
           "titulo": "Registro de riscos (versão completa)",
           "resumo": "Registro de riscos com todos os campos de controle.",
           "icone": "table",
@@ -548,6 +579,7 @@
         },
         {
           "num": "15.3",
+          "apendice": "E.3",
           "titulo": "Painel de indicadores-chave de risco",
           "resumo": "Painel para acompanhar os indicadores-chave de risco.",
           "icone": "bar-chart",
@@ -557,6 +589,7 @@
         },
         {
           "num": "15.4",
+          "apendice": "E.4",
           "titulo": "Relatório trimestral de riscos à governança",
           "resumo": "Relatório de quatro páginas, com a pergunta de decisão de cada seção.",
           "icone": "file-text",
@@ -566,6 +599,7 @@
         },
         {
           "num": "15.5",
+          "apendice": "E.5",
           "titulo": "Calendário anual de rodadas e gatilhos",
           "resumo": "Calendário das rodadas de risco e dos gatilhos de reavaliação.",
           "icone": "calendar",
@@ -575,6 +609,7 @@
         },
         {
           "num": "15.6",
+          "apendice": "E.6",
           "titulo": "Ficha de risco materializado",
           "resumo": "Registra o evento ocorrido e realimenta as escalas.",
           "icone": "alert-octagon",
@@ -591,6 +626,7 @@
       "itens": [
         {
           "num": "16.1",
+          "apendice": "F.1",
           "titulo": "Calendário integrado de riscos, planejamento e orçamento",
           "resumo": "Casa as rodadas de risco com o ciclo do PPA, da LDO e da LOA.",
           "icone": "calendar",
@@ -600,6 +636,7 @@
         },
         {
           "num": "16.2",
+          "apendice": "F.2",
           "titulo": "Ficha de vinculação entre tratamento e ação orçamentária",
           "resumo": "Pendura cada tratamento em uma ação orçamentária existente.",
           "icone": "link",
@@ -609,6 +646,7 @@
         },
         {
           "num": "16.3",
+          "apendice": "F.3",
           "titulo": "Roteiro de contribuição ao anexo de riscos fiscais da LDO",
           "resumo": "Alimenta o anexo de riscos fiscais da LDO.",
           "icone": "coins",
@@ -618,6 +656,7 @@
         },
         {
           "num": "17.1",
+          "apendice": "F.4",
           "titulo": "Mapa de riscos da contratação",
           "resumo": "Mapa de riscos para a fase preparatória da contratação.",
           "icone": "map",
@@ -627,6 +666,7 @@
         },
         {
           "num": "17.2",
+          "apendice": "F.5",
           "titulo": "Matriz de alocação de riscos contratual",
           "resumo": "Define quem suporta cada risco no contrato.",
           "icone": "table",
@@ -636,6 +676,7 @@
         },
         {
           "num": "17.3",
+          "apendice": "F.6",
           "titulo": "Checklist de fiscalização baseada em risco",
           "resumo": "Prioriza a fiscalização do contrato pelo risco.",
           "icone": "check-square",
@@ -645,6 +686,7 @@
         },
         {
           "num": "18.1",
+          "apendice": "F.7",
           "titulo": "Matriz de riscos de integridade",
           "resumo": "Mapeia riscos de fraude, corrupção e conflito de interesses.",
           "icone": "shield-check",
@@ -654,6 +696,7 @@
         },
         {
           "num": "18.2",
+          "apendice": "F.8",
           "titulo": "Inventário de obrigações de conformidade",
           "resumo": "Lista as obrigações de conformidade que geram risco.",
           "icone": "list",
@@ -706,6 +749,7 @@
       "itens": [
         {
           "num": "19.1",
+          "apendice": "G.1",
           "titulo": "Mapa de perguntas do controle externo e evidência correspondente",
           "resumo": "O que tribunais e controladorias perguntam, e qual evidência responde.",
           "icone": "help-circle",
@@ -715,6 +759,7 @@
         },
         {
           "num": "19.2",
+          "apendice": "G.2",
           "titulo": "Modelo de seção de gestão de riscos do relatório de gestão",
           "resumo": "Seção pronta de gestão de riscos para o relatório de gestão.",
           "icone": "file-text",
@@ -724,6 +769,7 @@
         },
         {
           "num": "19.3",
+          "apendice": "G.3",
           "titulo": "Dossiê de evidências (estrutura de pastas e nomenclatura)",
           "resumo": "Estrutura de pastas e nomes para guardar a evidência.",
           "icone": "folder",
@@ -733,6 +779,7 @@
         },
         {
           "num": "19.4",
+          "apendice": "G.4",
           "titulo": "Checklist de resposta a achado de auditoria",
           "resumo": "Responde a achado de auditoria com evidência, sem inflar.",
           "icone": "check-square",
@@ -742,6 +789,7 @@
         },
         {
           "num": "20.1",
+          "apendice": "G.5",
           "titulo": "Painel de sete indicadores de eficácia da estrutura",
           "resumo": "Sete indicadores que mostram se o processo está vivo.",
           "icone": "bar-chart",
@@ -751,6 +799,7 @@
         },
         {
           "num": "20.2",
+          "apendice": "G.6",
           "titulo": "Roteiro de autoavaliação anual",
           "resumo": "Roteiro para avaliar a estrutura sem autoavaliação complacente.",
           "icone": "check-circle",
@@ -760,6 +809,7 @@
         },
         {
           "num": "20.4",
+          "apendice": "G.7",
           "titulo": "Protocolo de avaliação por pares entre entes",
           "resumo": "Avaliação por pares entre municípios e consórcios.",
           "icone": "users",
@@ -785,6 +835,7 @@
       "itens": [
         {
           "num": "21.1",
+          "apendice": "H.1",
           "titulo": "Pesquisa curta de cultura de risco (doze itens)",
           "resumo": "Doze itens para medir cultura de risco sem pesquisa genérica.",
           "icone": "bar-chart",
@@ -794,6 +845,7 @@
         },
         {
           "num": "21.2",
+          "apendice": "H.2",
           "titulo": "Protocolo de tratamento do erro honesto",
           "resumo": "Distingue erro honesto de conduta irregular, por escrito.",
           "icone": "shield-check",
@@ -803,6 +855,7 @@
         },
         {
           "num": "21.3",
+          "apendice": "H.3",
           "titulo": "Kit de comunicação interna (três peças)",
           "resumo": "Três peças prontas de comunicação interna sobre risco.",
           "icone": "megaphone",
@@ -812,6 +865,7 @@
         },
         {
           "num": "21.4",
+          "apendice": "H.4",
           "titulo": "Roteiro de conversa com chefia resistente",
           "resumo": "Roteiro para conversar com a chefia que resiste ao processo.",
           "icone": "message-square",
@@ -821,6 +875,7 @@
         },
         {
           "num": "22.1",
+          "apendice": "H.5",
           "titulo": "Dossiê de transição da gestão de riscos",
           "resumo": "Conteúdo mínimo do dossiê de transição de governo ou dirigente.",
           "icone": "folder",
@@ -830,6 +885,7 @@
         },
         {
           "num": "22.2",
+          "apendice": "H.6",
           "titulo": "Cláusula de continuidade para o ato normativo",
           "resumo": "Cláusula que mantém a gestão de riscos de pé na troca de gestor.",
           "icone": "repeat",
@@ -839,6 +895,7 @@
         },
         {
           "num": "22.3",
+          "apendice": "H.7",
           "titulo": "Apresentação de vinte minutos para dirigente recém-empossado",
           "resumo": "Apresentação de vinte minutos para o dirigente recém-empossado.",
           "icone": "presentation",
@@ -848,6 +905,7 @@
         },
         {
           "num": "22.4",
+          "apendice": "H.8",
           "titulo": "Roteiro consolidado de doze meses, por porte",
           "resumo": "Roteiro dos doze meses seguintes à leitura, por porte.",
           "icone": "calendar",
